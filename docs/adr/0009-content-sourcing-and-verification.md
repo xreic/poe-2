@@ -2,7 +2,7 @@
 
 Status: Accepted
 Date: 2026-11-25
-Updated: 2026-11-29
+Updated: 2026-11-30
 
 ## Context
 
@@ -10,7 +10,7 @@ The route and rewards come from public guides, which sometimes disagree. Acts 1 
 
 ## Decision
 
-- Steps are paraphrased in original words. The footer and README credit PoE2DB for the gem data; other sources are recorded in Sources and licensing.
+- Steps are paraphrased in original words. The footer and README credit PoE2DB, Maxroll and Mobalytics. The footer only names them; the README and Sources and licensing say what each was used for.
 - Content is route and rewards only: no level, resistance or build advice, and no Interludes.
 - When sources conflict, PoE2DB quest data wins and then Maxroll. Layout conflicts are the exception: the maintainer resolves them by hand or directs the agent case by case. An agent does not resolve them on its own.
 - Maintainers vet all information, however many sources back it. PoE2DB is trusted for gems and their restrictions.

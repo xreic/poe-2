@@ -17,7 +17,7 @@ When sources disagree: PoE2DB quest data, then Maxroll. Layout conflicts are res
 ## Rules
 
 - Write steps in original words. Do not copy text from any source.
-- Keep the PoE2DB credit and licence link in the footer and README.
+- Keep the PoE2DB credit and licence link, and the Maxroll and Mobalytics credits, in the footer and README.
 - PoE2DB's licence is non-commercial and share-alike, so the project stays non-commercial.
 - State that it is an unofficial fan project, not affiliated with Grinding Gear Games.
 - Keep the AI disclosure (Claude) in the footer and README.

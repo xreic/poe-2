@@ -1,8 +1,6 @@
-# PoE 2 Campaign Guide
+# [PoE 2 Campaign Guide](https://xreic.github.io/poe-2/campaign-guide/)
 
 A static, act-by-act guide to the Path of Exile 2 campaign. Acts 1 to 4 are written; Acts 5 and 6 are placeholders.
-
-**Live site:** <https://xreic.github.io/poe-2/campaign-guide/>
 
 ## Documentation
 
@@ -49,4 +47,6 @@ Claude, an AI assistant by Anthropic, was used to make this app, including its c
 
 Unofficial fan project. Not affiliated with or endorsed by Grinding Gear Games. Path of Exile 2 and related names and content belong to Grinding Gear Games.
 
-Gem data adapted from [PoE2DB](https://poe2db.tw/), licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+Gem, area and quest data adapted from [PoE2DB](https://poe2db.tw/), licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+
+Route, reward and layout information also drawn from guides by [Maxroll](https://maxroll.gg/poe2) and [Mobalytics](https://mobalytics.gg/poe-2). Not affiliated with or endorsed by either.
