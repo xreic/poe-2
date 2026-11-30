@@ -1,0 +1,12 @@
+{
+    "act": 5,
+    "title": "Act 5",
+    "zones": [
+        {
+            "id": "act-5-placeholder",
+            "name": "Act 5",
+            "waypoint": false,
+            "pending": true
+        }
+    ]
+}

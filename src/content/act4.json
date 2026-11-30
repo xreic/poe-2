@@ -1,0 +1,426 @@
+{
+    "act": 4,
+    "title": "Act 4",
+    "zones": [
+        {
+            "id": "kingsmarch",
+            "name": "Kingsmarch",
+            "town": true,
+            "steps": [
+                {
+                    "text": "Talk to {npc|Doryani}, {npc|Alva}, {npc|Rog}, {npc|Tujen}, and {npc|Ange}"
+                },
+                {
+                    "text": "Take the {item|Boat Charter} from {npc|Rog} ➔ Talk to {npc|Makoru} ➔ Go to {loc|Kedge Bay}"
+                }
+            ],
+            "cues": [
+                {
+                    "text": "{item|Weapon Fragments} and {npc|Matiki} can appear on a different island each league. Dialogue in town hints at which one."
+                },
+                {
+                    "text": "The order here is for guaranteed character power."
+                }
+            ]
+        },
+        {
+            "id": "kedge-bay",
+            "name": "Kedge Bay",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Go to {loc|Journey's End}"
+                },
+                {
+                    "text": "Open the chest in the {loc|Abandoned Ship} for a {item|Lesser Jeweller's Orb}",
+                    "optional": true
+                },
+                {
+                    "text": "Open the {item|Dead Man's Chest} for a {item|Torn Map Piece}",
+                    "optional": true,
+                    "notes": [
+                        "{item|Torn Map Pieces} may be required for {item|Runeforging} (To be determined)"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "journeys-end",
+            "name": "Journey's End",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Kill {boss|Captain Hartlin} ➔ Take the {item|Verisium}"
+                },
+                {
+                    "text": "Return to town ➔ Talk to {npc|Dannig} for {item|Verisium Spikes}"
+                },
+                {
+                    "text": "Return to {loc|Journey's End} ➔ Free {npc|Freya Hartlin} ➔ Kill {boss|Omniphobia, Fear Manifest}"
+                },
+                {
+                    "text": "Return to town ➔ Talk to {npc|Tujen} for {perm-buff|+2 Weapon Set Passives} and an {gem-text|Uncut Skill Gem}"
+                },
+                {
+                    "text": "Go to {loc|Isle of Kin}"
+                }
+            ]
+        },
+        {
+            "id": "isle-of-kin",
+            "name": "Isle of Kin",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Go to {loc|Volcanic Warrens}",
+                    "notes": ["Reach the opposite wall and go away from the entrance"]
+                },
+                {
+                    "text": "Kill {boss|Mimok the Enslaved} for an {gem|Uncut Support Gem (Lv 4)}",
+                    "gem": {
+                        "key": "18",
+                        "kind": "support",
+                        "level": 4
+                    },
+                    "optional": true
+                },
+                {
+                    "text": "Kill {boss|The Blind Beast} in the {loc|Primal Arena} for a {item|Greater Blank Rune}",
+                    "notes": [
+                        "Trade the {item|Greater Blank Rune} to {npc|Dannig} for a Greater Rune of your choice."
+                    ],
+                    "optional": true
+                },
+                {
+                    "text": "Open the {item|Fossilised Formation} in the {loc|Doomed Mine} for a {item|Lesser Jeweller's Orb}",
+                    "optional": true
+                },
+                {
+                    "text": "Take the {item|Flayed Sailor}'s {item|Torn Map Piece} near the shore",
+                    "notes": [
+                        "{item|Torn Map Pieces} may be required for {item|Runeforging} (To be determined)"
+                    ],
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "volcanic-warrens",
+            "name": "Volcanic Warrens",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Kill {boss|Krutog, Lord of Kin} ➔ Return to the ship ➔ Go to {loc|Abandoned Prison}",
+                    "notes": ["Tag shrine then checkpoint teleport to the boss"]
+                },
+                {
+                    "text": "Kill the two golems in the {loc|Volcanic Nest} for a {item|rare Ruby or Topaz Ring}",
+                    "optional": true,
+                    "notes": [
+                        "Kill lightning golem second for a {item|rare Topaz ring} or the fire golem second for a {item|rare Ruby ring}"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "abandoned-prison",
+            "name": "Abandoned Prison",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Kill monsters for the {item|Chapel Key} ➔ Open {loc|The Chapel} ➔ Kill {boss|Forael, the Soulkeeper}"
+                },
+                {
+                    "text": "Claim a buff from the {npc|Goddess of Justice}",
+                    "notes": [
+                        {
+                            "kind": "switchable",
+                            "options": [
+                                "30% increased Life Recovery from Flasks",
+                                "30% increased Mana Recovery from Flasks"
+                            ],
+                            "id": "n4"
+                        }
+                    ]
+                },
+                {
+                    "text": "Go to {loc|Solitary Confinement}"
+                },
+                {
+                    "text": "Complete the prison quest for an {gem-text|Uncut Skill Gem}",
+                    "optional": true,
+                    "verify": true
+                },
+                {
+                    "text": "Pull the lever to open {loc|The Armoury}",
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "solitary-confinement",
+            "name": "Solitary Confinement",
+            "waypoint": true,
+            "cues": [
+                {
+                    "text": "Hug the wall where the waves come in from"
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Kill {boss|The Prisoner} ➔ Talk to {npc|The Hooded One} ➔ Return to town"
+                },
+                {
+                    "text": "Go to {loc|Shrike Island}"
+                }
+            ]
+        },
+        {
+            "id": "shrike-island",
+            "name": "Shrike Island",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Kill {boss|Scourge of the Skies} for an {gem-text|Uncut Skill Gem}"
+                },
+                {
+                    "text": "Talk to {npc|The Hooded One} ➔ Return to town ➔ Go to {loc|Whakapanu Island}"
+                },
+                {
+                    "text": "Take the {item|Torn Map Piece} from the {item|Corpse Nest}",
+                    "notes": [
+                        "{item|Torn Map Pieces} may be required for {item|Runeforging} (To be determined)"
+                    ],
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "whakapanu-island",
+            "name": "Whakapanu Island",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Kill {boss|Great White One} in the {loc|Shark Pit} for the {item|Shark Fin}"
+                },
+                {
+                    "text": "Return the {item|Shark Fin} to {npc|Kaimana} at {loc|Ngakanu} or in town for a choice of either",
+                    "notes": [
+                        {
+                            "kind": "locked",
+                            "options": [
+                                "Grants 30% increased Armour, Evasion and Energy Shield",
+                                "Grants 15% of Armour also applies to Elemental Damage, Gain Deflection Rating equal to 12% of Evasion Rating, 12% faster start of Energy Shield recharge"
+                            ],
+                            "id": "n5"
+                        }
+                    ]
+                },
+                {
+                    "text": "Go to {loc|Singing Caverns}"
+                },
+                {
+                    "text": "Kill the overgrown crab in {loc|Crabshell Cavern} for an {gem|Uncut Support Gem (Lv 4)}",
+                    "gem": {
+                        "key": "19",
+                        "kind": "support",
+                        "level": 4
+                    },
+                    "optional": true
+                },
+                {
+                    "text": "Complete the island quest for an {gem-text|Uncut Skill Gem}",
+                    "optional": true,
+                    "verify": true
+                },
+                {
+                    "text": "Take the {item|Petrified Pirate}'s {item|Torn Map Piece} on the coast",
+                    "notes": [
+                        "{item|Torn Map Pieces} may be required for {item|Runeforging} (To be determined)"
+                    ],
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "singing-caverns",
+            "name": "Singing Caverns",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Kill {boss|Diamora, Song of Death}",
+                    "notes": ["{item|Thawing Charm} is useful for the fight"]
+                },
+                {
+                    "text": "Talk to {npc|The Hooded One} ➔ Return to town ➔ Go to {loc|Shrike Island}"
+                },
+                {
+                    "text": "Tag {item|Beckoning Clam} for {item|Humming Pearl} ➔ Talk {npc|Rog} for a {item|rare Pearlescent Amulet}",
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "plunders-point",
+            "name": "Plunder's Point",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Return to town ➔ Give {item|Torn Map Pieces} to {npc|Makoru} ➔ Go to {loc|Plunder's Point}",
+                    "optional": true
+                },
+                {
+                    "text": "Talk to {npc|Dannig} ➔ Go to the {loc|Expedition} and the {loc|Deserted Post} ➔ Summon {npc|Farrow}",
+                    "notes": ["This unlocks the {item|Verisium Anvil}"],
+                    "optional": true,
+                    "verify": true
+                }
+            ],
+            "cues": [
+                {
+                    "text": "Main quest {bold|Expedition} encounter for {item|Verisium Anvil}"
+                }
+            ]
+        },
+        {
+            "id": "eye-of-hinekora",
+            "name": "Eye of Hinekora",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Talk to {npc|Matiki} ➔ Click the well ➔ Proceed through the trials"
+                },
+                {
+                    "text": "Go to the {loc|Silent Hall} ➔ Talk to {npc|Navali} for {perm-buff|+5% maximum Mana}"
+                },
+                {
+                    "text": "Go to {loc|Halls of the Dead}"
+                },
+                {
+                    "text": "There is a hidden chest behind a waterfall for an {gem-text|Uncut Spirit Gem}",
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "halls-of-the-dead",
+            "name": "Halls of the Dead",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Complete {loc|Tawhoa's Test}, {loc|Tasalio's Test} and {loc|Ngamahu's Test} for:",
+                    "optional": true,
+                    "notes": [
+                        {
+                            "kind": "locked",
+                            "options": ["+5 Dexterity", "+5% Lightning Resistance"],
+                            "id": "n6"
+                        },
+                        {
+                            "kind": "locked",
+                            "options": ["+5 Intelligence", "+5% Cold Resistance"],
+                            "id": "n7"
+                        },
+                        {
+                            "kind": "locked",
+                            "options": ["+5 Strength", "+5% Fire Resistance"],
+                            "id": "n8"
+                        }
+                    ]
+                },
+                {
+                    "text": "Kill {boss|Yama the White} ➔ Go to {loc|Trial of the Ancestors}"
+                }
+            ]
+        },
+        {
+            "id": "trial-of-the-ancestors",
+            "name": "Trial of the Ancestors",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Talk to {npc|Navali} for {perm-buff|+2 Weapon Set Passives}"
+                },
+                {
+                    "text": "Return to town ➔ Go to {loc|Arastas}"
+                }
+            ]
+        },
+        {
+            "id": "arastas",
+            "name": "Arastas",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Follow {npc|Missionary Lorandis} ➔ Destroy the force field ➔ Go to the end of the zone"
+                },
+                {
+                    "text": "Kill {boss|Torvian, Hand of the Saviour} ➔ Enter {loc|The Excavation}",
+                    "notes": [
+                        "Let {boss|Torvian} throw stones at the two priests above to open the fight."
+                    ]
+                },
+                {
+                    "text": "Ring the {item|Evening Bell} for {item|Exalted Orbs} and the {item|Morning Bell} for {item|Regal Orbs}",
+                    "optional": true,
+                    "notes": [
+                        "{item|Morning Bell} is in line with the {item|Evening Bell}, but in the other direction"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "the-excavation",
+            "name": "The Excavation",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Kill {boss|Benedictus, First Herald of Utopia}"
+                },
+                {
+                    "text": "Talk to {npc|The Hooded One} ➔ Return to town ➔ Go to {loc|Ngakanu}"
+                },
+                {
+                    "text": "Open the {item|Excavated Cache} at the checkpoint",
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "ngakanu",
+            "name": "Ngakanu",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Enter {loc|Heart of the Tribe}"
+                },
+                {
+                    "text": "Go to the {loc|Abyss} ➔ Find the {loc|Abyssal Depths}",
+                    "optional": true
+                },
+                {
+                    "text": "Kill the {boss|Mad Butcher} in the large hut",
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "heart-of-the-tribe",
+            "name": "Heart of the Tribe",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Kill {boss|Tavakai, Tukohama Chieftain}"
+                },
+                {
+                    "text": "Return to town ➔ Talk to {npc|The Hooded One} to go to {loc|Act 5}",
+                    "verify": true
+                },
+                {
+                    "text": "Open the chests in the {loc|Meeting House}",
+                    "optional": true
+                }
+            ]
+        }
+    ]
+}

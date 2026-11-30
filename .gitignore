@@ -1,0 +1,26 @@
+﻿# Dependencies and build output
+node_modules/
+_site/
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment files
+.env
+.env.*
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local tooling (Claude Code settings and notes)
+.claude/
+
+# Saved source pages for the gem catalog script (see scripts/build-gems.js)
+gemfetch/

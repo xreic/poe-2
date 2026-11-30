@@ -1,0 +1,120 @@
+/* Local edit mode only (see edit.js); not loaded on the published site. */
+.edit-bar {
+    position: fixed;
+    right: 1rem;
+    bottom: 4.5rem; /* above the text-size slider */
+    z-index: 50;
+}
+.edit-btn {
+    font: inherit;
+    font-size: var(--fs-sm);
+    padding: 0.15rem 0.55rem;
+    cursor: pointer;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+}
+.edit-btn:hover:not(:disabled) {
+    background: rgba(127, 127, 127, 0.2);
+}
+.edit-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.edit-save {
+    font-weight: 600;
+}
+
+body:not(.edit-off) [data-step],
+body:not(.edit-off) [data-note],
+body:not(.edit-off) [data-cue] {
+    cursor: text;
+}
+body:not(.edit-off) [data-step]:hover,
+body:not(.edit-off) [data-note]:hover,
+body:not(.edit-off) [data-cue]:hover {
+    outline: 1px dashed currentColor;
+    outline-offset: 2px;
+}
+.is-editing {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.edit-panel {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+    padding: 0.75rem;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: Canvas;
+    color: CanvasText;
+    font-size: var(--fs-md);
+    text-align: left;
+}
+.edit-rows {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.4rem 0.75rem;
+    align-items: baseline;
+}
+.edit-label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+}
+.edit-choices {
+    margin-top: 0.2rem;
+    font-style: normal;
+    font-weight: 400;
+}
+.edit-group,
+.edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+}
+.edit-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-left: auto;
+}
+.edit-text {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: var(--fs-sm-plus);
+    padding: 0.4rem;
+    resize: vertical;
+}
+.edit-preview {
+    padding: 0.4rem 0.6rem;
+    border-left: 3px solid currentColor;
+    opacity: 0.95;
+    min-height: 1.4rem;
+}
+.edit-error {
+    color: var(--kw-boss, #c0392b);
+    font-weight: 600;
+}
+.edit-error:empty {
+    display: none;
+}
+.edit-zone-row {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0.5rem 0 1rem;
+}
+body.edit-off .edit-zone-row,
+body.edit-off .edit-choices {
+    display: none;
+}
+
+/* notices sit above the edit bar */
+.toasts {
+    bottom: 7.5rem;
+    max-height: calc(100vh - 12rem);
+}

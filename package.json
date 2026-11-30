@@ -1,0 +1,20 @@
+{
+    "name": "poe-2",
+    "private": true,
+    "scripts": {
+        "build": "node -e \"fs.rmSync('_site', { recursive: true, force: true })\" && eleventy",
+        "start": "eleventy --serve",
+        "edit": "node scripts/dev-edit.js",
+        "prepare": "husky",
+        "test": "node tests/logic.test.js && node tests/validate-content.js && node tests/rich.test.js && node tests/contrast.test.js && node tests/textsize.test.js &&node tests/validate.test.js && node tests/edit-api.test.js && node tests/server.test.js"
+    },
+    "lint-staged": {
+        "*.{js,cjs,css,json}": "prettier --write"
+    },
+    "devDependencies": {
+        "@11ty/eleventy": "^3.0.0",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.6.3",
+        "prettier": "^3.10.1"
+    }
+}

@@ -1,0 +1,127 @@
+---
+pagination:
+  data: acts
+  size: 1
+  alias: current
+permalink: "{{ guidePath }}act-{{ current.act }}/"
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>var t;try{t=localStorage.getItem('poe-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var z;try{z=localStorage.getItem('poe-textsize')}catch(e){}if(z==='xs'||z==='sm'||z==='lg'||z==='xl')document.documentElement.dataset.textsize=z</script>
+  <title>{{ current.title }} | PoE 2 Campaign Guide</title>
+  <link rel="preload" href="{{ '/assets/fonts/source-sans-3.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/barlow-condensed-600.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+  {% if editMode %}<link rel="stylesheet" href="{{ '/assets/edit.css' | url }}">{% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="toasts" role="status" aria-atomic="false"></div>
+  <header class="top">
+    <div class="wrap top-inner">
+      <p class="brand">PoE 2 Campaign Guide</p>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" title="Dark mode" aria-pressed="true"></button>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+  <aside class="sidebar" aria-label="Zones">
+    <details class="side-all" open>
+      <summary>Zones</summary>
+      <nav aria-label="Acts">
+        <ul class="side-acts">
+          {% for a in acts %}
+          <li class="side-group">
+            <a class="side-act" href="{{ (guidePath + 'act-' + a.act + '/') | url }}" data-page="{{ (guidePath + 'act-' + a.act + '/') | url }}"{% if a.act == current.act %} aria-current="page"{% endif %}>{{ a.title }}</a>
+            {% if a.act == current.act %}
+            <ul class="zone-index" aria-label="Zones in {{ a.title }}">
+              {% for z in a.zones %}<li><a href="#z={{ z.id }}" data-zone="{{ z.id }}">{{ z.name }}</a></li>{% endfor %}
+            </ul>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </details>
+  </aside>
+
+  <main class="content" id="main" tabindex="-1">
+    <div id="guide">
+    {% set noteLabels = { permanent: 'Permanent', switchable: 'Switchable', locked: 'Cannot be reverted' } %}
+      <section class="act" id="act-{{ current.act }}" aria-labelledby="act-title-{{ current.act }}">
+        <h2 id="act-title-{{ current.act }}">{{ current.title }}</h2>
+        {% for zone in current.zones %}
+        <section class="zone" aria-labelledby="{{ zone.id }}"{% if editMode %} data-zone-id="{{ zone.id }}"{% endif %}>
+          <header class="zone-band">
+            <div class="zone-head">
+              <h3 id="{{ zone.id }}">{{ zone.name }}</h3>
+              {% if zone.waypoint === true %}<span class="wp">Waypoint</span>
+              {% elif zone.waypoint === false %}<span class="wp wp-none">No waypoint</span>
+              {% elif zone.town %}<span class="wp wp-none">Town</span>{% endif %}
+            </div>
+            {% for cue in zone.cues %}
+            <p class="zsub"{% if editMode %} data-cue="{{ loop.index0 }}"{% endif %}>{{ cue.text | rich | safe }}</p>
+            {% endfor %}
+          </header>
+
+          {% if zone.steps.length %}
+          <ul class="steps">
+            {% for step in zone.steps %}
+            <li class="step{% if step.optional %} is-optional{% endif %}"{% if editMode %} data-step="{{ loop.index0 }}"{% endif %}>
+              <span class="step-body">
+                {% if step.optional %}<span class="opt"><i>Opt. </i></span>{% endif %}{{ step.text | rich(step.gem) | safe }}{% if step.verify %} <span class="unconfirmed">(unconfirmed)</span>{% endif %}
+                {% for n in step.notes %}
+                <span class="note{% if n.kind %} note-{{ n.kind }}{% endif %}"{% if editMode %} data-note="{{ loop.index0 }}"{% endif %}>{% if noteLabels[n.kind] %}<strong class="note-label">{{ noteLabels[n.kind] }}</strong> {% endif %}{% if n.text %}{{ n.text | rich | safe }}{% endif %}{% if n.options %} <select class="choice" data-choice="{{ n.id }}" aria-label="Choose one"><option value="">Choose&hellip;</option>{% for o in n.options %}<option value="{{ loop.index0 }}">{{ o | plain }}</option>{% endfor %}</select>{% endif %}</span>
+                {% endfor %}
+              </span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if zone.pending %}<p class="pending">Steps for this zone are not written yet.</p>{% endif %}
+        </section>
+        {% endfor %}
+      </section>
+    </div>
+
+    {% set prev = acts[pagination.pageNumber - 1] %}
+    {% set next = acts[pagination.pageNumber + 1] %}
+    {% if prev or next %}
+    <nav class="act-pager" aria-label="Acts">
+      {% if prev %}<a class="pager-prev" href="{{ (guidePath + 'act-' + prev.act + '/') | url }}" data-page="{{ (guidePath + 'act-' + prev.act + '/') | url }}">&larr; {{ prev.title }}</a>{% endif %}
+      {% if next %}<a class="pager-next" href="{{ (guidePath + 'act-' + next.act + '/') | url }}" data-page="{{ (guidePath + 'act-' + next.act + '/') | url }}">{{ next.title }} &rarr;</a>{% endif %}
+    </nav>
+    {% endif %}
+  </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Unofficial fan project. Not affiliated with or endorsed by Grinding Gear Games. Path of Exile 2 and related names and content belong to Grinding Gear Games.</p>
+      <p>Gem data adapted from <a href="https://poe2db.tw/">PoE2DB</a>, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.</p>
+      <p>AI disclosure: Claude, an AI assistant by Anthropic, was used to make this app, including its code, content and documentation. The content is vetted by the maintainers.</p>
+    </div>
+  </footer>
+
+  <div class="text-size">
+    <span class="ts-small" aria-hidden="true">A</span>
+    <div class="ts-track">
+      <input type="range" id="text-size" min="0" max="4" step="1" value="2" autocomplete="off" aria-label="Text size" aria-valuetext="100%">
+      <div class="ts-ticks" aria-hidden="true"><i></i><i></i><i class="is-current"></i><i></i><i></i></div>
+    </div>
+    <span class="ts-large" aria-hidden="true">A</span>
+    <output for="text-size">100%</output>
+  </div>
+
+  <script type="application/json" id="client-data">{{ clientData | json | safe }}</script>
+  <script src="{{ '/assets/logic.js' | url }}"></script>
+  <script src="{{ '/assets/app.js' | url }}"></script>
+  {% if editMode %}
+  <script type="application/json" id="edit-data">{{ { act: current.act, rev: editRevs[current.act], zones: current.zones } | json | safe }}</script>
+  <script src="{{ '/assets/edit.js' | url }}"></script>
+  {% endif %}
+</body>
+</html>

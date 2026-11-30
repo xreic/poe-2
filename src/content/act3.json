@@ -1,0 +1,440 @@
+{
+    "act": 3,
+    "title": "Act 3",
+    "zones": [
+        {
+            "id": "sandswept-marsh",
+            "name": "Sandswept Marsh",
+            "waypoint": true,
+            "cues": [
+                {
+                    "text": "The exit to the {loc|Ziggurat Encampment} and the {item|Orok Campfire} are at the opposite end of the zone."
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Talk to {npc|The Hooded One} ➔ Go to {loc|Ziggurat Encampment}"
+                },
+                {
+                    "text": "Open the {item|rare Basket} at the {item|Orok Campfire} for a {item|Lesser Jeweller's Orb}",
+                    "notes": [
+                        "Positioned along the far end of the zone similar to the {loc|Ziggurat Encampment}."
+                    ],
+                    "optional": true
+                },
+                {
+                    "text": "Kill {boss|Rootdredge} for an {gem|Uncut Skill Gem (Lv 9)}",
+                    "gem": {
+                        "key": "0u",
+                        "kind": "skill",
+                        "level": 9
+                    },
+                    "optional": true
+                },
+                {
+                    "text": "Search the corpses at the {item|Hanging Tree} for a magic ring",
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "ziggurat-encampment",
+            "name": "Ziggurat Encampment",
+            "town": true,
+            "steps": [
+                {
+                    "text": "Talk to {npc|Alva}, {npc|Oswald}, and {npc|The Hooded One} ➔ Go to {loc|Jungle Ruins}",
+                    "notes": ["{npc|Servi} sells level 30 flasks."]
+                }
+            ]
+        },
+        {
+            "id": "jungle-ruins",
+            "name": "Jungle Ruins",
+            "waypoint": true,
+            "cues": [
+                {
+                    "text": "Camps around the zone have NPCs who reveal the location of {loc|Infested Barrens}."
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Summon and talk to {npc|Alva}"
+                },
+                {
+                    "text": "Kill {boss|Mighty Silverfist} for {perm-buff|+2 Weapon Set Passives}",
+                    "notes": [
+                        "He usually spawns in the latter part of the zone, away from the entrance"
+                    ]
+                },
+                {
+                    "text": "Tag {loc|Infested Barrens} waypoint ➔ Return",
+                    "notes": ["The exit is on the opposite side of the entrance."]
+                },
+                {
+                    "text": "Go to {loc|The Venom Crypts}",
+                    "notes": [
+                        "Tag the waypoint, if you found the {loc|Infested Barrens} before {loc|The Venom Crypts}."
+                    ]
+                },
+                {
+                    "text": "Tag {item|Jungle Grave} to summon {npc|Servi}",
+                    "optional": true,
+                    "notes": [
+                        {
+                            "kind": "reward",
+                            "options": ["Rawhide Belt", "Linen Belt"],
+                            "id": "n1",
+                            "text": "Reward of a rare belt"
+                        }
+                    ]
+                },
+                {
+                    "text": "Clear the {loc|Troubled Camp} for a vendor and a chest containing a rare pair of gloves.",
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "the-venom-crypts",
+            "name": "The Venom Crypts",
+            "waypoint": false,
+            "steps": [
+                {
+                    "text": "Find the corpse and take the {item|Corpse-snake Venom}."
+                },
+                {
+                    "text": "Return to town ➔ {npc|Servi} for an {item|Artificer's Orb} and",
+                    "notes": [
+                        {
+                            "kind": "locked",
+                            "options": [
+                                "25% increased Stun Threshold",
+                                "30% increased Elemental Ailment Threshold",
+                                "25% increased Mana Regeneration Rate"
+                            ],
+                            "id": "n2"
+                        }
+                    ]
+                },
+                {
+                    "text": "Complete the sarcophagus event for an {gem|Uncut Support Gem (Lv 3)}.",
+                    "gem": {
+                        "key": "0w",
+                        "kind": "support",
+                        "level": 3
+                    },
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "infested-barrens",
+            "name": "Infested Barrens",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Go to {loc|Chimeral Wetlands}"
+                },
+                {
+                    "text": "Clear the {loc|Troubled Camp} for a vendor and {item|rare boots} from a chest",
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "chimeral-wetlands",
+            "name": "Chimeral Wetlands",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Kill {boss|Xyclucian, the Chimera} for the {item|Chimeral Inscribed Ultimatum}"
+                },
+                {
+                    "text": "Tag {loc|Jiquani's Machinarium} waypoint ➔ Return"
+                },
+                {
+                    "text": "Tag {loc|The Temple of Chaos} waypoint"
+                },
+                {
+                    "text": "Open the chest in the {loc|Ravaged Camp} for a {item|rare body armour}.",
+                    "optional": true
+                },
+                {
+                    "text": "Kill the {boss|Toxic Bloom} for a {item|magic amulet}",
+                    "optional": true
+                }
+            ],
+            "cues": [
+                {
+                    "text": "Hug the left wall for {loc|Jiquani's Machinarium}. North for {loc|The Temple of Chaos}."
+                }
+            ]
+        },
+        {
+            "id": "jiquanis-machinarium",
+            "name": "Jiquani's Machinarium",
+            "waypoint": true,
+            "cues": [
+                {
+                    "text": "Loot filter should ping nearby {item|Small Soul Cores}"
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Summon {npc|Alva}"
+                },
+                {
+                    "text": "Find a {item|Small Soul Core} for the {item|Stone Altar}"
+                },
+                {
+                    "text": "Find a {item|Small Soul Core} ➔ Kill {boss|Blackjaw, the Remnant} for {perm-buff|+10% Fire Resistance}"
+                },
+                {
+                    "text": "Find a {item|Small Soul Core} ➔ Go to {loc|Jiquani's Sanctum}"
+                }
+            ]
+        },
+        {
+            "id": "jiquanis-sanctum",
+            "name": "Jiquani's Sanctum",
+            "waypoint": true,
+            "cues": [
+                {
+                    "text": "The zone is a squared U-shape, with a generator at each tip."
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Find two {item|Medium Soul Cores}",
+                    "notes": ["Loot filter should ping nearby {item|Medium Soul Cores}"]
+                },
+                {
+                    "text": "Kill {boss|Zicoatl, Warden of the Core} ➔ Take {item|Large Soul Core}"
+                },
+                {
+                    "text": "Return to {loc|Jungle Ruins} ➔ {item|Stone Altar} ➔ Go to {loc|The Matlan Waterways}"
+                }
+            ]
+        },
+        {
+            "id": "temple-of-chaos",
+            "name": "The Temple of Chaos",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Use the {item|Chimeral Inscribed Ultimatum} to start the {bold|Trial of Chaos} for the second {item|Ascendency}"
+                }
+            ]
+        },
+        {
+            "id": "the-matlan-waterways",
+            "name": "The Matlan Waterways",
+            "waypoint": false,
+            "cues": [
+                {
+                    "text": "Step on the pressure pads to drain each water-filled section. The last canal is already drained."
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Reach the lever at the end of the zone ➔ Go to {loc|The Azak Bog}"
+                },
+                {
+                    "text": "Tag {item|Ravaged Corpse} near {loc|The Azak Bog} entrance to summon {npc|Servi} for a {item|rare belt}",
+                    "optional": true
+                },
+                {
+                    "text": "Kill {boss|Narag of the Vile Word} for a {item|rare weapon} and {item|Blacksmith's Whetstone}",
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "the-azak-bog",
+            "name": "The Azak Bog",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Tag {item|Flameskin Ritual} effigies for fire resistance and item rarity buff.",
+                    "optional": true,
+                    "notes": [
+                        "The buff will be useful for the fight against {boss|Ignagduk, the Bog Witch}."
+                    ]
+                },
+                {
+                    "text": "Kill {boss|Ignagduk, the Bog Witch} for an {gem|Uncut Spirit Gem (Lv 10)} ➔ Use {item|Gembloom Skull} for {perm-buff|+30 Spirit}",
+                    "gem": {
+                        "key": "0x",
+                        "kind": "spirit",
+                        "level": 10
+                    }
+                },
+                {
+                    "text": "Return to town ➔ Talk to {npc|Servi}",
+                    "notes": [
+                        {
+                            "kind": "reward",
+                            "options": [
+                                "Thawing Charm",
+                                "Staunching Charm",
+                                "Antidote Charm",
+                                "Dousing Charm",
+                                "Grounding Charm"
+                            ],
+                            "id": "n3",
+                            "text": "Take one of"
+                        }
+                    ]
+                },
+                {
+                    "text": "Take south-east stairs down ➔ Talk to {npc|Alva} ➔ Go to {loc|The Drowned City}"
+                }
+            ]
+        },
+        {
+            "id": "the-drowned-city",
+            "name": "The Drowned City",
+            "waypoint": true,
+            "cues": [
+                {
+                    "text": "{loc|The Molten Vault} is once per league to unlock {item|Reforging Bench}"
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Tag {loc|Apex of Filth} waypoint",
+                    "notes": ["Exit is past the mob ambush corridor. 50:50 left or right for exit."]
+                },
+                {
+                    "text": "Go to {loc|The Molten Vault}",
+                    "notes": [
+                        "Either southern corner of the first section or the eastern corner of the second section"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "the-molten-vault",
+            "name": "The Molten Vault",
+            "waypoint": true,
+            "cues": [
+                {
+                    "text": "This zone needs to be completed once per league to unlock the {item|Reforging Bench}."
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Kill {boss|Mektul, the Forgemaster} for an {gem|Uncut Skill Gem (Lv 10)}",
+                    "gem": {
+                        "key": "0y",
+                        "kind": "skill",
+                        "level": 10
+                    },
+                    "optional": true
+                },
+                {
+                    "text": "Return the {item|Hammer of Kamasa} to {npc|Oswald} to unlock the {item|Reforging Bench} and for an {gem|Uncut Skill Gem (Lv 11)}",
+                    "gem": {
+                        "key": "0z",
+                        "kind": "skill",
+                        "level": 11
+                    },
+                    "optional": true,
+                    "verify": true
+                },
+                {
+                    "text": "Go to {loc|Apex of Filth}"
+                }
+            ]
+        },
+        {
+            "id": "apex-of-filth",
+            "name": "Apex of Filth",
+            "waypoint": true,
+            "cues": [
+                {
+                    "text": "Find the {item|Lore Book} and proceed in it's direction through an arch. Turn {bold|left} at the checkpoint and then {bold|up} at the small bridge. The boss arena will be along the top wall of the section."
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Kill {boss|The Queen of Filth} ➔ Take {item|Temple Door Idol}"
+                },
+                {
+                    "text": "Return to town ➔ Talk to {npc|Alva} ➔ Go to {loc|Temple of Kopec}"
+                }
+            ]
+        },
+        {
+            "id": "temple-of-kopec",
+            "name": "Temple of Kopec",
+            "waypoint": false,
+            "cues": [
+                {
+                    "text": "Each floor is a triangle. Check the far corner for the stairs first."
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Kill {boss|Ketzuli, High Priest of the Sun} ➔ {item|Summon Alva}"
+                }
+            ]
+        },
+        {
+            "id": "utzaal",
+            "name": "Utzaal (Past)",
+            "waypoint": true,
+            "cues": [
+                {
+                    "text": "The layout mirrors {loc|The Drowned City}. Follow the paved road to the boss."
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Kill {boss|Viper Napuatzi} ➔ Go to {loc|Aggorat}"
+                },
+                {
+                    "text": "Kill {boss|Vaal Goliaths} for the {item|Sacrificial Heart}",
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "aggorat",
+            "name": "Aggorat (Past)",
+            "waypoint": true,
+            "cues": [
+                {
+                    "text": "Go towards the chanting to reach the checkpoint, then proceed to the other side of the section."
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Use {item|Sacrificial Heart} at {item|Sacrificial Dais} for {perm-buff|+2 Weapon Set Passives}",
+                    "notes": [
+                        "Top right of the zone",
+                        "Kill {boss|Vaal Goliaths} for the {item|Sacrificial Heart}",
+                        "Mobs near {item|Sacrificial Dias} drop {item|Sacrificial Dagger}"
+                    ]
+                },
+                {
+                    "text": "Go to {loc|The Black Chambers}"
+                }
+            ]
+        },
+        {
+            "id": "the-black-chambers",
+            "name": "The Black Chambers (Past)",
+            "waypoint": true,
+            "steps": [
+                {
+                    "text": "Kill {boss|Doryani, Royal Thaumaturge}."
+                },
+                {
+                    "text": "Return to town ➔ Talk to {npc|Doryani}, then {npc|The Hooded One} and {npc|Alva} ➔ Travel to {loc|Kingsmarch} to begin {loc|Act 4}"
+                }
+            ]
+        }
+    ]
+}

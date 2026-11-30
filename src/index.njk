@@ -1,0 +1,20 @@
+---
+pagination:
+  data: redirects
+  size: 1
+  alias: from
+permalink: "{{ from }}index.html"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoE 2 Campaign Guide</title>
+  <noscript><meta http-equiv="refresh" content="0; url={{ (guidePath + 'act-1/') | url }}"></noscript>
+  <script>window.location.replace("{{ (guidePath + 'act-1/') | url }}" + window.location.hash);</script>
+</head>
+<body>
+  <p><a href="{{ (guidePath + 'act-1/') | url }}">Go to Act 1</a></p>
+</body>
+</html>

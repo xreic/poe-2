@@ -1,0 +1,4800 @@
+{
+	"note": "Catalog built from PoE2DB gemcutting lists (skill and spirit gems by weapon type, support gems by tier). Tier is the lowest tier a gem appears at across weapon types. Eligibility rule used by the picker (unverified in game): an uncut gem can become a gem of its own kind whose Tier is at or below the uncut gem's level.",
+	"gems": [
+		{
+			"id": "contagion",
+			"name": "Contagion",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "01"
+		},
+		{
+			"id": "escape-shot",
+			"name": "Escape Shot",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "02"
+		},
+		{
+			"id": "lightning-arrow",
+			"name": "Lightning Arrow",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "03"
+		},
+		{
+			"id": "flame-wall",
+			"name": "Flame Wall",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "04"
+		},
+		{
+			"id": "frost-bomb",
+			"name": "Frost Bomb",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "05"
+		},
+		{
+			"id": "boneshatter",
+			"name": "Boneshatter",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "06"
+		},
+		{
+			"id": "disengage",
+			"name": "Disengage",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "07"
+		},
+		{
+			"id": "explosive-spear",
+			"name": "Explosive Spear",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "08"
+		},
+		{
+			"id": "enfeeble",
+			"name": "Enfeeble",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "09"
+		},
+		{
+			"id": "fireball",
+			"name": "Fireball",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "0a"
+		},
+		{
+			"id": "armour-breaker",
+			"name": "Armour Breaker",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "0b"
+		},
+		{
+			"id": "cull-the-weak",
+			"name": "Cull The Weak",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "0c"
+		},
+		{
+			"id": "support-burgeon-i",
+			"name": "Burgeon I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0d"
+		},
+		{
+			"id": "support-expanse",
+			"name": "Expanse",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0e"
+		},
+		{
+			"id": "support-profanity-i",
+			"name": "Profanity I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0f"
+		},
+		{
+			"id": "support-sacrificial-lamb-i",
+			"name": "Sacrificial Lamb I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0g"
+		},
+		{
+			"id": "support-lightning-attunement",
+			"name": "Lightning Attunement",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0h"
+		},
+		{
+			"id": "support-chain-i",
+			"name": "Chain I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0i"
+		},
+		{
+			"id": "support-multishot-i",
+			"name": "Multishot I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0j"
+		},
+		{
+			"id": "support-pierce-i",
+			"name": "Pierce I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0k"
+		},
+		{
+			"id": "support-poison-i",
+			"name": "Poison I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0l"
+		},
+		{
+			"id": "support-precision-i",
+			"name": "Precision I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0m"
+		},
+		{
+			"id": "support-rapid-attacks-i",
+			"name": "Rapid Attacks I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0n"
+		},
+		{
+			"id": "support-fire-attunement",
+			"name": "Fire Attunement",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0o"
+		},
+		{
+			"id": "support-armour-demolisher-i",
+			"name": "Armour Demolisher I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0p"
+		},
+		{
+			"id": "support-bleed-i",
+			"name": "Bleed I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0q"
+		},
+		{
+			"id": "support-ignite-i",
+			"name": "Ignite I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0r"
+		},
+		{
+			"id": "support-rage-i",
+			"name": "Rage I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0s"
+		},
+		{
+			"id": "support-vitality-i",
+			"name": "Vitality I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0t"
+		},
+		{
+			"id": "support-stomping-ground",
+			"name": "Stomping Ground",
+			"kind": "support",
+			"Tier": 1,
+			"key": "0u"
+		},
+		{
+			"id": "support-abiding-hex",
+			"name": "Abiding Hex",
+			"kind": "support",
+			"Tier": 2,
+			"key": "0v"
+		},
+		{
+			"id": "support-bone-shrapnel",
+			"name": "Bone Shrapnel",
+			"kind": "support",
+			"Tier": 2,
+			"key": "0w"
+		},
+		{
+			"id": "support-considered-casting",
+			"name": "Considered Casting",
+			"kind": "support",
+			"Tier": 2,
+			"key": "0x"
+		},
+		{
+			"id": "support-crackling-barrier",
+			"name": "Crackling Barrier",
+			"kind": "support",
+			"Tier": 2,
+			"key": "0y"
+		},
+		{
+			"id": "support-blind-i",
+			"name": "Blind I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "0z"
+		},
+		{
+			"id": "support-chain-ii",
+			"name": "Chain II",
+			"kind": "support",
+			"Tier": 2,
+			"key": "10"
+		},
+		{
+			"id": "support-maim",
+			"name": "Maim",
+			"kind": "support",
+			"Tier": 2,
+			"key": "11"
+		},
+		{
+			"id": "support-multishot-ii",
+			"name": "Multishot II",
+			"kind": "support",
+			"Tier": 2,
+			"key": "12"
+		},
+		{
+			"id": "support-aftershock-i",
+			"name": "Aftershock I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "13"
+		},
+		{
+			"id": "support-stun-i",
+			"name": "Stun I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "14"
+		},
+		{
+			"id": "support-life-leech-i",
+			"name": "Life Leech I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "15"
+		},
+		{
+			"id": "support-armour-break-i",
+			"name": "Armour Break I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "16"
+		},
+		{
+			"id": "unearth",
+			"name": "Unearth",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "17"
+		},
+		{
+			"id": "bone-cage",
+			"name": "Bone Cage",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "18"
+		},
+		{
+			"id": "essence-drain",
+			"name": "Essence Drain",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "19"
+		},
+		{
+			"id": "skeletal-arsonist",
+			"name": "Skeletal Arsonist",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "1a"
+		},
+		{
+			"id": "raise-zombie",
+			"name": "Raise Zombie",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "1b"
+		},
+		{
+			"id": "bonestorm",
+			"name": "Bonestorm",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "1c"
+		},
+		{
+			"id": "pain-offering",
+			"name": "Pain Offering",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "1d"
+		},
+		{
+			"id": "skeletal-frost-mage",
+			"name": "Skeletal Frost Mage",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "1e"
+		},
+		{
+			"id": "vulnerability",
+			"name": "Vulnerability",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "1f"
+		},
+		{
+			"id": "bind-spectre",
+			"name": "Bind Spectre",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "1g"
+		},
+		{
+			"id": "detonate-dead",
+			"name": "Detonate Dead",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "1h"
+		},
+		{
+			"id": "profane-ritual",
+			"name": "Profane Ritual",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "1i"
+		},
+		{
+			"id": "skeletal-reaver",
+			"name": "Skeletal Reaver",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "1j"
+		},
+		{
+			"id": "despair",
+			"name": "Despair",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "1k"
+		},
+		{
+			"id": "dark-effigy",
+			"name": "Dark Effigy",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "1l"
+		},
+		{
+			"id": "skeletal-storm-mage",
+			"name": "Skeletal Storm Mage",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "1m"
+		},
+		{
+			"id": "hexblast",
+			"name": "Hexblast",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "1n"
+		},
+		{
+			"id": "bone-offering",
+			"name": "Bone Offering",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "1o"
+		},
+		{
+			"id": "skeletal-brute",
+			"name": "Skeletal Brute",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "1p"
+		},
+		{
+			"id": "skeletal-cleric",
+			"name": "Skeletal Cleric",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "1q"
+		},
+		{
+			"id": "soul-offering",
+			"name": "Soul Offering",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "1r"
+		},
+		{
+			"id": "poisonburst-arrow",
+			"name": "Poisonburst Arrow",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "1s"
+		},
+		{
+			"id": "lightning-rod",
+			"name": "Lightning Rod",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "1t"
+		},
+		{
+			"id": "freezing-salvo",
+			"name": "Freezing Salvo",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "1u"
+		},
+		{
+			"id": "stormcaller-arrow",
+			"name": "Stormcaller Arrow",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "1v"
+		},
+		{
+			"id": "snipe",
+			"name": "Snipe",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "1w"
+		},
+		{
+			"id": "vine-arrow",
+			"name": "Vine Arrow",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "1x"
+		},
+		{
+			"id": "ice-tipped-arrows",
+			"name": "Ice-Tipped Arrows",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "1y"
+		},
+		{
+			"id": "barrage",
+			"name": "Barrage",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "1z"
+		},
+		{
+			"id": "toxic-growth",
+			"name": "Toxic Growth",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "20"
+		},
+		{
+			"id": "electrocuting-arrow",
+			"name": "Electrocuting Arrow",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "21"
+		},
+		{
+			"id": "gas-arrow",
+			"name": "Gas Arrow",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "22"
+		},
+		{
+			"id": "voltaic-mark",
+			"name": "Voltaic Mark",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "23"
+		},
+		{
+			"id": "freezing-mark",
+			"name": "Freezing Mark",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "24"
+		},
+		{
+			"id": "snipers-mark",
+			"name": "Sniper's Mark",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "25"
+		},
+		{
+			"id": "ice-shot",
+			"name": "Ice Shot",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "26"
+		},
+		{
+			"id": "detonating-arrow",
+			"name": "Detonating Arrow",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "27"
+		},
+		{
+			"id": "rain-of-arrows",
+			"name": "Rain of Arrows",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "28"
+		},
+		{
+			"id": "shockchain-arrow",
+			"name": "Shockchain Arrow",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "29"
+		},
+		{
+			"id": "tornado-shot",
+			"name": "Tornado Shot",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "2a"
+		},
+		{
+			"id": "magnetic-salvo",
+			"name": "Magnetic Salvo",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "2b"
+		},
+		{
+			"id": "spiral-volley",
+			"name": "Spiral Volley",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "2c"
+		},
+		{
+			"id": "toxic-domain",
+			"name": "Toxic Domain",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "2d"
+		},
+		{
+			"id": "rolling-slam",
+			"name": "Rolling Slam",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "2e"
+		},
+		{
+			"id": "earthquake",
+			"name": "Earthquake",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "2f"
+		},
+		{
+			"id": "shield-charge",
+			"name": "Shield Charge",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "2g"
+		},
+		{
+			"id": "shockwave-totem",
+			"name": "Shockwave Totem",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "2h"
+		},
+		{
+			"id": "infernal-cry",
+			"name": "Infernal Cry",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "2i"
+		},
+		{
+			"id": "molten-blast",
+			"name": "Molten Blast",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "2j"
+		},
+		{
+			"id": "perfect-strike",
+			"name": "Perfect Strike",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "2k"
+		},
+		{
+			"id": "resonating-shield",
+			"name": "Resonating Shield",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "2l"
+		},
+		{
+			"id": "shield-wall",
+			"name": "Shield Wall",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "2m"
+		},
+		{
+			"id": "earthshatter",
+			"name": "Earthshatter",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "2n"
+		},
+		{
+			"id": "volcanic-fissure",
+			"name": "Volcanic Fissure",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "2o"
+		},
+		{
+			"id": "leap-slam",
+			"name": "Leap Slam",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "2p"
+		},
+		{
+			"id": "fortifying-cry",
+			"name": "Fortifying Cry",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "2q"
+		},
+		{
+			"id": "forge-hammer",
+			"name": "Forge Hammer",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "2r"
+		},
+		{
+			"id": "sunder",
+			"name": "Sunder",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "2s"
+		},
+		{
+			"id": "supercharged-slam",
+			"name": "Supercharged Slam",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "2t"
+		},
+		{
+			"id": "seismic-cry",
+			"name": "Seismic Cry",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "2u"
+		},
+		{
+			"id": "stampede",
+			"name": "Stampede",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "2v"
+		},
+		{
+			"id": "ancestral-cry",
+			"name": "Ancestral Cry",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "2w"
+		},
+		{
+			"id": "hammer-of-the-gods",
+			"name": "Hammer of the Gods",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "2x"
+		},
+		{
+			"id": "ancestral-warrior-totem",
+			"name": "Ancestral Warrior Totem",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "2y"
+		},
+		{
+			"id": "spark",
+			"name": "Spark",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "2z"
+		},
+		{
+			"id": "ice-nova",
+			"name": "Ice Nova",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "30"
+		},
+		{
+			"id": "frost-darts",
+			"name": "Frost Darts",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "31"
+		},
+		{
+			"id": "living-bomb",
+			"name": "Living Bomb",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "32"
+		},
+		{
+			"id": "orb-of-storms",
+			"name": "Orb of Storms",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "33"
+		},
+		{
+			"id": "arc",
+			"name": "Arc",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "34"
+		},
+		{
+			"id": "frostbolt",
+			"name": "Frostbolt",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "35"
+		},
+		{
+			"id": "snap",
+			"name": "Snap",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "36"
+		},
+		{
+			"id": "ember-fusillade",
+			"name": "Ember Fusillade",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "37"
+		},
+		{
+			"id": "elemental-weakness",
+			"name": "Elemental Weakness",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "38"
+		},
+		{
+			"id": "mana-tempest",
+			"name": "Mana Tempest",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "39"
+		},
+		{
+			"id": "temporal-chains",
+			"name": "Temporal Chains",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "3a"
+		},
+		{
+			"id": "incinerate",
+			"name": "Incinerate",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "3b"
+		},
+		{
+			"id": "lightning-warp",
+			"name": "Lightning Warp",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "3c"
+		},
+		{
+			"id": "frost-wall",
+			"name": "Frost Wall",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "3d"
+		},
+		{
+			"id": "ball-lightning",
+			"name": "Ball Lightning",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "3e"
+		},
+		{
+			"id": "firestorm",
+			"name": "Firestorm",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "3f"
+		},
+		{
+			"id": "comet",
+			"name": "Comet",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "3g"
+		},
+		{
+			"id": "flameblast",
+			"name": "Flameblast",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "3h"
+		},
+		{
+			"id": "eye-of-winter",
+			"name": "Eye of Winter",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "3i"
+		},
+		{
+			"id": "lightning-conduit",
+			"name": "Lightning Conduit",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "3j"
+		},
+		{
+			"id": "whirling-slash",
+			"name": "Whirling Slash",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "3k"
+		},
+		{
+			"id": "twister",
+			"name": "Twister",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "3l"
+		},
+		{
+			"id": "rake",
+			"name": "Rake",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "3m"
+		},
+		{
+			"id": "fangs-of-frost",
+			"name": "Fangs of Frost",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "3n"
+		},
+		{
+			"id": "lightning-spear",
+			"name": "Lightning Spear",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "3o"
+		},
+		{
+			"id": "rapid-assault",
+			"name": "Rapid Assault",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "3p"
+		},
+		{
+			"id": "storm-lance",
+			"name": "Storm Lance",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "3q"
+		},
+		{
+			"id": "spearfield",
+			"name": "Spearfield",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "3r"
+		},
+		{
+			"id": "glacial-lance",
+			"name": "Glacial Lance",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "3s"
+		},
+		{
+			"id": "blood-hunt",
+			"name": "Blood Hunt",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "3t"
+		},
+		{
+			"id": "tame-beast",
+			"name": "Tame Beast",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "3u"
+		},
+		{
+			"id": "thunderous-leap",
+			"name": "Thunderous Leap",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "3v"
+		},
+		{
+			"id": "primal-strikes",
+			"name": "Primal Strikes",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "3w"
+		},
+		{
+			"id": "bloodhounds-mark",
+			"name": "Bloodhound's Mark",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "3x"
+		},
+		{
+			"id": "elemental-sundering",
+			"name": "Elemental Sundering",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "3y"
+		},
+		{
+			"id": "whirlwind-lance",
+			"name": "Whirlwind Lance",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "3z"
+		},
+		{
+			"id": "spear-of-solaris",
+			"name": "Spear of Solaris",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "40"
+		},
+		{
+			"id": "wind-serpents-fury",
+			"name": "Wind Serpent's Fury",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "41"
+		},
+		{
+			"id": "explosive-grenade",
+			"name": "Explosive Grenade",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "42"
+		},
+		{
+			"id": "permafrost-bolts",
+			"name": "Permafrost Bolts",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "43"
+		},
+		{
+			"id": "fragmentation-rounds",
+			"name": "Fragmentation Rounds",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "44"
+		},
+		{
+			"id": "armour-piercing-rounds",
+			"name": "Armour Piercing Rounds",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "45"
+		},
+		{
+			"id": "flash-grenade",
+			"name": "Flash Grenade",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "46"
+		},
+		{
+			"id": "high-velocity-rounds",
+			"name": "High Velocity Rounds",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "47"
+		},
+		{
+			"id": "incendiary-shot",
+			"name": "Incendiary Shot",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "48"
+		},
+		{
+			"id": "galvanic-shards",
+			"name": "Galvanic Shards",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "49"
+		},
+		{
+			"id": "ice-shards",
+			"name": "Ice Shards",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "4a"
+		},
+		{
+			"id": "gas-grenade",
+			"name": "Gas Grenade",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "4b"
+		},
+		{
+			"id": "rapid-shot",
+			"name": "Rapid Shot",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "4c"
+		},
+		{
+			"id": "artillery-ballista",
+			"name": "Artillery Ballista",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "4d"
+		},
+		{
+			"id": "glacial-bolt",
+			"name": "Glacial Bolt",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "4e"
+		},
+		{
+			"id": "explosive-shot",
+			"name": "Explosive Shot",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "4f"
+		},
+		{
+			"id": "voltaic-grenade",
+			"name": "Voltaic Grenade",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "4g"
+		},
+		{
+			"id": "oil-grenade",
+			"name": "Oil Grenade",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "4h"
+		},
+		{
+			"id": "siege-ballista",
+			"name": "Siege Ballista",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "4i"
+		},
+		{
+			"id": "stormblast-bolts",
+			"name": "Stormblast Bolts",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "4j"
+		},
+		{
+			"id": "hailstorm-rounds",
+			"name": "Hailstorm Rounds",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "4k"
+		},
+		{
+			"id": "shockburst-rounds",
+			"name": "Shockburst Rounds",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "4l"
+		},
+		{
+			"id": "emergency-reload",
+			"name": "Emergency Reload",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "4m"
+		},
+		{
+			"id": "mortar-cannon",
+			"name": "Mortar Cannon",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "4n"
+		},
+		{
+			"id": "siege-cascade",
+			"name": "Siege Cascade",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "4o"
+		},
+		{
+			"id": "plasma-blast",
+			"name": "Plasma Blast",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "4p"
+		},
+		{
+			"id": "cluster-grenade",
+			"name": "Cluster Grenade",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "4q"
+		},
+		{
+			"id": "falling-thunder",
+			"name": "Falling Thunder",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "4r"
+		},
+		{
+			"id": "frozen-locus",
+			"name": "Frozen Locus",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "4s"
+		},
+		{
+			"id": "killing-palm",
+			"name": "Killing Palm",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "4t"
+		},
+		{
+			"id": "glacial-cascade",
+			"name": "Glacial Cascade",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "4u"
+		},
+		{
+			"id": "staggering-palm",
+			"name": "Staggering Palm",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "4v"
+		},
+		{
+			"id": "tempest-bell",
+			"name": "Tempest Bell",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "4w"
+		},
+		{
+			"id": "wind-blast",
+			"name": "Wind Blast",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "4x"
+		},
+		{
+			"id": "ice-strike",
+			"name": "Ice Strike",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "4y"
+		},
+		{
+			"id": "tempest-flurry",
+			"name": "Tempest Flurry",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "4z"
+		},
+		{
+			"id": "vaulting-impact",
+			"name": "Vaulting Impact",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "50"
+		},
+		{
+			"id": "wave-of-frost",
+			"name": "Wave of Frost",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "51"
+		},
+		{
+			"id": "siphoning-strike",
+			"name": "Siphoning Strike",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "52"
+		},
+		{
+			"id": "storm-wave",
+			"name": "Storm Wave",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "53"
+		},
+		{
+			"id": "charged-staff",
+			"name": "Charged Staff",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "54"
+		},
+		{
+			"id": "mantra-of-destruction",
+			"name": "Mantra of Destruction",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "55"
+		},
+		{
+			"id": "hand-of-chayula",
+			"name": "Hand of Chayula",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "56"
+		},
+		{
+			"id": "shattering-palm",
+			"name": "Shattering Palm",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "57"
+		},
+		{
+			"id": "whirling-assault",
+			"name": "Whirling Assault",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "58"
+		},
+		{
+			"id": "flicker-strike",
+			"name": "Flicker Strike",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "59"
+		},
+		{
+			"id": "gathering-storm",
+			"name": "Gathering Storm",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "5a"
+		},
+		{
+			"id": "lunar-assault",
+			"name": "Lunar Assault",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "5b"
+		},
+		{
+			"id": "entangle",
+			"name": "Entangle",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "5c"
+		},
+		{
+			"id": "volcano",
+			"name": "Volcano",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "5d"
+		},
+		{
+			"id": "furious-slam",
+			"name": "Furious Slam",
+			"kind": "skill",
+			"Tier": 1,
+			"key": "5e"
+		},
+		{
+			"id": "rolling-magma",
+			"name": "Rolling Magma",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "5f"
+		},
+		{
+			"id": "wing-blast",
+			"name": "Wing Blast",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "5g"
+		},
+		{
+			"id": "pounce",
+			"name": "Pounce",
+			"kind": "skill",
+			"Tier": 3,
+			"key": "5h"
+		},
+		{
+			"id": "thunderstorm",
+			"name": "Thunderstorm",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "5i"
+		},
+		{
+			"id": "devour",
+			"name": "Devour",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "5j"
+		},
+		{
+			"id": "arctic-howl",
+			"name": "Arctic Howl",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "5k"
+		},
+		{
+			"id": "fury-of-the-mountain",
+			"name": "Fury of the Mountain",
+			"kind": "skill",
+			"Tier": 5,
+			"key": "5l"
+		},
+		{
+			"id": "ferocious-roar",
+			"name": "Ferocious Roar",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "5m"
+		},
+		{
+			"id": "spell-totem",
+			"name": "Spell Totem",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "5n"
+		},
+		{
+			"id": "cross-slash",
+			"name": "Cross Slash",
+			"kind": "skill",
+			"Tier": 7,
+			"key": "5o"
+		},
+		{
+			"id": "thrashing-vines",
+			"name": "Thrashing Vines",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "5p"
+		},
+		{
+			"id": "oil-barrage",
+			"name": "Oil Barrage",
+			"kind": "skill",
+			"Tier": 9,
+			"key": "5q"
+		},
+		{
+			"id": "rampage",
+			"name": "Rampage",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "5r"
+		},
+		{
+			"id": "tornado",
+			"name": "Tornado",
+			"kind": "skill",
+			"Tier": 11,
+			"key": "5s"
+		},
+		{
+			"id": "flame-breath",
+			"name": "Flame Breath",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "5t"
+		},
+		{
+			"id": "lunar-blessing",
+			"name": "Lunar Blessing",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "5u"
+		},
+		{
+			"id": "walking-calamity",
+			"name": "Walking Calamity",
+			"kind": "skill",
+			"Tier": 13,
+			"key": "5v"
+		},
+		{
+			"id": "support-ambush",
+			"name": "Ambush",
+			"kind": "support",
+			"Tier": 1,
+			"key": "5x"
+		},
+		{
+			"id": "support-arcane-surge",
+			"name": "Arcane Surge",
+			"kind": "support",
+			"Tier": 1,
+			"key": "5y"
+		},
+		{
+			"id": "support-armour-explosion",
+			"name": "Armour Explosion",
+			"kind": "support",
+			"Tier": 1,
+			"key": "5z"
+		},
+		{
+			"id": "support-battershout",
+			"name": "Battershout",
+			"kind": "support",
+			"Tier": 1,
+			"key": "60"
+		},
+		{
+			"id": "support-blindside",
+			"name": "Blindside",
+			"kind": "support",
+			"Tier": 1,
+			"key": "61"
+		},
+		{
+			"id": "support-brink-i",
+			"name": "Brink I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "62"
+		},
+		{
+			"id": "support-brutality-i",
+			"name": "Brutality I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "63"
+		},
+		{
+			"id": "support-charge-profusion-i",
+			"name": "Charge Profusion I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "64"
+		},
+		{
+			"id": "support-clarity-i",
+			"name": "Clarity I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "65"
+		},
+		{
+			"id": "support-cold-attunement",
+			"name": "Cold Attunement",
+			"kind": "support",
+			"Tier": 1,
+			"key": "66"
+		},
+		{
+			"id": "support-combo-finisher-i",
+			"name": "Combo Finisher I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "67"
+		},
+		{
+			"id": "support-compressed-duration-i",
+			"name": "Compressed Duration I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "68"
+		},
+		{
+			"id": "support-concentrated-area",
+			"name": "Concentrated Area",
+			"kind": "support",
+			"Tier": 1,
+			"key": "69"
+		},
+		{
+			"id": "support-controlled-destruction",
+			"name": "Controlled Destruction",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6a"
+		},
+		{
+			"id": "support-corrosion",
+			"name": "Corrosion",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6b"
+		},
+		{
+			"id": "support-coursing-current",
+			"name": "Coursing Current",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6c"
+		},
+		{
+			"id": "support-creeping-chill",
+			"name": "Creeping Chill",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6d"
+		},
+		{
+			"id": "support-crescendo-i",
+			"name": "Crescendo I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6e"
+		},
+		{
+			"id": "support-crystalline-shards",
+			"name": "Crystalline Shards",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6f"
+		},
+		{
+			"id": "support-deep-freeze",
+			"name": "Deep Freeze",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6g"
+		},
+		{
+			"id": "support-double-barrel-i",
+			"name": "Double Barrel I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6h"
+		},
+		{
+			"id": "support-efficiency-i",
+			"name": "Efficiency I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6i"
+		},
+		{
+			"id": "support-elemental-armament-i",
+			"name": "Elemental Armament I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6j"
+		},
+		{
+			"id": "support-elemental-army",
+			"name": "Elemental Army",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6k"
+		},
+		{
+			"id": "support-enduring-impact-i",
+			"name": "Enduring Impact I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6l"
+		},
+		{
+			"id": "support-escalating-poison",
+			"name": "Escalating Poison",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6m"
+		},
+		{
+			"id": "support-eternal-flame-i",
+			"name": "Eternal Flame I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6n"
+		},
+		{
+			"id": "support-execute-i",
+			"name": "Execute I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6o"
+		},
+		{
+			"id": "support-fist-of-war-i",
+			"name": "Fist of War I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6p"
+		},
+		{
+			"id": "support-fortress-i",
+			"name": "Fortress I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6q"
+		},
+		{
+			"id": "support-heightened-accuracy-i",
+			"name": "Heightened Accuracy I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6r"
+		},
+		{
+			"id": "support-heightened-curse",
+			"name": "Heightened Curse",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6s"
+		},
+		{
+			"id": "support-hourglass",
+			"name": "Hourglass",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6t"
+		},
+		{
+			"id": "support-ice-bite-i",
+			"name": "Ice Bite I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6u"
+		},
+		{
+			"id": "support-impact-shockwave",
+			"name": "Impact Shockwave",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6v"
+		},
+		{
+			"id": "support-impending-doom",
+			"name": "Impending Doom",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6w"
+		},
+		{
+			"id": "support-innervate",
+			"name": "Innervate",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6x"
+		},
+		{
+			"id": "support-last-gasp",
+			"name": "Last Gasp",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6y"
+		},
+		{
+			"id": "support-life-drain",
+			"name": "Life Drain",
+			"kind": "support",
+			"Tier": 1,
+			"key": "6z"
+		},
+		{
+			"id": "support-magnified-area-i",
+			"name": "Magnified Area I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "70"
+		},
+		{
+			"id": "support-mark-of-siphoning",
+			"name": "Mark of Siphoning",
+			"kind": "support",
+			"Tier": 1,
+			"key": "71"
+		},
+		{
+			"id": "support-meat-shield-i",
+			"name": "Meat Shield I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "72"
+		},
+		{
+			"id": "support-minion-pact-i",
+			"name": "Minion Pact I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "73"
+		},
+		{
+			"id": "support-opening-move",
+			"name": "Opening Move",
+			"kind": "support",
+			"Tier": 1,
+			"key": "74"
+		},
+		{
+			"id": "support-overabundance-i",
+			"name": "Overabundance I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "75"
+		},
+		{
+			"id": "support-perpetual-charge",
+			"name": "Perpetual Charge",
+			"kind": "support",
+			"Tier": 1,
+			"key": "76"
+		},
+		{
+			"id": "support-pin-i",
+			"name": "Pin I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "77"
+		},
+		{
+			"id": "support-projectile-acceleration-i",
+			"name": "Projectile Acceleration I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "78"
+		},
+		{
+			"id": "support-projectile-deceleration-i",
+			"name": "Projectile Deceleration I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "79"
+		},
+		{
+			"id": "support-prolonged-duration-i",
+			"name": "Prolonged Duration I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7a"
+		},
+		{
+			"id": "support-pursuit-i",
+			"name": "Pursuit I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7b"
+		},
+		{
+			"id": "support-rapid-casting-i",
+			"name": "Rapid Casting I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7c"
+		},
+		{
+			"id": "support-retreat-i",
+			"name": "Retreat I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7d"
+		},
+		{
+			"id": "support-shock",
+			"name": "Shock",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7e"
+		},
+		{
+			"id": "support-slow-potency",
+			"name": "Slow Potency",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7f"
+		},
+		{
+			"id": "support-spell-cascade",
+			"name": "Spell Cascade",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7g"
+		},
+		{
+			"id": "support-steadfast-i",
+			"name": "Steadfast I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7h"
+		},
+		{
+			"id": "support-swift-affliction-i",
+			"name": "Swift Affliction I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7i"
+		},
+		{
+			"id": "support-thrill-of-the-kill",
+			"name": "Thrill of the Kill",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7j"
+		},
+		{
+			"id": "support-tireless",
+			"name": "Tireless",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7k"
+		},
+		{
+			"id": "support-unleash",
+			"name": "Unleash",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7l"
+		},
+		{
+			"id": "support-upheaval-i",
+			"name": "Upheaval I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7m"
+		},
+		{
+			"id": "support-vanguard-i",
+			"name": "Vanguard I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7n"
+		},
+		{
+			"id": "support-window-of-opportunity-i",
+			"name": "Window of Opportunity I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7o"
+		},
+		{
+			"id": "support-withering-touch",
+			"name": "Withering Touch",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7p"
+		},
+		{
+			"id": "support-zenith-i",
+			"name": "Zenith I",
+			"kind": "support",
+			"Tier": 1,
+			"key": "7q"
+		},
+		{
+			"id": "support-accelerated-growth",
+			"name": "Accelerated Growth",
+			"kind": "support",
+			"Tier": 2,
+			"key": "7r"
+		},
+		{
+			"id": "support-acrimony",
+			"name": "Acrimony",
+			"kind": "support",
+			"Tier": 2,
+			"key": "7s"
+		},
+		{
+			"id": "support-adhesive-grenades-i",
+			"name": "Adhesive Grenades I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "7t"
+		},
+		{
+			"id": "support-admixture",
+			"name": "Admixture",
+			"kind": "support",
+			"Tier": 2,
+			"key": "7u"
+		},
+		{
+			"id": "support-ambrosia",
+			"name": "Ambrosia",
+			"kind": "support",
+			"Tier": 2,
+			"key": "7v"
+		},
+		{
+			"id": "support-ammo-conservation-i",
+			"name": "Ammo Conservation I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "7w"
+		},
+		{
+			"id": "support-behead-i",
+			"name": "Behead I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "7x"
+		},
+		{
+			"id": "support-bidding-i",
+			"name": "Bidding I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "7y"
+		},
+		{
+			"id": "support-boundless-energy-i",
+			"name": "Boundless Energy I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "7z"
+		},
+		{
+			"id": "support-bounty-i",
+			"name": "Bounty I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "80"
+		},
+		{
+			"id": "support-brutality-ii",
+			"name": "Brutality II",
+			"kind": "support",
+			"Tier": 2,
+			"key": "81"
+		},
+		{
+			"id": "support-bursting-plague",
+			"name": "Bursting Plague",
+			"kind": "support",
+			"Tier": 2,
+			"key": "82"
+		},
+		{
+			"id": "support-cadence",
+			"name": "Cadence",
+			"kind": "support",
+			"Tier": 2,
+			"key": "83"
+		},
+		{
+			"id": "support-catharsis",
+			"name": "Catharsis",
+			"kind": "support",
+			"Tier": 2,
+			"key": "84"
+		},
+		{
+			"id": "support-cold-penetration",
+			"name": "Cold Penetration",
+			"kind": "support",
+			"Tier": 2,
+			"key": "85"
+		},
+		{
+			"id": "support-commiserate",
+			"name": "Commiserate",
+			"kind": "support",
+			"Tier": 2,
+			"key": "86"
+		},
+		{
+			"id": "support-concoct-i",
+			"name": "Concoct I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "87"
+		},
+		{
+			"id": "support-crater",
+			"name": "Crater",
+			"kind": "support",
+			"Tier": 2,
+			"key": "88"
+		},
+		{
+			"id": "support-danse-macabre",
+			"name": "Danse Macabre",
+			"kind": "support",
+			"Tier": 2,
+			"key": "89"
+		},
+		{
+			"id": "support-deadly-poison-i",
+			"name": "Deadly Poison I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8a"
+		},
+		{
+			"id": "support-deathmarch",
+			"name": "Deathmarch",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8b"
+		},
+		{
+			"id": "support-defy-i",
+			"name": "Defy I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8c"
+		},
+		{
+			"id": "support-delayed-gratification",
+			"name": "Delayed Gratification",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8d"
+		},
+		{
+			"id": "support-direstrike-i",
+			"name": "Direstrike I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8e"
+		},
+		{
+			"id": "support-double-barrel-ii",
+			"name": "Double Barrel II",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8f"
+		},
+		{
+			"id": "support-durability",
+			"name": "Durability",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8g"
+		},
+		{
+			"id": "support-electrocute",
+			"name": "Electrocute",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8h"
+		},
+		{
+			"id": "support-elemental-armament-ii",
+			"name": "Elemental Armament II",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8i"
+		},
+		{
+			"id": "support-embitter",
+			"name": "Embitter",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8j"
+		},
+		{
+			"id": "support-empowered-sparks-i",
+			"name": "Empowered Sparks I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8k"
+		},
+		{
+			"id": "support-encroaching-ground",
+			"name": "Encroaching Ground",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8l"
+		},
+		{
+			"id": "support-excise",
+			"name": "Excise",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8m"
+		},
+		{
+			"id": "support-exploit-weakness",
+			"name": "Exploit Weakness",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8n"
+		},
+		{
+			"id": "support-fan-the-flames",
+			"name": "Fan The Flames",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8o"
+		},
+		{
+			"id": "support-fiery-death",
+			"name": "Fiery Death",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8p"
+		},
+		{
+			"id": "support-fire-penetration-i",
+			"name": "Fire Penetration I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8q"
+		},
+		{
+			"id": "support-focused-curse",
+			"name": "Focused Curse",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8r"
+		},
+		{
+			"id": "support-font-of-blood",
+			"name": "Font of Blood",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8s"
+		},
+		{
+			"id": "support-font-of-mana",
+			"name": "Font of Mana",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8t"
+		},
+		{
+			"id": "support-freeze",
+			"name": "Freeze",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8u"
+		},
+		{
+			"id": "support-frenzied-riposte",
+			"name": "Frenzied Riposte",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8v"
+		},
+		{
+			"id": "support-fresh-clip-i",
+			"name": "Fresh Clip I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8w"
+		},
+		{
+			"id": "support-frost-nexus",
+			"name": "Frost Nexus",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8x"
+		},
+		{
+			"id": "support-frozen-spite",
+			"name": "Frozen Spite",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8y"
+		},
+		{
+			"id": "support-glacier",
+			"name": "Glacier",
+			"kind": "support",
+			"Tier": 2,
+			"key": "8z"
+		},
+		{
+			"id": "support-gorge",
+			"name": "Gorge",
+			"kind": "support",
+			"Tier": 2,
+			"key": "90"
+		},
+		{
+			"id": "support-hardy-totems-i",
+			"name": "Hardy Totems I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "91"
+		},
+		{
+			"id": "support-harmonic-remnants-i",
+			"name": "Harmonic Remnants I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "92"
+		},
+		{
+			"id": "support-heightened-charges",
+			"name": "Heightened Charges",
+			"kind": "support",
+			"Tier": 2,
+			"key": "93"
+		},
+		{
+			"id": "support-herbalism-i",
+			"name": "Herbalism I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "94"
+		},
+		{
+			"id": "support-icicle",
+			"name": "Icicle",
+			"kind": "support",
+			"Tier": 2,
+			"key": "95"
+		},
+		{
+			"id": "support-infernal-legion-i",
+			"name": "Infernal Legion I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "96"
+		},
+		{
+			"id": "support-inhibitor",
+			"name": "Inhibitor",
+			"kind": "support",
+			"Tier": 2,
+			"key": "97"
+		},
+		{
+			"id": "support-intense-agony",
+			"name": "Intense Agony",
+			"kind": "support",
+			"Tier": 2,
+			"key": "98"
+		},
+		{
+			"id": "support-jagged-ground-i",
+			"name": "Jagged Ground I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "99"
+		},
+		{
+			"id": "support-lasting-shock",
+			"name": "Lasting Shock",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9a"
+		},
+		{
+			"id": "support-lifetap",
+			"name": "Lifetap",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9b"
+		},
+		{
+			"id": "support-lightning-penetration",
+			"name": "Lightning Penetration",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9c"
+		},
+		{
+			"id": "support-living-lightning",
+			"name": "Living Lightning",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9d"
+		},
+		{
+			"id": "support-longshot-i",
+			"name": "Longshot I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9e"
+		},
+		{
+			"id": "support-loyalty",
+			"name": "Loyalty",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9f"
+		},
+		{
+			"id": "support-mana-flare",
+			"name": "Mana Flare",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9g"
+		},
+		{
+			"id": "support-mana-leech",
+			"name": "Mana Leech",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9h"
+		},
+		{
+			"id": "support-mark-for-death",
+			"name": "Mark for Death",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9i"
+		},
+		{
+			"id": "support-minion-instability",
+			"name": "Minion Instability",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9j"
+		},
+		{
+			"id": "support-minion-splash-i",
+			"name": "Minion Splash I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9k"
+		},
+		{
+			"id": "support-momentum",
+			"name": "Momentum",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9l"
+		},
+		{
+			"id": "support-mysticism-i",
+			"name": "Mysticism I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9m"
+		},
+		{
+			"id": "support-nova-projectiles-i",
+			"name": "Nova Projectiles I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9n"
+		},
+		{
+			"id": "support-overreach",
+			"name": "Overreach",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9o"
+		},
+		{
+			"id": "support-persistent-ground-i",
+			"name": "Persistent Ground I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9p"
+		},
+		{
+			"id": "support-pin-ii",
+			"name": "Pin II",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9q"
+		},
+		{
+			"id": "support-pinpoint-critical",
+			"name": "Pinpoint Critical",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9r"
+		},
+		{
+			"id": "support-potent-exposure",
+			"name": "Potent Exposure",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9s"
+		},
+		{
+			"id": "support-raging-cry",
+			"name": "Raging Cry",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9t"
+		},
+		{
+			"id": "support-refraction-i",
+			"name": "Refraction I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9u"
+		},
+		{
+			"id": "support-remnant-potency-i",
+			"name": "Remnant Potency I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9v"
+		},
+		{
+			"id": "support-retaliate-i",
+			"name": "Retaliate I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9w"
+		},
+		{
+			"id": "support-ricochet-i",
+			"name": "Ricochet I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9x"
+		},
+		{
+			"id": "support-rising-tempest",
+			"name": "Rising Tempest",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9y"
+		},
+		{
+			"id": "support-second-wind-i",
+			"name": "Second Wind I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "9z"
+		},
+		{
+			"id": "support-selfless-remnants",
+			"name": "Selfless Remnants",
+			"kind": "support",
+			"Tier": 2,
+			"key": "a0"
+		},
+		{
+			"id": "support-shock-conduction",
+			"name": "Shock Conduction",
+			"kind": "support",
+			"Tier": 2,
+			"key": "a1"
+		},
+		{
+			"id": "support-shocking-leap",
+			"name": "Shocking Leap",
+			"kind": "support",
+			"Tier": 2,
+			"key": "a2"
+		},
+		{
+			"id": "support-short-fuse-i",
+			"name": "Short Fuse I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "a3"
+		},
+		{
+			"id": "support-skittering-stone-i",
+			"name": "Skittering Stone I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "a4"
+		},
+		{
+			"id": "support-spell-echo",
+			"name": "Spell Echo",
+			"kind": "support",
+			"Tier": 2,
+			"key": "a5"
+		},
+		{
+			"id": "support-tectonic-slams",
+			"name": "Tectonic Slams",
+			"kind": "support",
+			"Tier": 2,
+			"key": "a6"
+		},
+		{
+			"id": "support-thornskin-i",
+			"name": "Thornskin I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "a7"
+		},
+		{
+			"id": "support-upwelling-i",
+			"name": "Upwelling I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "a8"
+		},
+		{
+			"id": "support-urgent-totems-i",
+			"name": "Urgent Totems I",
+			"kind": "support",
+			"Tier": 2,
+			"key": "a9"
+		},
+		{
+			"id": "support-vanguard-ii",
+			"name": "Vanguard II",
+			"kind": "support",
+			"Tier": 2,
+			"key": "aa"
+		},
+		{
+			"id": "support-volcanic-eruption",
+			"name": "Volcanic Eruption",
+			"kind": "support",
+			"Tier": 2,
+			"key": "ab"
+		},
+		{
+			"id": "support-volt",
+			"name": "Volt",
+			"kind": "support",
+			"Tier": 2,
+			"key": "ac"
+		},
+		{
+			"id": "support-wildfire",
+			"name": "Wildfire",
+			"kind": "support",
+			"Tier": 2,
+			"key": "ad"
+		},
+		{
+			"id": "support-adhesive-grenades-ii",
+			"name": "Adhesive Grenades II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ae"
+		},
+		{
+			"id": "support-alignment-i",
+			"name": "Alignment I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "af"
+		},
+		{
+			"id": "support-ambrosia-ii",
+			"name": "Ambrosia II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ag"
+		},
+		{
+			"id": "support-armour-break-ii",
+			"name": "Armour Break II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ah"
+		},
+		{
+			"id": "support-armour-demolisher-ii",
+			"name": "Armour Demolisher II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ai"
+		},
+		{
+			"id": "support-astral-projection",
+			"name": "Astral Projection",
+			"kind": "support",
+			"Tier": 3,
+			"key": "aj"
+		},
+		{
+			"id": "support-barbs-i",
+			"name": "Barbs I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ak"
+		},
+		{
+			"id": "support-behead-ii",
+			"name": "Behead II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "al"
+		},
+		{
+			"id": "support-biting-frost-i",
+			"name": "Biting Frost I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "am"
+		},
+		{
+			"id": "support-bleed-ii",
+			"name": "Bleed II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "an"
+		},
+		{
+			"id": "support-branching-fissures-i",
+			"name": "Branching Fissures I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ao"
+		},
+		{
+			"id": "support-brink-ii",
+			"name": "Brink II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ap"
+		},
+		{
+			"id": "support-brittle-armour",
+			"name": "Brittle Armour",
+			"kind": "support",
+			"Tier": 3,
+			"key": "aq"
+		},
+		{
+			"id": "support-caltrops",
+			"name": "Caltrops",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ar"
+		},
+		{
+			"id": "support-cannibalism-i",
+			"name": "Cannibalism I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "as"
+		},
+		{
+			"id": "support-chaos-attunement",
+			"name": "Chaos Attunement",
+			"kind": "support",
+			"Tier": 3,
+			"key": "at"
+		},
+		{
+			"id": "support-chaotic-freeze",
+			"name": "Chaotic Freeze",
+			"kind": "support",
+			"Tier": 3,
+			"key": "au"
+		},
+		{
+			"id": "support-charged-shots-i",
+			"name": "Charged Shots I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "av"
+		},
+		{
+			"id": "support-clash",
+			"name": "Clash",
+			"kind": "support",
+			"Tier": 3,
+			"key": "aw"
+		},
+		{
+			"id": "support-close-combat-i",
+			"name": "Close Combat I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ax"
+		},
+		{
+			"id": "support-combo-finisher-ii",
+			"name": "Combo Finisher II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ay"
+		},
+		{
+			"id": "support-compressed-duration-ii",
+			"name": "Compressed Duration II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "az"
+		},
+		{
+			"id": "support-cool-headed",
+			"name": "Cool Headed",
+			"kind": "support",
+			"Tier": 3,
+			"key": "b0"
+		},
+		{
+			"id": "support-cooldown-recovery-i",
+			"name": "Cooldown Recovery I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "b1"
+		},
+		{
+			"id": "support-corpse-conservation",
+			"name": "Corpse Conservation",
+			"kind": "support",
+			"Tier": 3,
+			"key": "b2"
+		},
+		{
+			"id": "support-corrupting-cry-i",
+			"name": "Corrupting Cry I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "b3"
+		},
+		{
+			"id": "support-culmination-i",
+			"name": "Culmination I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "b4"
+		},
+		{
+			"id": "support-cursed-ground",
+			"name": "Cursed Ground",
+			"kind": "support",
+			"Tier": 3,
+			"key": "b5"
+		},
+		{
+			"id": "support-deadly-herald",
+			"name": "Deadly Herald",
+			"kind": "support",
+			"Tier": 3,
+			"key": "b6"
+		},
+		{
+			"id": "support-deadly-resolve",
+			"name": "Deadly Resolve",
+			"kind": "support",
+			"Tier": 3,
+			"key": "b7"
+		},
+		{
+			"id": "support-decaying-hex",
+			"name": "Decaying Hex",
+			"kind": "support",
+			"Tier": 3,
+			"key": "b8"
+		},
+		{
+			"id": "support-deep-cuts-i",
+			"name": "Deep Cuts I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "b9"
+		},
+		{
+			"id": "support-deliberation",
+			"name": "Deliberation",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ba"
+		},
+		{
+			"id": "support-drain-ailments",
+			"name": "Drain Ailments",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bb"
+		},
+		{
+			"id": "support-electromagnetism",
+			"name": "Electromagnetism",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bc"
+		},
+		{
+			"id": "support-elemental-discharge",
+			"name": "Elemental Discharge",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bd"
+		},
+		{
+			"id": "support-elemental-focus",
+			"name": "Elemental Focus",
+			"kind": "support",
+			"Tier": 3,
+			"key": "be"
+		},
+		{
+			"id": "support-energy-capacitor",
+			"name": "Energy Capacitor",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bf"
+		},
+		{
+			"id": "support-energy-retention",
+			"name": "Energy Retention",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bg"
+		},
+		{
+			"id": "support-essence-harvest",
+			"name": "Essence Harvest",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bh"
+		},
+		{
+			"id": "support-eternal-flame-ii",
+			"name": "Eternal Flame II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bi"
+		},
+		{
+			"id": "support-eternal-mark",
+			"name": "Eternal Mark",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bj"
+		},
+		{
+			"id": "support-execrate",
+			"name": "Execrate",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bk"
+		},
+		{
+			"id": "support-extraction",
+			"name": "Extraction",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bl"
+		},
+		{
+			"id": "support-feeding-frenzy-i",
+			"name": "Feeding Frenzy I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bm"
+		},
+		{
+			"id": "support-fist-of-war-ii",
+			"name": "Fist of War II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bn"
+		},
+		{
+			"id": "support-fluke",
+			"name": "Fluke",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bo"
+		},
+		{
+			"id": "support-fork",
+			"name": "Fork",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bp"
+		},
+		{
+			"id": "support-fortress-ii",
+			"name": "Fortress II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bq"
+		},
+		{
+			"id": "support-frostfire",
+			"name": "Frostfire",
+			"kind": "support",
+			"Tier": 3,
+			"key": "br"
+		},
+		{
+			"id": "support-gambleshot",
+			"name": "Gambleshot",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bs"
+		},
+		{
+			"id": "support-haemocrystals",
+			"name": "Haemocrystals",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bt"
+		},
+		{
+			"id": "support-harmonic-remnants-ii",
+			"name": "Harmonic Remnants II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bu"
+		},
+		{
+			"id": "support-heightened-accuracy-ii",
+			"name": "Heightened Accuracy II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bv"
+		},
+		{
+			"id": "support-hex-bloom",
+			"name": "Hex Bloom",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bw"
+		},
+		{
+			"id": "support-ice-bite-ii",
+			"name": "Ice Bite II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bx"
+		},
+		{
+			"id": "support-ignite-ii",
+			"name": "Ignite II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "by"
+		},
+		{
+			"id": "support-immolate",
+			"name": "Immolate",
+			"kind": "support",
+			"Tier": 3,
+			"key": "bz"
+		},
+		{
+			"id": "support-inexorable-critical-i",
+			"name": "Inexorable Critical I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "c0"
+		},
+		{
+			"id": "support-knockback",
+			"name": "Knockback",
+			"kind": "support",
+			"Tier": 3,
+			"key": "c1"
+		},
+		{
+			"id": "support-life-leech-ii",
+			"name": "Life Leech II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "c2"
+		},
+		{
+			"id": "support-longshot-ii",
+			"name": "Longshot II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "c3"
+		},
+		{
+			"id": "support-magnified-area-ii",
+			"name": "Magnified Area II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "c4"
+		},
+		{
+			"id": "support-meat-shield-ii",
+			"name": "Meat Shield II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "c5"
+		},
+		{
+			"id": "support-mobility",
+			"name": "Mobility",
+			"kind": "support",
+			"Tier": 3,
+			"key": "c6"
+		},
+		{
+			"id": "support-muster",
+			"name": "Muster",
+			"kind": "support",
+			"Tier": 3,
+			"key": "c7"
+		},
+		{
+			"id": "support-neural-overload",
+			"name": "Neural Overload",
+			"kind": "support",
+			"Tier": 3,
+			"key": "c8"
+		},
+		{
+			"id": "support-persistent-ground-ii",
+			"name": "Persistent Ground II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "c9"
+		},
+		{
+			"id": "support-pierce-ii",
+			"name": "Pierce II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ca"
+		},
+		{
+			"id": "support-poison-ii",
+			"name": "Poison II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cb"
+		},
+		{
+			"id": "support-poison-spores",
+			"name": "Poison Spores",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cc"
+		},
+		{
+			"id": "support-practical-magic-i",
+			"name": "Practical Magic I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cd"
+		},
+		{
+			"id": "support-practiced-combo",
+			"name": "Practiced Combo",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ce"
+		},
+		{
+			"id": "support-projectile-deceleration-ii",
+			"name": "Projectile Deceleration II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cf"
+		},
+		{
+			"id": "support-prolonged-duration-ii",
+			"name": "Prolonged Duration II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cg"
+		},
+		{
+			"id": "support-punch-through",
+			"name": "Punch Through",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ch"
+		},
+		{
+			"id": "support-pursuit-ii",
+			"name": "Pursuit II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ci"
+		},
+		{
+			"id": "support-quill-burst",
+			"name": "Quill Burst",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cj"
+		},
+		{
+			"id": "support-rearm-i",
+			"name": "Rearm I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ck"
+		},
+		{
+			"id": "support-refraction-ii",
+			"name": "Refraction II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cl"
+		},
+		{
+			"id": "support-reinforced-totems-i",
+			"name": "Reinforced Totems I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cm"
+		},
+		{
+			"id": "support-remnant-potency-ii",
+			"name": "Remnant Potency II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cn"
+		},
+		{
+			"id": "support-rending-apex",
+			"name": "Rending Apex",
+			"kind": "support",
+			"Tier": 3,
+			"key": "co"
+		},
+		{
+			"id": "support-retreat-ii",
+			"name": "Retreat II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cp"
+		},
+		{
+			"id": "support-rip",
+			"name": "Rip",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cq"
+		},
+		{
+			"id": "support-ritualistic-curse",
+			"name": "Ritualistic Curse",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cr"
+		},
+		{
+			"id": "support-rupture",
+			"name": "Rupture",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cs"
+		},
+		{
+			"id": "support-sacrificial-lamb-ii",
+			"name": "Sacrificial Lamb II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "ct"
+		},
+		{
+			"id": "support-sacrificial-offering",
+			"name": "Sacrificial Offering",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cu"
+		},
+		{
+			"id": "support-salvo",
+			"name": "Salvo",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cv"
+		},
+		{
+			"id": "support-searing-flame-i",
+			"name": "Searing Flame I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cw"
+		},
+		{
+			"id": "support-soul-drain",
+			"name": "Soul Drain",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cx"
+		},
+		{
+			"id": "support-splinter-totem-i",
+			"name": "Splinter Totem I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cy"
+		},
+		{
+			"id": "support-static-shocks",
+			"name": "Static Shocks",
+			"kind": "support",
+			"Tier": 3,
+			"key": "cz"
+		},
+		{
+			"id": "support-steadfast-ii",
+			"name": "Steadfast II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "d0"
+		},
+		{
+			"id": "support-stoicism-i",
+			"name": "Stoicism I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "d1"
+		},
+		{
+			"id": "support-stormfire",
+			"name": "Stormfire",
+			"kind": "support",
+			"Tier": 3,
+			"key": "d2"
+		},
+		{
+			"id": "support-streamlined-rounds",
+			"name": "Streamlined Rounds",
+			"kind": "support",
+			"Tier": 3,
+			"key": "d3"
+		},
+		{
+			"id": "support-strong-hearted",
+			"name": "Strong Hearted",
+			"kind": "support",
+			"Tier": 3,
+			"key": "d4"
+		},
+		{
+			"id": "support-supercritical",
+			"name": "Supercritical",
+			"kind": "support",
+			"Tier": 3,
+			"key": "d5"
+		},
+		{
+			"id": "support-swift-affliction-ii",
+			"name": "Swift Affliction II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "d6"
+		},
+		{
+			"id": "support-tear",
+			"name": "Tear",
+			"kind": "support",
+			"Tier": 3,
+			"key": "d7"
+		},
+		{
+			"id": "support-thrill-of-the-kill-ii",
+			"name": "Thrill of the Kill II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "d8"
+		},
+		{
+			"id": "support-urgent-totems-ii",
+			"name": "Urgent Totems II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "d9"
+		},
+		{
+			"id": "support-verglas",
+			"name": "Verglas",
+			"kind": "support",
+			"Tier": 3,
+			"key": "da"
+		},
+		{
+			"id": "support-volatility",
+			"name": "Volatility",
+			"kind": "support",
+			"Tier": 3,
+			"key": "db"
+		},
+		{
+			"id": "support-warm-blooded",
+			"name": "Warm Blooded",
+			"kind": "support",
+			"Tier": 3,
+			"key": "dc"
+		},
+		{
+			"id": "support-wildshards-i",
+			"name": "Wildshards I",
+			"kind": "support",
+			"Tier": 3,
+			"key": "dd"
+		},
+		{
+			"id": "support-zenith-ii",
+			"name": "Zenith II",
+			"kind": "support",
+			"Tier": 3,
+			"key": "de"
+		},
+		{
+			"id": "support-advancing-storm",
+			"name": "Advancing Storm",
+			"kind": "support",
+			"Tier": 4,
+			"key": "df"
+		},
+		{
+			"id": "support-aftershock-ii",
+			"name": "Aftershock II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dg"
+		},
+		{
+			"id": "support-alignment-ii",
+			"name": "Alignment II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dh"
+		},
+		{
+			"id": "support-ammo-conservation-ii",
+			"name": "Ammo Conservation II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "di"
+		},
+		{
+			"id": "support-ancestral-call-i",
+			"name": "Ancestral Call I",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dj"
+		},
+		{
+			"id": "support-armour-break-iii",
+			"name": "Armour Break III",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dk"
+		},
+		{
+			"id": "support-bidding-ii",
+			"name": "Bidding II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dl"
+		},
+		{
+			"id": "support-blazing-critical",
+			"name": "Blazing Critical",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dm"
+		},
+		{
+			"id": "support-boundless-energy-ii",
+			"name": "Boundless Energy II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dn"
+		},
+		{
+			"id": "support-bounty-ii",
+			"name": "Bounty II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "do"
+		},
+		{
+			"id": "support-burgeon-ii",
+			"name": "Burgeon II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dp"
+		},
+		{
+			"id": "support-burning-inscription",
+			"name": "Burning Inscription",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dq"
+		},
+		{
+			"id": "support-cannibalism-ii",
+			"name": "Cannibalism II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dr"
+		},
+		{
+			"id": "support-clarity-ii",
+			"name": "Clarity II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ds"
+		},
+		{
+			"id": "support-cold-exposure",
+			"name": "Cold Exposure",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dt"
+		},
+		{
+			"id": "support-concoct-ii",
+			"name": "Concoct II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "du"
+		},
+		{
+			"id": "support-concussive-spells",
+			"name": "Concussive Spells",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dv"
+		},
+		{
+			"id": "support-controlled-hazard",
+			"name": "Controlled Hazard",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dw"
+		},
+		{
+			"id": "support-cooldown-recovery-ii",
+			"name": "Cooldown Recovery II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dx"
+		},
+		{
+			"id": "support-crazed-minions",
+			"name": "Crazed Minions",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dy"
+		},
+		{
+			"id": "support-crescendo-ii",
+			"name": "Crescendo II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "dz"
+		},
+		{
+			"id": "support-culling-strike-i",
+			"name": "Culling Strike I",
+			"kind": "support",
+			"Tier": 4,
+			"key": "e0"
+		},
+		{
+			"id": "support-deadly-poison-ii",
+			"name": "Deadly Poison II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "e1"
+		},
+		{
+			"id": "support-delayed-reaction",
+			"name": "Delayed Reaction",
+			"kind": "support",
+			"Tier": 4,
+			"key": "e2"
+		},
+		{
+			"id": "support-derange",
+			"name": "Derange",
+			"kind": "support",
+			"Tier": 4,
+			"key": "e3"
+		},
+		{
+			"id": "support-direstrike-ii",
+			"name": "Direstrike II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "e4"
+		},
+		{
+			"id": "support-echoing-cry",
+			"name": "Echoing Cry",
+			"kind": "support",
+			"Tier": 4,
+			"key": "e5"
+		},
+		{
+			"id": "support-efficiency-ii",
+			"name": "Efficiency II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "e6"
+		},
+		{
+			"id": "support-empowered-sparks-ii",
+			"name": "Empowered Sparks II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "e7"
+		},
+		{
+			"id": "support-enduring-impact-ii",
+			"name": "Enduring Impact II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "e8"
+		},
+		{
+			"id": "support-enraged-warcry-i",
+			"name": "Enraged Warcry I",
+			"kind": "support",
+			"Tier": 4,
+			"key": "e9"
+		},
+		{
+			"id": "support-eternal-flame-iii",
+			"name": "Eternal Flame III",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ea"
+		},
+		{
+			"id": "support-execute-ii",
+			"name": "Execute II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "eb"
+		},
+		{
+			"id": "support-exposing-cry",
+			"name": "Exposing Cry",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ec"
+		},
+		{
+			"id": "support-fan-the-flames-ii",
+			"name": "Fan The Flames II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ed"
+		},
+		{
+			"id": "support-feeding-frenzy-ii",
+			"name": "Feeding Frenzy II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ee"
+		},
+		{
+			"id": "support-fire-exposure",
+			"name": "Fire Exposure",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ef"
+		},
+		{
+			"id": "support-fresh-clip-ii",
+			"name": "Fresh Clip II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "eg"
+		},
+		{
+			"id": "support-hardy-totems-ii",
+			"name": "Hardy Totems II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "eh"
+		},
+		{
+			"id": "support-heavy-swing",
+			"name": "Heavy Swing",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ei"
+		},
+		{
+			"id": "support-herbalism-ii",
+			"name": "Herbalism II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ej"
+		},
+		{
+			"id": "support-hit-and-run",
+			"name": "Hit and Run",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ek"
+		},
+		{
+			"id": "support-hulking-minions",
+			"name": "Hulking Minions",
+			"kind": "support",
+			"Tier": 4,
+			"key": "el"
+		},
+		{
+			"id": "support-impale",
+			"name": "Impale",
+			"kind": "support",
+			"Tier": 4,
+			"key": "em"
+		},
+		{
+			"id": "support-incision",
+			"name": "Incision",
+			"kind": "support",
+			"Tier": 4,
+			"key": "en"
+		},
+		{
+			"id": "support-inexorable-critical-ii",
+			"name": "Inexorable Critical II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "eo"
+		},
+		{
+			"id": "support-lightning-exposure",
+			"name": "Lightning Exposure",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ep"
+		},
+		{
+			"id": "support-living-lightning-ii",
+			"name": "Living Lightning II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "eq"
+		},
+		{
+			"id": "support-long-fuse-i",
+			"name": "Long Fuse I",
+			"kind": "support",
+			"Tier": 4,
+			"key": "er"
+		},
+		{
+			"id": "support-mark-for-death-ii",
+			"name": "Mark for Death II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "es"
+		},
+		{
+			"id": "support-mark-of-siphoning-ii",
+			"name": "Mark of Siphoning II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "et"
+		},
+		{
+			"id": "support-minion-pact-ii",
+			"name": "Minion Pact II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "eu"
+		},
+		{
+			"id": "support-mysticism-ii",
+			"name": "Mysticism II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ev"
+		},
+		{
+			"id": "support-nimble-reload",
+			"name": "Nimble Reload",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ew"
+		},
+		{
+			"id": "support-nova-projectiles-ii",
+			"name": "Nova Projectiles II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ex"
+		},
+		{
+			"id": "support-overabundance-ii",
+			"name": "Overabundance II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ey"
+		},
+		{
+			"id": "support-overcharge",
+			"name": "Overcharge",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ez"
+		},
+		{
+			"id": "support-payload",
+			"name": "Payload",
+			"kind": "support",
+			"Tier": 4,
+			"key": "f0"
+		},
+		{
+			"id": "support-perfected-endurance",
+			"name": "Perfected Endurance",
+			"kind": "support",
+			"Tier": 4,
+			"key": "f1"
+		},
+		{
+			"id": "support-perfection",
+			"name": "Perfection",
+			"kind": "support",
+			"Tier": 4,
+			"key": "f2"
+		},
+		{
+			"id": "support-precision-ii",
+			"name": "Precision II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "f3"
+		},
+		{
+			"id": "support-projectile-acceleration-ii",
+			"name": "Projectile Acceleration II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "f4"
+		},
+		{
+			"id": "support-rage-ii",
+			"name": "Rage II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "f5"
+		},
+		{
+			"id": "support-rageforged-i",
+			"name": "Rageforged I",
+			"kind": "support",
+			"Tier": 4,
+			"key": "f6"
+		},
+		{
+			"id": "support-rapid-attacks-ii",
+			"name": "Rapid Attacks II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "f7"
+		},
+		{
+			"id": "support-rapid-casting-ii",
+			"name": "Rapid Casting II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "f8"
+		},
+		{
+			"id": "support-remnant-potency-iii",
+			"name": "Remnant Potency III",
+			"kind": "support",
+			"Tier": 4,
+			"key": "f9"
+		},
+		{
+			"id": "support-retaliate-ii",
+			"name": "Retaliate II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fa"
+		},
+		{
+			"id": "support-ricochet-ii",
+			"name": "Ricochet II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fb"
+		},
+		{
+			"id": "support-searing-flame-ii",
+			"name": "Searing Flame II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fc"
+		},
+		{
+			"id": "support-second-wind-ii",
+			"name": "Second Wind II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fd"
+		},
+		{
+			"id": "support-short-fuse-ii",
+			"name": "Short Fuse II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fe"
+		},
+		{
+			"id": "support-skittering-stone-ii",
+			"name": "Skittering Stone II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "ff"
+		},
+		{
+			"id": "support-spectral-volley",
+			"name": "Spectral Volley",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fg"
+		},
+		{
+			"id": "support-stun-ii",
+			"name": "Stun II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fh"
+		},
+		{
+			"id": "support-syzygy",
+			"name": "Syzygy",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fi"
+		},
+		{
+			"id": "support-thornskin-ii",
+			"name": "Thornskin II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fj"
+		},
+		{
+			"id": "support-upwelling-ii",
+			"name": "Upwelling II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fk"
+		},
+		{
+			"id": "support-urgent-totems-iii",
+			"name": "Urgent Totems III",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fl"
+		},
+		{
+			"id": "support-vitality-ii",
+			"name": "Vitality II",
+			"kind": "support",
+			"Tier": 4,
+			"key": "fm"
+		},
+		{
+			"id": "support-accelerated-growth-ii",
+			"name": "Accelerated Growth II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fn"
+		},
+		{
+			"id": "support-alignment-iii",
+			"name": "Alignment III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fo"
+		},
+		{
+			"id": "support-ammo-conservation-iii",
+			"name": "Ammo Conservation III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fp"
+		},
+		{
+			"id": "support-ancestral-call-ii",
+			"name": "Ancestral Call II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fq"
+		},
+		{
+			"id": "support-barbs-ii",
+			"name": "Barbs II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fr"
+		},
+		{
+			"id": "support-barbs-iii",
+			"name": "Barbs III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fs"
+		},
+		{
+			"id": "support-bidding-iii",
+			"name": "Bidding III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "ft"
+		},
+		{
+			"id": "support-biting-frost-ii",
+			"name": "Biting Frost II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fu"
+		},
+		{
+			"id": "support-bleed-iii",
+			"name": "Bleed III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fv"
+		},
+		{
+			"id": "support-bleed-iv",
+			"name": "Bleed IV",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fw"
+		},
+		{
+			"id": "support-blind-ii",
+			"name": "Blind II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fx"
+		},
+		{
+			"id": "support-brambleslam",
+			"name": "Brambleslam",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fy"
+		},
+		{
+			"id": "support-branching-fissures-ii",
+			"name": "Branching Fissures II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "fz"
+		},
+		{
+			"id": "support-brutality-iii",
+			"name": "Brutality III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "g0"
+		},
+		{
+			"id": "support-catalysing-elements",
+			"name": "Catalysing Elements",
+			"kind": "support",
+			"Tier": 5,
+			"key": "g1"
+		},
+		{
+			"id": "support-chain-iii",
+			"name": "Chain III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "g2"
+		},
+		{
+			"id": "support-chaos-mastery",
+			"name": "Chaos Mastery",
+			"kind": "support",
+			"Tier": 5,
+			"key": "g3"
+		},
+		{
+			"id": "support-charge-profusion-ii",
+			"name": "Charge Profusion II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "g4"
+		},
+		{
+			"id": "support-charged-mark",
+			"name": "Charged Mark",
+			"kind": "support",
+			"Tier": 5,
+			"key": "g5"
+		},
+		{
+			"id": "support-charged-shots-ii",
+			"name": "Charged Shots II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "g6"
+		},
+		{
+			"id": "support-close-combat-ii",
+			"name": "Close Combat II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "g7"
+		},
+		{
+			"id": "support-cold-mastery",
+			"name": "Cold Mastery",
+			"kind": "support",
+			"Tier": 5,
+			"key": "g8"
+		},
+		{
+			"id": "support-corrupting-cry-ii",
+			"name": "Corrupting Cry II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "g9"
+		},
+		{
+			"id": "support-crescendo-iii",
+			"name": "Crescendo III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "ga"
+		},
+		{
+			"id": "support-culling-strike-ii",
+			"name": "Culling Strike II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gb"
+		},
+		{
+			"id": "support-culmination-ii",
+			"name": "Culmination II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gc"
+		},
+		{
+			"id": "support-deep-cuts-ii",
+			"name": "Deep Cuts II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gd"
+		},
+		{
+			"id": "support-defy-ii",
+			"name": "Defy II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "ge"
+		},
+		{
+			"id": "support-double-barrel-iii",
+			"name": "Double Barrel III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gf"
+		},
+		{
+			"id": "support-elemental-armament-iii",
+			"name": "Elemental Armament III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gg"
+		},
+		{
+			"id": "support-enraged-warcry-ii",
+			"name": "Enraged Warcry II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gh"
+		},
+		{
+			"id": "support-execute-iii",
+			"name": "Execute III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gi"
+		},
+		{
+			"id": "support-expand",
+			"name": "Expand",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gj"
+		},
+		{
+			"id": "support-fire-mastery",
+			"name": "Fire Mastery",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gk"
+		},
+		{
+			"id": "support-fire-penetration-ii",
+			"name": "Fire Penetration II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gl"
+		},
+		{
+			"id": "support-fist-of-war-iii",
+			"name": "Fist of War III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gm"
+		},
+		{
+			"id": "support-heft",
+			"name": "Heft",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gn"
+		},
+		{
+			"id": "support-holy-descent",
+			"name": "Holy Descent",
+			"kind": "support",
+			"Tier": 5,
+			"key": "go"
+		},
+		{
+			"id": "support-ignite-iii",
+			"name": "Ignite III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gp"
+		},
+		{
+			"id": "support-infernal-legion-ii",
+			"name": "Infernal Legion II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gq"
+		},
+		{
+			"id": "support-jagged-ground-ii",
+			"name": "Jagged Ground II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gr"
+		},
+		{
+			"id": "support-life-leech-iii",
+			"name": "Life Leech III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gs"
+		},
+		{
+			"id": "support-lightning-mastery",
+			"name": "Lightning Mastery",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gt"
+		},
+		{
+			"id": "support-long-fuse-ii",
+			"name": "Long Fuse II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gu"
+		},
+		{
+			"id": "support-minion-mastery",
+			"name": "Minion Mastery",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gv"
+		},
+		{
+			"id": "support-minion-splash-ii",
+			"name": "Minion Splash II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gw"
+		},
+		{
+			"id": "support-persistent-ground-iii",
+			"name": "Persistent Ground III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gx"
+		},
+		{
+			"id": "support-physical-mastery",
+			"name": "Physical Mastery",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gy"
+		},
+		{
+			"id": "support-pierce-iii",
+			"name": "Pierce III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "gz"
+		},
+		{
+			"id": "support-pin-iii",
+			"name": "Pin III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "h0"
+		},
+		{
+			"id": "support-poison-iii",
+			"name": "Poison III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "h1"
+		},
+		{
+			"id": "support-practical-magic-ii",
+			"name": "Practical Magic II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "h2"
+		},
+		{
+			"id": "support-profanity-ii",
+			"name": "Profanity II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "h3"
+		},
+		{
+			"id": "support-projectile-acceleration-iii",
+			"name": "Projectile Acceleration III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "h4"
+		},
+		{
+			"id": "support-pursuit-iii",
+			"name": "Pursuit III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "h5"
+		},
+		{
+			"id": "support-rage-iii",
+			"name": "Rage III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "h6"
+		},
+		{
+			"id": "support-rageforged-ii",
+			"name": "Rageforged II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "h7"
+		},
+		{
+			"id": "support-rapid-attacks-iii",
+			"name": "Rapid Attacks III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "h8"
+		},
+		{
+			"id": "support-rapid-casting-iii",
+			"name": "Rapid Casting III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "h9"
+		},
+		{
+			"id": "support-rearm-ii",
+			"name": "Rearm II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "ha"
+		},
+		{
+			"id": "support-refraction-iii",
+			"name": "Refraction III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "hb"
+		},
+		{
+			"id": "support-reinforced-totems-ii",
+			"name": "Reinforced Totems II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "hc"
+		},
+		{
+			"id": "support-retreat-iii",
+			"name": "Retreat III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "hd"
+		},
+		{
+			"id": "support-second-wind-iii",
+			"name": "Second Wind III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "he"
+		},
+		{
+			"id": "support-splinter-totem-ii",
+			"name": "Splinter Totem II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "hf"
+		},
+		{
+			"id": "support-stoicism-ii",
+			"name": "Stoicism II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "hg"
+		},
+		{
+			"id": "support-stun-iii",
+			"name": "Stun III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "hh"
+		},
+		{
+			"id": "support-swift-affliction-iii",
+			"name": "Swift Affliction III",
+			"kind": "support",
+			"Tier": 5,
+			"key": "hi"
+		},
+		{
+			"id": "support-upheaval-ii",
+			"name": "Upheaval II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "hj"
+		},
+		{
+			"id": "support-wildshards-ii",
+			"name": "Wildshards II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "hk"
+		},
+		{
+			"id": "support-window-of-opportunity-ii",
+			"name": "Window of Opportunity II",
+			"kind": "support",
+			"Tier": 5,
+			"key": "hl"
+		},
+		{
+			"id": "spirit-grim-feast",
+			"name": "Grim Feast",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "hn"
+		},
+		{
+			"id": "spirit-withering-presence",
+			"name": "Withering Presence",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "ho"
+		},
+		{
+			"id": "spirit-ravenous-swarm",
+			"name": "Ravenous Swarm",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "hp"
+		},
+		{
+			"id": "spirit-convalescence",
+			"name": "Convalescence",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "hq"
+		},
+		{
+			"id": "spirit-blasphemy",
+			"name": "Blasphemy",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "hr"
+		},
+		{
+			"id": "spirit-barrier-invocation",
+			"name": "Barrier Invocation",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "hs"
+		},
+		{
+			"id": "spirit-cast-on-minion-death",
+			"name": "Cast on Minion Death",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "ht"
+		},
+		{
+			"id": "spirit-cast-on-critical",
+			"name": "Cast on Critical",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "hu"
+		},
+		{
+			"id": "spirit-sacrifice",
+			"name": "Sacrifice",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "hv"
+		},
+		{
+			"id": "spirit-herald-of-thunder",
+			"name": "Herald of Thunder",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "hw"
+		},
+		{
+			"id": "spirit-plague-bearer",
+			"name": "Plague Bearer",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "hx"
+		},
+		{
+			"id": "spirit-wind-dancer",
+			"name": "Wind Dancer",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "hy"
+		},
+		{
+			"id": "spirit-herald-of-plague",
+			"name": "Herald of Plague",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "hz"
+		},
+		{
+			"id": "spirit-mirage-archer",
+			"name": "Mirage Archer",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "i0"
+		},
+		{
+			"id": "spirit-combat-frenzy",
+			"name": "Combat Frenzy",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "i1"
+		},
+		{
+			"id": "spirit-rhoa-mount",
+			"name": "Rhoa Mount",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "i2"
+		},
+		{
+			"id": "spirit-alchemists-boon",
+			"name": "Alchemist's Boon",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "i3"
+		},
+		{
+			"id": "spirit-herald-of-ash",
+			"name": "Herald of Ash",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "i4"
+		},
+		{
+			"id": "spirit-magma-barrier",
+			"name": "Magma Barrier",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "i5"
+		},
+		{
+			"id": "spirit-scavenged-plating",
+			"name": "Scavenged Plating",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "i6"
+		},
+		{
+			"id": "spirit-iron-ward",
+			"name": "Iron Ward",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "i7"
+		},
+		{
+			"id": "spirit-time-of-need",
+			"name": "Time of Need",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "i8"
+		},
+		{
+			"id": "spirit-overwhelming-presence",
+			"name": "Overwhelming Presence",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "i9"
+		},
+		{
+			"id": "spirit-dread-banner",
+			"name": "Dread Banner",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "ia"
+		},
+		{
+			"id": "spirit-berserk",
+			"name": "Berserk",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "ib"
+		},
+		{
+			"id": "spirit-arctic-armour",
+			"name": "Arctic Armour",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "ic"
+		},
+		{
+			"id": "spirit-mana-remnants",
+			"name": "Mana Remnants",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "id"
+		},
+		{
+			"id": "spirit-raging-spirits",
+			"name": "Raging Spirits",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "ie"
+		},
+		{
+			"id": "spirit-blink",
+			"name": "Blink",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "if"
+		},
+		{
+			"id": "spirit-elemental-invocation",
+			"name": "Elemental Invocation",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "ig"
+		},
+		{
+			"id": "spirit-siphon-elements",
+			"name": "Siphon Elements",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "ih"
+		},
+		{
+			"id": "spirit-cast-on-elemental-ailment",
+			"name": "Cast on Elemental Ailment",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "ii"
+		},
+		{
+			"id": "spirit-elemental-conflux",
+			"name": "Elemental Conflux",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "ij"
+		},
+		{
+			"id": "spirit-archmage",
+			"name": "Archmage",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "ik"
+		},
+		{
+			"id": "spirit-herald-of-blood",
+			"name": "Herald of Blood",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "il"
+		},
+		{
+			"id": "spirit-trail-of-caltrops",
+			"name": "Trail of Caltrops",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "im"
+		},
+		{
+			"id": "spirit-trinity",
+			"name": "Trinity",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "in"
+		},
+		{
+			"id": "spirit-war-banner",
+			"name": "War Banner",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "io"
+		},
+		{
+			"id": "spirit-attrition",
+			"name": "Attrition",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "ip"
+		},
+		{
+			"id": "spirit-defiance-banner",
+			"name": "Defiance Banner",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "iq"
+		},
+		{
+			"id": "spirit-shard-scavenger",
+			"name": "Shard Scavenger",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "ir"
+		},
+		{
+			"id": "spirit-charge-regulation",
+			"name": "Charge Regulation",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "is"
+		},
+		{
+			"id": "spirit-herald-of-ice",
+			"name": "Herald of Ice",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "it"
+		},
+		{
+			"id": "spirit-ghost-dance",
+			"name": "Ghost Dance",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "iu"
+		},
+		{
+			"id": "spirit-lingering-illusion",
+			"name": "Lingering Illusion",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "iv"
+		},
+		{
+			"id": "spirit-cast-on-dodge",
+			"name": "Cast on Dodge",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "iw"
+		},
+		{
+			"id": "spirit-reapers-invocation",
+			"name": "Reaper's Invocation",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "ix"
+		},
+		{
+			"id": "spirit-briarpatch",
+			"name": "Briarpatch",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "iy"
+		},
+		{
+			"id": "spirit-savage-fury",
+			"name": "Savage Fury",
+			"kind": "spirit",
+			"Tier": 4,
+			"key": "iz"
+		},
+		{
+			"id": "spirit-wolf-pack",
+			"name": "Wolf Pack",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "j0"
+		},
+		{
+			"id": "spirit-barkskin",
+			"name": "Barkskin",
+			"kind": "spirit",
+			"Tier": 8,
+			"key": "j1"
+		},
+		{
+			"id": "spirit-eternal-rage",
+			"name": "Eternal Rage",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "j2"
+		},
+		{
+			"id": "spirit-feral-invocation",
+			"name": "Feral Invocation",
+			"kind": "spirit",
+			"Tier": 14,
+			"key": "j3"
+		}
+	]
+}
