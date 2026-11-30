@@ -1,6 +1,7 @@
 # PoE 2 Campaign Guide
 
 A static, act-by-act guide to the Path of Exile 2 campaign. Acts 1 to 4 are written; Acts 5 and 6 are placeholders.
+**Live site:** <https://xreic.github.io/poe-2/campaign-guide/>
 
 ## Documentation
 
