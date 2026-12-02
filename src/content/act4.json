@@ -76,9 +76,15 @@
                     "notes": ["Reach the opposite wall and go away from the entrance"]
                 },
                 {
-                    "text": "Kill {boss|Mimok the Enslaved} for an {gem|Uncut Support Gem (Lv 4)}",
+                    "text": "Kill {boss|Mimok the Enslaved}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 4)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "18",
+                        "key": "0y",
                         "kind": "support",
                         "level": 4
                     },
@@ -220,9 +226,15 @@
                     "text": "Go to {loc|Singing Caverns}"
                 },
                 {
-                    "text": "Kill the overgrown crab in {loc|Crabshell Cavern} for an {gem|Uncut Support Gem (Lv 4)}",
+                    "text": "Kill the overgrown crab in {loc|Crabshell Cavern}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 4)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "19",
+                        "key": "0z",
                         "kind": "support",
                         "level": 4
                     },

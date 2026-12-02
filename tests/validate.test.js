@@ -191,4 +191,51 @@ assert.deepStrictEqual(
 expect((a) => {
     a.zones[0].steps[0].text = "Loot an {gem-text|Uncut Skill Gem}";
 }, /delete the step's gem block/);
+
+// the gem of a slot can be in a note instead of the step text
+const inNote = (note) => (a) => {
+    a.zones[0].steps[0].text = "Find the stash";
+    a.zones[0].steps[0].notes = ["n", note];
+};
+const uncut = "{gem|Uncut Skill Gem (Lv 1)}";
+[uncut, { text: uncut, kind: "reward" }, choice({ text: uncut })].forEach((n) =>
+    assert.deepStrictEqual(problems(inNote(n)), []),
+);
+["{gem|Uncut Skill Gem (Lv 2)}", { text: "{gem|Uncut Skill Gem (Lv 2)}", kind: "reward" }].forEach(
+    (n) => expect(inNote(n), /step 1 note 2: text says Lv 2 but the slot level is 1/),
+);
+expect(inNote("No gem here"), /no \{gem\|\.\.\.\} in the text or a note/);
+expect(inNote("{gem-text|Uncut Skill Gem}"), /delete the step's gem block/);
+expect(inNote(choice({ options: [uncut, "B"] })), /no \{gem\|/);
+expect(inNote({ text: uncut, kind: "reward", gem: {} }), /unexpected field gem/);
+// the step text goes first, so a note that also names a gem is not checked against the slot
+assert.deepStrictEqual(
+    problems((a) => {
+        a.zones[0].steps[0].notes = ["{gem|Uncut Skill Gem (Lv 9)}"];
+    }),
+    [],
+);
+// a note can name a gem on a step without a slot
+assert.deepStrictEqual(
+    problems((a) => {
+        a.zones[0].steps[1].notes = [uncut];
+    }),
+    [],
+);
+// a gem has a Tier or a known source
+const gemProblems = (g) =>
+    validate([], [{ id: "g", name: "G", kind: "skill", key: "01", ...g }]).problems;
+[
+    [{ Tier: 1 }, null],
+    [{ source: "Kalguuran" }, null],
+    [{ kind: "support", source: "Other" }, null],
+    [{}, /Tier undefined/],
+    [{ Tier: 100 }, /Tier 100/],
+    [{ source: "Shop" }, /source Shop/],
+    [{ source: "Other", Tier: 1 }, /both a Tier and a source/],
+    [{ kind: "spirit", source: "Other" }, /spirit gem needs a Tier/],
+].forEach(([g, re]) => {
+    const p = gemProblems(g).filter((x) => /^gem g:/.test(x));
+    assert.ok(re ? p.length === 1 && re.test(p[0]) : !p.length, JSON.stringify([g, p]));
+});
 console.log("validate tests passed");

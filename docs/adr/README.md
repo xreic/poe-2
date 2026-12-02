@@ -23,6 +23,8 @@ When details of a decision change, update its record in place and set `Updated`.
 | [0015](0015-choice-notes.md) | Choice notes | Accepted |
 | [0016](0016-display-preferences.md) | Display preferences: theme and text size | Accepted |
 | [0017](0017-links-valid-for-one-patch.md) | Links are valid for one game patch | Accepted (supersedes 0003) |
+| [0018](0018-support-gem-links.md) | Support gem links | Accepted |
+| [0019](0019-loadout.md) | Skill loadout per act | Accepted |
 
 ## Template
 

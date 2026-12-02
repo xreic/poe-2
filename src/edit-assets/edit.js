@@ -432,7 +432,7 @@
         if (
             !enabled ||
             e.target.closest(
-                ".edit-panel, .edit-bar, .gem-pick, .gem-pop, .choice-pick, a, button, select, summary",
+                ".edit-panel, .edit-bar, .gem-pick, .link-pick, .gem-pop, .choice-pick, a, button, select, summary",
             )
         )
             return;

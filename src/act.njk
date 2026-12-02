@@ -49,6 +49,11 @@ permalink: "{{ guidePath }}act-{{ current.act }}/"
   </aside>
 
   <main class="content" id="main" tabindex="-1">
+    <details class="loadout" data-act="{{ current.act }}" hidden>
+      <summary>Act {{ current.act }} Loadout</summary>
+      <div class="loadout-body"></div>
+      <p class="loadout-status" role="status"></p>
+    </details>
     <div id="guide">
     {% set noteLabels = { permanent: 'Permanent', switchable: 'Switchable', locked: 'Cannot be reverted' } %}
       <section class="act" id="act-{{ current.act }}" aria-labelledby="act-title-{{ current.act }}">
@@ -72,9 +77,9 @@ permalink: "{{ guidePath }}act-{{ current.act }}/"
             {% for step in zone.steps %}
             <li class="step{% if step.optional %} is-optional{% endif %}"{% if editMode %} data-step="{{ loop.index0 }}"{% endif %}>
               <span class="step-body">
-                {% if step.optional %}<span class="opt"><i>Opt. </i></span>{% endif %}{{ step.text | rich(step.gem) | safe }}{% if step.verify %} <span class="unconfirmed">(unconfirmed)</span>{% endif %}
+                {% if step.optional %}<span class="opt"><i>Opt. </i></span>{% endif %}{{ step.text | rich(step.textGem) | safe }}{% if step.verify %} <span class="unconfirmed">(unconfirmed)</span>{% endif %}
                 {% for n in step.notes %}
-                <span class="note{% if n.kind %} note-{{ n.kind }}{% endif %}"{% if editMode %} data-note="{{ loop.index0 }}"{% endif %}>{% if noteLabels[n.kind] %}<strong class="note-label">{{ noteLabels[n.kind] }}</strong> {% endif %}{% if n.text %}{{ n.text | rich | safe }}{% endif %}{% if n.options %} <select class="choice" data-choice="{{ n.id }}" aria-label="Choose one"><option value="">Choose&hellip;</option>{% for o in n.options %}<option value="{{ loop.index0 }}">{{ o | plain }}</option>{% endfor %}</select>{% endif %}</span>
+                <span class="note{% if n.kind %} note-{{ n.kind }}{% endif %}"{% if editMode %} data-note="{{ loop.index0 }}"{% endif %}>{% if noteLabels[n.kind] %}<strong class="note-label">{{ noteLabels[n.kind] }}</strong> {% endif %}{% if n.text %}{{ n.text | rich(n.gem) | safe }}{% endif %}{% if n.options %} <select class="choice" data-choice="{{ n.id }}" aria-label="Choose one"><option value="">Choose&hellip;</option>{% for o in n.options %}<option value="{{ loop.index0 }}">{{ o | plain }}</option>{% endfor %}</select>{% endif %}</span>
                 {% endfor %}
               </span>
             </li>

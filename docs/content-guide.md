@@ -59,6 +59,8 @@ A note is a plain string, or an object with `text` and a `kind`:
 | `switchable` | Effects that can be changed later | Switchable |
 | `locked` | Effects that cannot be changed | Cannot be reverted |
 
+A note can also show the gem picker of its step; see [Gem slots](#gem-slots). Choice options cannot.
+
 Write a single permanent reward into the step text with `{perm-buff|...}`, not into a note.
 
 ### Choice notes
@@ -98,14 +100,14 @@ Anything else is rejected. Don't put `{`, `}` or `|` inside the text of a span.
 
 ## Gem slots
 
-A step that awards an uncut gem has a `gem` object and a `{gem|...}` span in its text. The picker appears after the first such span.
+A step that awards an uncut gem has a `gem` object and a `{gem|...}` span. The picker appears after the first span in the step's text or, if the text has none, the first in its notes. A step has at most one slot, and the `gem` object is always on the step, never on the note.
 
 ```json
 "gem": { "key": "03", "kind": "skill", "level": 1 }
 ```
 
 - `kind` is `skill`, `support` or `spirit`.
-- `level` is the uncut gem's level and decides which gems are offered (`Tier <= level`). It must equal the `(Lv N)` in the text.
+- `level` is the uncut gem's level and decides which gems are offered (`Tier <= level`). It must equal the `(Lv N)` in the text that shows the picker.
 - `key` identifies the slot in saved links: two characters of base 36, unique across all acts and choice note ids.
 
 **Within a patch, use the next key that was never used: `1a`.** Update this line when you add a slot. The validator only rejects keys in use, so reusing a removed one gives links from the same patch a wrong pick. When the patch changes, keys can be reassigned freely.
@@ -144,7 +146,7 @@ The validator does not check these; see [ADR 0013](adr/0013-step-writing-style.m
 
 **Rewards**
 
-- Gems: `{gem|Uncut Skill Gem (Lv N)}` with a slot.
+- Gems: `{gem|Uncut Skill Gem (Lv N)}` with a slot, in the step text or a `reward` note.
 - Permanent: inline, `{perm-buff|...}`. Weapon set points are `{perm-buff|+2 Weapon Set Passives}`.
 - Choices: a choice note of kind `reward`, `switchable` or `locked`.
 
@@ -155,7 +157,7 @@ The validator does not check these; see [ADR 0013](adr/0013-step-writing-style.m
 
 ## Sample link
 
-`#z=clearfell&v=0.5.5&s=0103-0301` opens Clearfell with Lightning Arrow chosen for slot `01` and Contagion for slot `03`.
+`#z=clearfell&v=0.5.5&s=0103-0201` opens Clearfell with Lightning Arrow chosen for slot `01` and Contagion for slot `02`.
 
 ## New game patch
 
@@ -177,7 +179,7 @@ Run `npm run edit` (add `-- --port=3000` to choose a port) and open the site. Cl
 | Note | Edit, move, add, delete, change the kind, edit the choices (one per line; clear them to turn it back into an ordinary note) |
 | Cue | Edit, move, add, delete |
 
-- Edit gem slots, zones and their fields, and `gems.json` in the JSON file. A step that holds a gem slot cannot be deleted on the page.
+- Edit gem slots, zones and their fields, and `gems.json` in the JSON file. A step that holds a gem slot cannot be deleted on the page, nor can the note that shows its picker. To move a gem into a note, add it to the note and save, then remove it from the step.
 - Deleting a zone's last step marks the zone `pending`; adding a step clears that.
 - A save that would add a problem is refused, with the reason shown. Existing problems do not block an unrelated edit.
 - A save is refused if the file changed since the page loaded. Reload and repeat the edit.
