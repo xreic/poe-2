@@ -18,7 +18,13 @@
             "town": true,
             "steps": [
                 {
-                    "text": "Get {gem|Uncut Skill Gem (Lv 1)} from {npc|Renly}",
+                    "text": "Talk to {npc|Renly}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Skill Gem (Lv 1)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
                         "key": "01",
                         "kind": "skill",
@@ -36,24 +42,42 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Kill {boss|Beira of the Rotten Pack} for {perm-buff|+10% Cold Resistance}"
+                    "text": "Kill {boss|Beira of the Rotten Pack}",
+                    "notes": [
+                        {
+                            "text": "Use {item|Head of the Winter Wolf} for {perm-buff|+10% Cold Resistance}",
+                            "kind": "reward"
+                        }
+                    ]
                 },
                 {
                     "text": "Go to {loc|The Grelwood}"
                 },
                 {
-                    "text": "Find {loc|Mysterious Camp} for the {item|Abandoned Stash} to get an {gem|Uncut Skill Gem (Lv 1)}",
+                    "text": "Find {loc|Mysterious Camp} for the {item|Abandoned Stash}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Skill Gem (Lv 1)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "03",
+                        "key": "02",
                         "kind": "skill",
                         "level": 1
                     },
                     "optional": true
                 },
                 {
-                    "text": "Kill {boss|The Devourer} in {loc|Mud Burrow} for an {gem|Uncut Support Gem (Lv 1)}",
+                    "text": "Kill {boss|The Devourer} in {loc|Mud Burrow}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 1)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "04",
+                        "key": "03",
                         "kind": "support",
                         "level": 1
                     },
@@ -72,36 +96,39 @@
             ],
             "steps": [
                 {
-                    "text": "Find and follow the {underline|glowing roots} to reach the {item|Tree of Souls}"
+                    "text": "Follow the {bold|glowing roots} for {item|Tree of Souls}"
                 },
                 {
-                    "text": "Find and follow the {underline|orange-glowing mushrooms} to reach the {loc|Grim Tangle}",
+                    "text": "Follow the {bold|orange-glowing mushrooms} for {loc|Grim Tangle}",
                     "notes": [
-                        "Always take the waypoint and return if found before {item|Tree of Souls} or {loc|The Red Vale}"
+                        "Tag waypoint and return if found before {item|Tree of Souls} or {loc|The Red Vale}"
                     ]
                 },
                 {
-                    "text": "Find and follow the {underline|river} to reach {loc|The Red Vale}",
+                    "text": "Follow the {bold|river} for {loc|The Red Vale}",
                     "notes": [
-                        "Always take the waypoint and return if found before {item|Tree of Souls} or the {loc|Grim Tangle}"
+                        "Tag waypoint and return if found before {item|Tree of Souls} or {loc|Grim Tangle}"
                     ]
                 },
                 {
-                    "text": "Kill {boss|Areagne, Forgotten Witch} for an {gem|Uncut Support Gem (Lv 1)}",
+                    "text": "Kill {boss|Areagne, Forgotten Witch}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 1)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "05",
+                        "key": "04",
                         "kind": "support",
                         "level": 1
                     },
-                    "notes": [
-                        "The uncut support gem is only available on the first kill. This can be done before or after clearing {loc|The Red Vale}"
-                    ],
                     "optional": true
                 },
                 {
                     "text": "Kill {boss|The Brambleghast} for an {gem|Uncut Skill Gem (Lv 2)}",
                     "gem": {
-                        "key": "06",
+                        "key": "05",
                         "kind": "skill",
                         "level": 2
                     },
@@ -120,9 +147,15 @@
             ],
             "steps": [
                 {
-                    "text": "Tag 3 {item|Obelisks of Rust} ➔ Kill {boss|The Rust King} ➔ Loot {gem|Uncut Skill Gem (Lv 3)}",
+                    "text": "Tag 3 {item|Obelisks of Rust} ➔ Kill {boss|The Rust King}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Skill Gem (Lv 3)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "07",
+                        "key": "06",
                         "kind": "skill",
                         "level": 3
                     }
@@ -144,10 +177,7 @@
                     "text": "Spike {item|Runic Seals} ➔ Talk to {npc|Una}"
                 },
                 {
-                    "text": "Go to town ➔ Talk to {npc|Una}"
-                },
-                {
-                    "text": "Go to {loc|Grim Tangle}",
+                    "text": "Go to town ➔ Talk to {npc|Una} ➔ Go to {loc|Grim Tangle}",
                     "notes": [
                         "Start from {loc|The Grelwood} if you don't have the {loc|Grim Tangle} waypoint"
                     ]
@@ -168,9 +198,15 @@
                     "text": "Go to {loc|Cemetery of the Eternals}"
                 },
                 {
-                    "text": "Kill {boss|Ervig, the Rotten Druid} for an {gem|Uncut Support Gem (Lv 1)}",
+                    "text": "Kill {boss|Ervig, the Rotten Druid}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 1)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "08",
+                        "key": "07",
                         "kind": "support",
                         "level": 1
                     },
@@ -198,7 +234,7 @@
                     ]
                 },
                 {
-                    "text": "Find special {item|Sarcophagus} for an {item|Iron Ring} or a {item|Lazuli Ring} (50:50)",
+                    "text": "Find {item|Sarcophagus} behind a checkpoint for an {item|Iron Ring} or a {item|Lazuli Ring} (50:50)",
                     "optional": true
                 }
             ]
@@ -217,15 +253,19 @@
                     "text": "Kill {boss|Asinia, the Praetor's Consort} ➔ {item|Asinia's Memorial Key Piece}"
                 },
                 {
-                    "text": "Find {item|Haunted Treasure} for an {gem|Uncut Support Gem (Lv 1)}",
+                    "text": "Find {item|Haunted Treasure} ➔ Clear mobs",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 1)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "09",
+                        "key": "08",
                         "kind": "support",
                         "level": 1
                     },
-                    "notes": ["Kill the mobs, then open the treasure"],
-                    "optional": true,
-                    "verify": true
+                    "optional": true
                 }
             ]
         },
@@ -238,15 +278,18 @@
                     "text": "Kill {boss|Draven, the Eternal Praetor} ➔ {item|Draven's Memorial Key Piece}"
                 },
                 {
-                    "text": "Find {item|Forgotten Riches} for an {gem|Uncut Support Gem (Lv 1)}",
+                    "text": "Open {item|Forgotten Riches} via {item|Hidden Switch}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 1)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0a",
+                        "key": "09",
                         "kind": "support",
                         "level": 1
                     },
-                    "notes": [
-                        "The hidden switch leading to the {item|Forgotten Riches} is close to a checkpoint with sarcophagi in the immediate area. The hidden switch will glow when you are nearby."
-                    ],
                     "optional": true
                 }
             ]
@@ -257,25 +300,22 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Kill {boss|Lachlann of Endless Lament} ➔ Loot {gem|Uncut Skill Gem (Lv 3)}",
+                    "text": "Kill {boss|Lachlann of Endless Lament}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Skill Gem (Lv 3)}",
+                            "kind": "reward"
+                        },
+                        "Skip {item|Count Lachlann's Ring} as {npc|The Hooded One} does nothing"
+                    ],
                     "gem": {
-                        "key": "0b",
+                        "key": "0a",
                         "kind": "skill",
                         "level": 3
-                    },
-                    "notes": [
-                        "Skip {item|Count Lachlann's Ring} as {npc|The Hooded One} does nothing"
-                    ]
+                    }
                 },
                 {
-                    "text": "Return to town ➔ Talk to {npc|Una} for an {gem|Uncut Support Gem (Lv 2)}",
-                    "gem": {
-                        "key": "0c",
-                        "kind": "support",
-                        "level": 2
-                    },
-                    "notes": ["May need {item|Count Lachlann's Ring} for this reward."],
-                    "verify": true
+                    "text": "Go to {loc|Hunting Grounds}"
                 }
             ]
         },
@@ -283,30 +323,35 @@
             "id": "hunting-grounds",
             "name": "Hunting Grounds",
             "waypoint": true,
+            "cues": [
+                {
+                    "text": "Hug the edge of the zone for points of interests."
+                }
+            ],
             "steps": [
                 {
-                    "text": "Tag both waypoints for {loc|Ogham Farmlands} and {loc|Freythorn}"
+                    "text": "Tag waypoints for {loc|Ogham Farmlands} and {loc|Freythorn}"
                 },
                 {
-                    "text": "Kill {boss|The Crowbell} for {perm-buff|+2 Weapon Set Passives}",
-                    "notes": ["Follow the blood trails and signposts for a direct path"]
+                    "text": "Kill {boss|The Crowbell} ➔ {item|Book of Specialization} for {perm-buff|+2 Weapon Set Passives}"
                 },
                 {
                     "text": "Go to {loc|Freythorn}"
                 },
                 {
-                    "text": "Clear {item|The Dryadic Ritual} for {gem|Uncut Support Gem (Lv 1)}",
+                    "text": "Clear {item|The Dryadic Ritual}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 1)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0d",
+                        "key": "0b",
                         "kind": "support",
                         "level": 1
                     },
                     "optional": true
-                }
-            ],
-            "cues": [
-                {
-                    "text": "Hug the wall to reach all points of interest"
                 }
             ]
         },
@@ -316,9 +361,16 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Clear 3 {item|Ritual Altars} ➔ Kill {boss|The King in the Mists} for {perm-buff|+30 Spirit} and an {gem|Uncut Spirit Gem (Lv 4)}",
+                    "text": "Clear 3 {item|Ritual Altars} ➔ Kill {boss|The King in the Mists}",
+                    "notes": [
+                        "Use {item|Gembloom Skull} for {perm-buff|+30 Spirit}",
+                        {
+                            "text": "{gem|Uncut Spirit Gem (Lv 4)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0e",
+                        "key": "0c",
                         "kind": "spirit",
                         "level": 4
                     }
@@ -343,15 +395,21 @@
             ],
             "steps": [
                 {
-                    "text": "Find {item|Una's Lute} ➔ Return to {npc|Una} for {perm-buff|+2 Weapon Set Passives}"
+                    "text": "Find {item|Una's Lute} ➔ Return to town ➔ Talk to {npc|Una} for {perm-buff|+2 Weapon Set Passives}"
                 },
                 {
                     "text": "Go to {loc|Ogham Village}"
                 },
                 {
-                    "text": "Do {item|Crop Circle} event for an {gem|Uncut Skill Gem (Lv 4)}",
+                    "text": "Do {item|Crop Circle} event",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Skill Gem (Lv 4)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0f",
+                        "key": "0d",
                         "kind": "skill",
                         "level": 4
                     },
@@ -365,7 +423,7 @@
             "waypoint": true,
             "cues": [
                 {
-                    "text": "Hug the right-hand wall and head north to reach the boss."
+                    "text": "Head north to reach the boss."
                 }
             ],
             "steps": [
@@ -379,9 +437,15 @@
                     "text": "Kill {boss|The Executioner} ➔ Talk to {npc|Leitis}"
                 },
                 {
-                    "text": "Return to town ➔ Talk to {npc|Leitis} for an {gem|Uncut Skill Gem (Lv 5)}",
+                    "text": "Return to town ➔ Talk to {npc|Leitis}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Skill Gem (Lv 5)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0g",
+                        "key": "0e",
                         "kind": "skill",
                         "level": 5
                     }
@@ -402,7 +466,7 @@
                 {
                     "text": "Find {item|the gallows} for an {gem|Uncut Support Gem (Lv 1)}",
                     "gem": {
-                        "key": "0h",
+                        "key": "0f",
                         "kind": "support",
                         "level": 1
                     },
@@ -421,8 +485,12 @@
             ],
             "steps": [
                 {
-                    "text": "Kill {boss|Candlemass, the Living Rite} on the first floor for {perm-buff|+20 Maximum Life}",
+                    "text": "Kill {boss|Candlemass, the Living Rite} on the first floor",
                     "notes": [
+                        {
+                            "text": "Use {item|Candlemass' Essence} for {perm-buff|+20 Maximum Life}",
+                            "kind": "reward"
+                        },
                         "Usually after the first walkway, but can spawn before the first walkway."
                     ]
                 },
@@ -432,7 +500,7 @@
                 {
                     "text": "Return to town ➔ {npc|The Hooded One} for {gem|Uncut Support Gem (Lv 1)} ➔ {bold|Follow the Beast's Trail} to proceed to {loc|Act 2}",
                     "gem": {
-                        "key": "0i",
+                        "key": "0g",
                         "kind": "support",
                         "level": 1
                     }

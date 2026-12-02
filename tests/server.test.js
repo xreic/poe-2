@@ -144,6 +144,15 @@ function call(method, url, body, headers, ip) {
             ),
         );
     });
+    // every gem slot is handed to exactly one text: the step's or one of its notes'
+    acts.forEach((a) =>
+        a.zones.forEach((zn) =>
+            (zn.steps || []).forEach((s) => {
+                const held = [s.textGem, ...(s.notes || []).map((n) => n.gem)].filter(Boolean);
+                assert.deepStrictEqual(held, s.gem ? [s.gem] : []);
+            }),
+        ),
+    );
     const cd = content.loadClientData();
     assert.strictEqual(
         cd.slots.length,
@@ -178,6 +187,18 @@ function call(method, url, body, headers, ip) {
         noteOptions,
     );
     assert.deepStrictEqual(Object.keys(cd.gems[0]).sort(), ["Tier", "key", "kind", "name"]);
+    const uncuttable = cd.gems.filter((g) => !g.Tier);
+    assert.deepStrictEqual(Object.keys(uncuttable[0]).sort(), ["key", "kind", "name", "source"]);
+    ["Firebolt", "Cast on Block", "Skyfall", "Auto Reload", "Scouring Flame"].forEach((n) =>
+        assert.ok(
+            uncuttable.some((g) => g.name === n),
+            n,
+        ),
+    );
+    // left out on purpose: basic attacks, unused entries, lineage supports
+    ["Mace Strike", "Maul", "[DNT] Crushing Earth", "Dialla's Desire", "Zarokh's Revolt"].forEach(
+        (n) => assert.ok(!cd.gems.some((g) => g.name === n), n),
+    );
     assert.strictEqual(content.loadGems().length, cd.gems.length);
     console.log("server tests passed");
 })().catch((e) => {

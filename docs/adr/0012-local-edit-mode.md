@@ -14,7 +14,7 @@ Content was edited by hand in a text editor. The site is static ([0001](0001-sta
 - A save carries the revision of the file the page was built from and is refused if the file has changed since. Writes are atomic, and the last 10 versions of each file are kept as backups.
 - Requests are accepted only from this computer, addressed to a local host name, from the page's own origin or a local tool, and as JSON.
 
-Out of scope, edited in the JSON file: gem slots, zones and their flags, and `gems.json`. A step that holds a gem slot can be edited and moved but not deleted.
+Out of scope, edited in the JSON file: gem slots, zones and their flags, and `gems.json`. A step that holds a gem slot can be edited and moved but not deleted. Neither can a note that shows the slot's picker.
 
 How it works is in [Architecture](../architecture.md#edit-mode); how to use it is in the [content guide](../content-guide.md#editing-on-the-page).
 

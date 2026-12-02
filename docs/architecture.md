@@ -16,33 +16,37 @@ src/content/gems.json ──┼─► lib/content.js ─► eleventy.config.cjs 
 ```
 
 1. **Content** is plain JSON, one file per act plus the gem catalog ([content guide](content-guide.md), [gem catalog](gem-catalog.md)).
-2. **`lib/content.js`** reads the files fresh on every call. `loadActs()` gathers each step's `gem` into `act.gemSlots` and turns string notes into `{ text }`. `loadClientData()` returns what the browser needs: `{ patch, slots: [{ key, kind, level, zone, act }], choices: [{ id, count, zone, act }], gems: [{ key, kind, Tier, name }] }`. `loadPatch()` reads `src/content/patch.json` and stops the build if the value is not three numbers.
+2. **`lib/content.js`** reads the files fresh on every call. `loadActs()` gathers each step's `gem` into `act.gemSlots` and turns string notes into `{ text }`. It also hands the slot to the text that shows its picker, as `step.textGem` or `note.gem`, using `gemHost()` in `lib/rich.js`; the validator uses the same function. `loadClientData()` returns what the browser needs: `{ patch, slots: [{ key, kind, level, zone, act }], choices: [{ id, count, zone, act }], gems: [{ key, kind, name, Tier or source }] }`. `loadPatch()` reads `src/content/patch.json` and stops the build if the value is not three numbers.
 3. **`eleventy.config.cjs`** supplies `acts`, `clientData` and `editMode` as global data, watches `src/content/` and `src/assets/`, copies `src/assets/` through, and registers the `rich`, `plain` and `json` filters. With `POE_EDIT=1` it also sets up edit mode.
 4. **`src/act.njk`** renders one page per act at `/campaign-guide/act-N/`. `src/index.njk` redirects `/` and `/campaign-guide/` to Act 1 and keeps the hash. The sub-path is `guidePath` in `eleventy.config.cjs`.
 5. **In the browser**, `logic.js` and `app.js` add the pickers and state. All content is in the HTML without them.
 
 ## Browser code
 
-`src/assets/logic.js` has no DOM access, so the same file runs in the browser and in Node tests. It holds the eligibility rule, the key checks, the link encoder and decoder, and `groupIssues()`, which batches failed selections into notices.
+`src/assets/logic.js` has no DOM access, so the same file runs in the browser and in Node tests. It holds the eligibility rule, the key checks, the link encoder and decoder, the support gem link rules, the loadout operations, and `groupIssues()`, which batches failed selections into notices.
 
 `src/assets/app.js` does the rest:
 
 - **URL state.** Reads the hash, rewrites it with what was accepted, saves picks to it, and updates the links to other acts (`a[data-page]`) to carry the picks.
 - **Gem popover**, built on click from `client-data` ([ADR 0008](adr/0008-searchable-gem-popover.md)).
+- **Support gem links**: the chain button after a picked support, and the "linked to" text ([ADR 0018](adr/0018-support-gem-links.md)). It opens the same popover.
+- **Loadout**: the collapsible section above the act, rebuilt on every change ([ADR 0019](adr/0019-loadout.md)).
 - **Choice notes**, which turn each `<select data-choice>` into a group of buttons ([ADR 0015](adr/0015-choice-notes.md)).
 - **Notices** for failed selections, one per kind of issue ([ADR 0017](adr/0017-links-valid-for-one-patch.md)).
-- **Zone links and sidebar.**
+- **Zone links and sidebar.** A page load jumps to its zone, and once more when the fonts have loaded, unless the reader has acted by then. Later zone changes scroll smoothly.
 - **Theme toggle and text size slider** ([ADR 0016](adr/0016-display-preferences.md)).
 
 ### URL hash
 
-`#z=<zone-id>&v=<patch>&s=<slot><gem>-<slot><gem>&c=<id>.<n>_<id>.<n>`
+`#z=<zone-id>&v=<patch>&s=<slot><gem>-<slot><gem>&l=<support slot><linked gem>&b=<act>.<skills>.<supports>&c=<id>.<n>_<id>.<n>`
 
 | Part | Holds | Record |
 |---|---|---|
 | `z` | Zone to scroll to | [0001](adr/0001-static-site-url-hash-state.md) |
 | `v` | Game patch; written only with picks, which load only if it matches | [0017](adr/0017-links-valid-for-one-patch.md) |
 | `s` | Gem picks | [0017](adr/0017-links-valid-for-one-patch.md) |
+| `l` | Support gem links | [0018](adr/0018-support-gem-links.md) |
+| `b` | Loadouts | [0019](adr/0019-loadout.md) |
 | `c` | Choice picks (option position from 0) | [0015](adr/0015-choice-notes.md) |
 
 ### Notices
@@ -51,15 +55,17 @@ src/content/gems.json ──┼─► lib/content.js ─► eleventy.config.cjs 
 |---|---|
 | `patch` | The link has picks but another `v` or none. Nothing else is checked |
 | `gem` | A gem does not exist or is not eligible for its slot |
+| `link` | A support gem link has no picked support, or its gem does not exist or is not a skill or spirit gem |
+| `loadout` | A loadout entry is unknown, of the wrong kind, repeated or over the limit |
 | `reward` | A slot, choice or option does not exist |
-| `unreadable` | A token is malformed, or a code is over 500 characters |
+| `unreadable` | A token is malformed, or a code is over 500 characters (1,000 for `b`) |
 | `save` | The browser refused to update the address bar after a pick |
 
 Each stays until its own button closes it, and a newer notice of the same kind replaces it. They are lost when the page changes. An unknown zone raises none.
 
 ### localStorage
 
-Display preferences only: `poe-theme` (`dark`, `light`) and `poe-textsize` (`xs`, `sm`, `md`, `lg`, `xl`).
+Display preferences only: `poe-theme` (`dark`, `light`), `poe-textsize` (`xs`, `sm`, `md`, `lg`, `xl`) and `poe-loadout` (`open`, `closed`).
 
 ### Styles
 

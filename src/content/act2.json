@@ -16,19 +16,26 @@
                     "text": "Talk to {npc|The Hooded One} (can identify items now)"
                 },
                 {
-                    "text": "Kill {boss|Rathbreaker}"
+                    "text": "Kill {boss|Rathbreaker}",
+                    "notes": ["Instantly TP when dead to avoid mob wave after"]
                 },
                 {
-                    "text": "Return to town ➔ Talk to {npc|Zarka} for an {gem|Uncut Skill Gem (Lv 5)}",
+                    "text": "Return to town ➔ Talk to {npc|Zarka}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Skill Gem (Lv 5)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0j",
+                        "key": "0h",
                         "kind": "skill",
                         "level": 5
                     }
                 },
                 {
                     "text": "Go to {loc|The Ardura Caravan} via {item|Desert Map}",
-                    "notes": ["Travel from town to zones is through {item|Desert Map}"]
+                    "notes": ["Travel from town to zones will be through the {item|Desert Map}"]
                 }
             ]
         },
@@ -38,10 +45,7 @@
             "town": true,
             "steps": [
                 {
-                    "text": "Talk to {npc|The Hooded One} and {npc|Sekhema Asala}"
-                },
-                {
-                    "text": "Go to {loc|Mawdun Quarry}"
+                    "text": "Talk to {npc|The Hooded One} and {npc|Sekhema Asala} ➔ Go to {loc|Mawdun Quarry}"
                 }
             ]
         },
@@ -49,11 +53,6 @@
             "id": "mawdun-quarry",
             "name": "Mawdun Quarry",
             "waypoint": true,
-            "cues": [
-                {
-                    "text": "The layout is an S or Z shape, with bridges connecting each section."
-                }
-            ],
             "steps": [
                 {
                     "text": "Find {loc|Mawdun Mine}"
@@ -75,9 +74,15 @@
             ],
             "steps": [
                 {
-                    "text": "Kill {boss|Rudja, the Dread Engineer} for an {gem|Uncut Skill Gem (Lv 6)}",
+                    "text": "Kill {boss|Rudja, the Dread Engineer}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Skill Gem (Lv 6)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0k",
+                        "key": "0i",
                         "kind": "skill",
                         "level": 6
                     }
@@ -102,7 +107,7 @@
                     "text": "Return to town ➔ Talk to {npc|Risu} and {npc|Sekhema Asala}"
                 },
                 {
-                    "text": "Go to {loc|Traitor's Passage} (The Halani Gates)"
+                    "text": "Go to {loc|Traitor's Passage}"
                 }
             ]
         },
@@ -122,9 +127,15 @@
                     "optional": true
                 },
                 {
-                    "text": "Find the {item|Bell Chest} for an {gem|Uncut Skill Gem (Lv 6)}",
+                    "text": "Find the {item|Bell Chest}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Skill Gem (Lv 6)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0l",
+                        "key": "0j",
                         "kind": "skill",
                         "level": 6
                     },
@@ -141,9 +152,15 @@
                     "text": "Kill {boss|Jamanra, the Risen King}"
                 },
                 {
-                    "text": "Return to town ➔ Talk to {npc|Zarka} for an {gem|Uncut Skill Gem (Lv 7)}",
+                    "text": "Return to town ➔ Talk to {npc|Zarka}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Skill Gem (Lv 7)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0m",
+                        "key": "0k",
                         "kind": "skill",
                         "level": 7
                     }
@@ -168,18 +185,23 @@
                     "text": "Hug either wall to reach {loc|The Bone Pits}"
                 },
                 {
-                    "text": "Find {item|Shrine of Bones} along one of the edges for an {gem|Uncut Support Gem (Lv 2)}.",
+                    "text": "Find {item|Shrine of Bones} along one of the edges",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 2)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0n",
+                        "key": "0l",
                         "kind": "support",
                         "level": 2
                     },
                     "optional": true
                 },
                 {
-                    "text": "Follow the cracks to {loc|The Well of Souls} and talk to the {npc|Lurking Creature} to unlock Abyss crafting.",
-                    "optional": true,
-                    "verify": true
+                    "text": "Follow the cracks to {loc|The Well of Souls} and talk to the {npc|Lurking Creature} to unlock Abyss crafting",
+                    "optional": true
                 }
             ]
         },
@@ -187,23 +209,27 @@
             "id": "the-bone-pits",
             "name": "The Bone Pits",
             "waypoint": true,
-            "cues": [
-                {
-                    "text": "The boss arena is roughly straight across the zone from the entrance."
-                }
-            ],
             "steps": [
                 {
                     "text": "Kill hyenas until the {item|Sun Clan Relic} drops",
                     "notes": ["Tall hyenas may have a greater drop chance"]
                 },
                 {
-                    "text": "Kill {boss|Iktab, the Deathlord} and {boss|Ekbab, Ancient Steed} for the {item|Mastodon Tusks}"
+                    "text": "Kill {boss|Iktab, the Deathlord} and {boss|Ekbab, Ancient Steed} for the {item|Mastodon Tusks}",
+                    "notes": [
+                        "Generally, on the opposite side of the entrance or even straight across"
+                    ]
                 },
                 {
-                    "text": "Return to town ➔ Talk to {npc|Zarka} for an {gem|Uncut Support Gem (Lv 2)}",
+                    "text": "Return to town ➔ Talk to {npc|Zarka}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 2)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0o",
+                        "key": "0m",
                         "kind": "support",
                         "level": 2
                     }
@@ -228,15 +254,19 @@
                     "notes": ["Also works in {loc|The Lost City} or {loc|Buried Shrines}"]
                 },
                 {
-                    "text": "Kill {boss|Kabala, Constrictor Queen} for {perm-buff|+2 Weapon Set Passives} and an {gem|Uncut Skill Gem (Lv 7)}",
+                    "text": "Kill {boss|Kabala, Constrictor Queen} ➔ {item|Book of Specialization} for {perm-buff|+2 Weapon Set Passives}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Skill Gem (Lv 7)}",
+                            "kind": "reward"
+                        },
+                        "{gem|Uncut Skill Gem (Lv 7)} only drops when {loc|The Bone Pits} is completed before {loc|Keth}"
+                    ],
                     "gem": {
-                        "key": "0p",
+                        "key": "0n",
                         "kind": "skill",
                         "level": 7
-                    },
-                    "notes": [
-                        "{gem|Uncut Skill Gem (Lv 7)} only drops when {loc|The Bone Pits} is completed before {loc|Keth}"
-                    ]
+                    }
                 },
                 {
                     "text": "Go to {loc|The Lost City}"
@@ -257,9 +287,15 @@
                     "text": "Go to {loc|Buried Shrines}"
                 },
                 {
-                    "text": "Find the {item|Golden Tomb} for an {gem|Uncut Spirit Gem (Lv 7)}",
+                    "text": "Find the {item|Golden Tomb}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Spirit Gem (Lv 7)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0q",
+                        "key": "0o",
                         "kind": "spirit",
                         "level": 7
                     },
@@ -280,7 +316,12 @@
                     "text": "Go to {loc|The Heart of Keth}"
                 },
                 {
-                    "text": "Find the {item|Guarded Sarcophagus} for a {item|Lesser Jeweller's Orb}",
+                    "text": "Find the {item|Suspicious Sarcophagus} for a {gem|Uncut Support Gem (Lv 2)}",
+                    "gem": {
+                        "key": "0p",
+                        "kind": "support",
+                        "level": 2
+                    },
                     "optional": true
                 },
                 {
@@ -299,12 +340,18 @@
                     "text": "Kill {boss|Azarian, the Forsaken Son}."
                 },
                 {
-                    "text": "Get {item|The Essence of Water} from {npc|Water Goddess}."
+                    "text": "{npc|Water Goddess} ➔ {item|Everburning Cinders} ➔ {npc|Water Goddess} ➔ {item|The Essence of Water}"
                 },
                 {
-                    "text": "Return to town ➔ Talk to {npc|Zarka} for an {gem|Uncut Support Gem (Lv 2)}",
+                    "text": "Return to town ➔ Talk to {npc|Zarka}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 2)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0r",
+                        "key": "0q",
                         "kind": "support",
                         "level": 2
                     }
@@ -337,7 +384,7 @@
                     ]
                 },
                 {
-                    "text": "Enter {loc|The Titan Grotto}."
+                    "text": "Enter {loc|The Titan Grotto}"
                 }
             ]
         },
@@ -352,18 +399,24 @@
             ],
             "steps": [
                 {
-                    "text": "Kill {boss|Zalmarath, the Colossus} and loot the {item|Flame Ruby}"
+                    "text": "Kill {boss|Zalmarath, the Colossus} ➔ Take {item|Flame Ruby}"
                 },
                 {
-                    "text": "Return to town ➔ Talk to {npc|Zarka} for an {gem|Uncut Support Gem (Lv 2)} and the {item|Horn of the Vastiri}",
+                    "text": "Return to town ➔ Talk to {npc|Zarka} for the {item|Horn of the Vastiri}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 2)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0s",
+                        "key": "0r",
                         "kind": "support",
                         "level": 2
                     }
                 },
                 {
-                    "text": "Use {item|Horn of the Vastiri} at the front ➔ Talk to {npc|Sekhema Asala}"
+                    "text": "Go to {loc|Traitor's Passage} ➔ Use {item|Horn of the Vastiri} at the front of the caravan ➔ Talk to {npc|Sekhema Asala}"
                 },
                 {
                     "text": "Go to {loc|Deshar}"
@@ -403,9 +456,15 @@
                     "text": "Go to {loc|The Spires of Deshar}"
                 },
                 {
-                    "text": "Find the {item|Shifting Vases/Hushed Urn} for an {gem|Uncut Support Gem (Lv 2)}",
+                    "text": "Find the {item|Hushed Urn}",
+                    "notes": [
+                        {
+                            "text": "{gem|Uncut Support Gem (Lv 2)}",
+                            "kind": "reward"
+                        }
+                    ],
                     "gem": {
-                        "key": "0t",
+                        "key": "0s",
                         "kind": "support",
                         "level": 2
                     },
@@ -431,13 +490,10 @@
                     "text": "Kill {boss|Tor Gul, the Defiler}"
                 },
                 {
-                    "text": "Tag {item|Sisters of Garukhan} for the {perm-buff|+10% Lightning Resistance}"
+                    "text": "Tag {item|Sisters of Garukhan} for {perm-buff|+10% Lightning Resistance}"
                 },
                 {
-                    "text": "Return to town ➔ Talk to {npc|Sekhema Asala}"
-                },
-                {
-                    "text": "Go to {loc|The Dreadnought} for main quest or {loc|Trial of the Sekhemas} for first ascendancy"
+                    "text": "Return to town ➔ Talk to {npc|Sekhema Asala} ➔ Go to {loc|The Dreadnought}"
                 }
             ]
         },
@@ -447,12 +503,18 @@
             "waypoint": true,
             "cues": [
                 {
+                    "text": "Complete whenever you're strong enough"
+                },
+                {
                     "text": "Suggested room priority for easy Trial: Ritual, Chalice, Hourglass, Gauntlet."
                 }
             ],
             "steps": [
                 {
-                    "text": "Complette for first {item|Ascendency}"
+                    "text": "Complete for first {item|Ascendency}"
+                },
+                {
+                    "text": "Take relic related chests to make later Trials easier"
                 }
             ]
         },
@@ -465,7 +527,10 @@
                     "text": "Kill {boss|Jamanra, the Abomination}"
                 },
                 {
-                    "text": "Return to the caravan ➔ Talk to {npc|The Hooded One} and {npc|Sekhema Asala} ➔ {loc|The Sandswept Marsh} to begin {loc|Act 3}"
+                    "text": "Return to the caravan ➔ Talk to {npc|The Hooded One}"
+                },
+                {
+                    "text": "Talk to {npc|Sekhema Asala} ➔ {item|Travel to The Sandswept Marsh} to begin {loc|Act 3}"
                 }
             ]
         }

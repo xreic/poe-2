@@ -5,14 +5,15 @@
 
     var L = window.PoE2Logic;
     var data = JSON.parse(document.getElementById("client-data").textContent);
-    // gems: slot key -> gem key; choices: choice-note id -> position of the picked option
-    var state = { gems: {}, choices: {} };
+    // gems: slot key -> gem key; links: support slot key -> key of the gem it is linked to;
+    // loadouts: act -> loadout (see logic.js); choices: choice-note id -> position of the picked option
+    var state = { gems: {}, links: {}, loadouts: {}, choices: {} };
     var currentZone = null;
 
     /* ---------- URL state: everything lives in the hash, e.g. #z=clearfell&v=0.5.5&s=0103 ---------- */
 
     function readHash() {
-        var out = { z: null, v: null, s: null, c: null };
+        var out = { z: null, v: null, s: null, l: null, b: null, c: null };
         try {
             var h = window.location.hash.replace(/^#/, "");
             if (!h) return out;
@@ -24,6 +25,8 @@
             out.z = p.get("z");
             out.v = p.get("v");
             out.s = p.get("s");
+            out.l = p.get("l");
+            out.b = p.get("b");
             out.c = p.get("c");
         } catch (e) {
             /* ignore */
@@ -36,7 +39,7 @@
         var link = L.encodeLink(state, data.patch);
         var parts = [];
         if (zone) parts.push("z=" + encodeURIComponent(zone));
-        ["v", "s", "c"].forEach(function (k) {
+        ["v", "s", "l", "b", "c"].forEach(function (k) {
             if (link[k]) parts.push(k + "=" + encodeURIComponent(link[k]));
         });
         return parts.length ? "#" + parts.join("&") : "";
@@ -74,7 +77,7 @@
         });
     }
 
-    /* ---------- pickers: a button that opens a searchable list, grouped by tier then A to Z ---------- */
+    /* ---------- pickers: a button that opens a searchable, grouped list ---------- */
 
     var pickers = Array.prototype.slice.call(document.querySelectorAll(".gem-btn"));
     var slotsByKey = {};
@@ -96,6 +99,7 @@
 
     function applyPicks() {
         pickers.forEach(showPick);
+        linkers.forEach(showLink);
     }
 
     function closePicker() {
@@ -117,25 +121,25 @@
         return e;
     }
 
-    function openPicker(btn) {
-        var slot = slotsByKey[btn.dataset.slot];
-        if (!slot) return;
+    // opts: { id, label, placeholder, clearLabel, current, options: [{ key, name, group }], choose(key) }.
+    // Options of one group must be next to each other. choose("") means the selection was cleared, which is
+    // offered only with a clearLabel. choose may remove the button, and then has to place the focus itself.
+    function openPicker(btn, opts) {
         closePicker();
-        var eligible = L.eligibleGems(slot, data.gems); // already sorted by tier, then name
         var pop = make("div", "gem-pop");
         var input = make("input", "gem-search");
         input.type = "search";
-        input.placeholder = "Search gems";
-        input.setAttribute("aria-label", "Search gems");
+        input.placeholder = opts.placeholder;
+        input.setAttribute("aria-label", opts.placeholder);
         input.autocomplete = "off";
         var list = make("ul", "gem-list");
         list.setAttribute("role", "listbox");
-        list.id = "gem-list-" + slot.key;
+        list.id = opts.id;
         input.setAttribute("role", "combobox");
         input.setAttribute("aria-expanded", "true"); // the list is shown for as long as the input exists
         input.setAttribute("aria-autocomplete", "list");
         input.setAttribute("aria-controls", list.id);
-        list.setAttribute("aria-label", "Gems");
+        list.setAttribute("aria-label", opts.label);
         pop.appendChild(input);
         pop.appendChild(list);
         btn.parentNode.appendChild(pop);
@@ -161,7 +165,7 @@
 
         var items = [];
         var active = -1;
-        var current = state.gems[slot.key] || "";
+        var current = opts.current || "";
 
         function setActive(i, scroll) {
             if (items[active]) items[active].classList.remove("is-active");
@@ -177,7 +181,7 @@
             q = q.trim().toLowerCase();
             list.textContent = "";
             items = [];
-            var tier = null;
+            var group = null;
             function add(key, label) {
                 var li = make("li", "gem-opt", label);
                 li.id = list.id + "-" + (key || "none");
@@ -187,16 +191,16 @@
                 list.appendChild(li);
                 items.push(li);
             }
-            if (!q && current) add("", "Clear selection");
-            eligible.forEach(function (g) {
-                if (q && g.name.toLowerCase().indexOf(q) === -1) return;
-                if (g.Tier !== tier) {
-                    tier = g.Tier;
-                    var h = make("li", "gem-tier", "Tier " + tier);
+            if (!q && current && opts.clearLabel) add("", opts.clearLabel);
+            opts.options.forEach(function (o) {
+                if (q && o.name.toLowerCase().indexOf(q) === -1) return;
+                if (o.group !== group) {
+                    group = o.group;
+                    var h = make("li", "gem-tier", group);
                     h.setAttribute("role", "presentation");
                     list.appendChild(h);
                 }
-                add(g.key, g.name);
+                add(o.key, o.name);
             });
             if (!items.length) {
                 var e = make("li", "gem-empty", "No matching gems");
@@ -214,12 +218,9 @@
         }
 
         function choose(key) {
-            if (key) state.gems[slot.key] = key;
-            else delete state.gems[slot.key];
-            savePick();
-            showPick(btn);
+            opts.choose(key);
             closePicker();
-            btn.focus();
+            if (document.contains(btn)) btn.focus();
         }
 
         input.addEventListener("input", function () {
@@ -256,12 +257,358 @@
         input.focus();
     }
 
-    pickers.forEach(function (btn) {
+    function togglePicker(btn, makeOpts) {
         btn.addEventListener("click", function () {
             if (openPick && openPick.btn === btn) closePicker();
-            else openPicker(btn);
+            else openPicker(btn, makeOpts());
+        });
+    }
+
+    // gems must already be sorted. Gems that cannot be cut have a source instead of a tier.
+    function tierOptions(gems, withKind) {
+        return gems.map(function (g) {
+            var group = g.Tier ? "Tier " + g.Tier : g.source;
+            if (withKind) group = (g.kind === "skill" ? "Skill" : "Support") + " gems, " + group;
+            return { key: g.key, name: g.name, group: group };
+        });
+    }
+
+    // Records a pick (or "" to clear it) in one part of the state, then updates everything that shows it.
+    function setPick(part, slotKey, key) {
+        if (key) state[part][slotKey] = key;
+        else delete state[part][slotKey];
+        if (!state.gems[slotKey]) delete state.links[slotKey]; // a link needs its support
+        savePick();
+        applyPicks();
+    }
+
+    pickers.forEach(function (btn) {
+        var slot = slotsByKey[btn.dataset.slot];
+        if (!slot) return;
+        togglePicker(btn, function () {
+            return {
+                id: "gem-list-" + slot.key,
+                label: "Gems",
+                placeholder: "Search gems",
+                clearLabel: "Clear selection",
+                current: state.gems[slot.key],
+                options: tierOptions(L.eligibleGems(slot, data.gems)),
+                choose: function (key) {
+                    setPick("gems", slot.key, key);
+                },
+            };
         });
     });
+
+    /* ---------- support gem links: an icon button after a picked support, then "linked to Gem Name" ---------- */
+
+    var LINK_ICON =
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>' +
+        '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+
+    function addLinker(pickBtn) {
+        var key = pickBtn.dataset.slot;
+        var box = make("span", "link-pick");
+        var anchor = make("span", "link-anchor"); // the popover opens under the icon
+        var btn = make("button", "link-btn");
+        btn.type = "button";
+        btn.innerHTML = LINK_ICON;
+        btn.setAttribute("aria-haspopup", "listbox");
+        btn.setAttribute("aria-expanded", "false");
+        var text = make("span", "link-text", " linked to ");
+        var name = make("span", "kw kw-gem");
+        text.appendChild(name);
+        anchor.appendChild(btn);
+        box.appendChild(document.createTextNode(" "));
+        box.appendChild(anchor);
+        box.appendChild(text);
+        pickBtn.parentNode.insertAdjacentElement("afterend", box);
+        togglePicker(btn, function () {
+            return {
+                id: "link-list-" + key,
+                label: "Skill and spirit gems",
+                placeholder: "Search gems",
+                clearLabel: "Clear link",
+                current: state.links[key],
+                options: tierOptions(L.linkTargets(data.gems)),
+                choose: function (target) {
+                    setPick("links", key, target);
+                },
+            };
+        });
+        return { key: key, box: box, btn: btn, text: text, name: name };
+    }
+
+    function showLink(l) {
+        var target = gemsByKey[state.links[l.key]];
+        var label = target ? "Change link: " + target.name : "Link to a skill gem";
+        l.box.hidden = !state.gems[l.key];
+        l.text.hidden = !target;
+        l.name.textContent = target ? target.name : "";
+        l.btn.title = label;
+        l.btn.setAttribute("aria-label", label);
+    }
+
+    var linkers = pickers
+        .filter(function (btn) {
+            var slot = slotsByKey[btn.dataset.slot];
+            return slot && slot.kind === "support";
+        })
+        .map(addLinker);
+
+    /* ---------- loadout: the act's skills and their supports, and one priority list of all supports.
+       Rebuilt on every change; it neither reads nor changes the picks and links in the steps ---------- */
+
+    var loadoutBox = document.querySelector(".loadout");
+    var loadoutBody = loadoutBox.querySelector(".loadout-body");
+    var loadoutStatus = loadoutBox.querySelector(".loadout-status");
+    var loadoutAct = loadoutBox.dataset.act;
+
+    var loadoutSaved = null;
+    try {
+        loadoutSaved = localStorage.getItem("poe-loadout");
+    } catch (e) {}
+    loadoutBox.open = loadoutSaved !== "closed";
+    loadoutBox.hidden = false;
+    loadoutBox.addEventListener("toggle", function () {
+        try {
+            localStorage.setItem("poe-loadout", loadoutBox.open ? "open" : "closed");
+        } catch (e) {}
+    });
+
+    function gemName(key) {
+        return gemsByKey[key].name;
+    }
+
+    // Saves and redraws, then focuses the first of the named controls that can take focus.
+    function loadoutChanged(lo, focusIds, message) {
+        if (lo.skills.length) state.loadouts[loadoutAct] = lo;
+        else delete state.loadouts[loadoutAct];
+        savePick();
+        renderLoadout();
+        loadoutStatus.textContent = message || "";
+        for (var i = 0; i < focusIds.length; i++) {
+            var el = loadoutBody.querySelector('[data-focus="' + focusIds[i] + '"]');
+            if (el && !el.disabled) return el.focus();
+        }
+    }
+
+    // focusId names a control, so it can be found again after a redraw.
+    function loadoutButton(focusId, cls, text, label) {
+        var b = make("button", cls, text);
+        b.type = "button";
+        b.dataset.focus = focusId;
+        if (label) {
+            b.title = label;
+            b.setAttribute("aria-label", label);
+        }
+        return b;
+    }
+
+    // A button that opens the gem list: { focusId, text, isPick, title, label, current, options(), withKind, choose(key) }.
+    function loadoutPicker(o) {
+        var wrap = make("span", "gem-pick");
+        var b = loadoutButton(o.focusId, o.isPick ? "gem-btn has-pick" : "loadout-add", o.text);
+        b.setAttribute("aria-haspopup", "listbox");
+        b.setAttribute("aria-expanded", "false");
+        if (o.title) {
+            b.disabled = true;
+            b.title = o.title;
+        }
+        wrap.appendChild(b);
+        togglePicker(b, function () {
+            return {
+                id: "loadout-list",
+                label: o.label,
+                placeholder: "Search gems",
+                current: o.current,
+                options: tierOptions(o.options(), o.withKind),
+                choose: o.choose,
+            };
+        });
+        return wrap;
+    }
+
+    function removeButton(focusId, label, onClick) {
+        var b = loadoutButton(focusId, "loadout-icon", "\u00d7", label);
+        b.addEventListener("click", onClick);
+        return b;
+    }
+
+    function skillBlock(lo, i) {
+        var skill = gemName(lo.skills[i]);
+        var li = make("li", "loadout-skill");
+        var head = make("div", "loadout-row");
+        head.appendChild(
+            loadoutPicker({
+                focusId: "skill-" + i,
+                text: skill + " ▾",
+                isPick: true,
+                label: "Skill and spirit gems",
+                current: lo.skills[i],
+                options: function () {
+                    return L.linkTargets(data.gems);
+                },
+                choose: function (key) {
+                    L.setSkill(lo, i, key);
+                    loadoutChanged(lo, ["skill-" + i]);
+                },
+            }),
+        );
+        head.appendChild(
+            removeButton("skill-x-" + i, "Remove " + skill + " and its supports", function () {
+                L.removeSkill(lo, i);
+                loadoutChanged(lo, ["skill-x-" + i, "skill-x-" + (i - 1), "add-skill"]);
+            }),
+        );
+        li.appendChild(head);
+
+        var list = make("ul", "loadout-supports");
+        var own = lo.supports
+            .map(function (s, j) {
+                return { pos: j, skill: s.skill, gem: s.gem };
+            })
+            .filter(function (s) {
+                return s.skill === i;
+            });
+        own.forEach(function (s, n) {
+            var row = make("li", "loadout-row");
+            row.appendChild(
+                loadoutPicker({
+                    focusId: "support-" + s.pos,
+                    text: gemName(s.gem) + " ▾",
+                    isPick: true,
+                    label: "Skill and support gems for " + skill,
+                    withKind: true,
+                    current: s.gem,
+                    options: function () {
+                        return L.supportOptions(lo, i, s.gem, data.gems);
+                    },
+                    choose: function (key) {
+                        L.setSupport(lo, s.pos, key);
+                        loadoutChanged(lo, ["support-" + s.pos]);
+                    },
+                }),
+            );
+            var label = "Remove " + gemName(s.gem) + " from " + skill;
+            row.appendChild(
+                removeButton("support-x-" + s.pos, label, function () {
+                    L.removeSupport(lo, s.pos);
+                    // the ones after it moved up by one
+                    var next = own[n + 1] ? "support-x-" + (own[n + 1].pos - 1) : "";
+                    loadoutChanged(lo, [next, "add-support-" + i]);
+                }),
+            );
+            list.appendChild(row);
+        });
+        var last = make("li", "loadout-row");
+        var add = loadoutPicker({
+            focusId: "add-support-" + i,
+            text: "+ Add support",
+            title: L.skillFull(lo, i)
+                ? "A skill holds up to " + L.MAX_PER_SKILL + " supports"
+                : lo.supports.length >= L.MAX_SUPPORTS
+                  ? "A loadout holds up to " + L.MAX_SUPPORTS + " supports"
+                  : "",
+            label: "Skill and support gems for " + skill,
+            withKind: true,
+            options: function () {
+                return L.supportOptions(lo, i, null, data.gems);
+            },
+            choose: function (key) {
+                L.addSupport(lo, i, key);
+                loadoutChanged(lo, ["add-support-" + i, "support-" + (lo.supports.length - 1)]);
+            },
+        });
+        add.firstChild.setAttribute("aria-label", "Add support to " + skill);
+        last.appendChild(add);
+        list.appendChild(last);
+        li.appendChild(list);
+        return li;
+    }
+
+    function priorityRow(lo, j) {
+        var name = gemName(lo.supports[j].gem);
+        var skill = gemName(lo.skills[lo.supports[j].skill]);
+        var li = make("li");
+        var row = make("div", "loadout-row");
+        var text = make("span", "loadout-rank-text");
+        text.appendChild(make("span", "kw kw-gem", name));
+        var linked = make("span", "loadout-linked", "linked to ");
+        linked.appendChild(make("span", "kw kw-gem", skill));
+        text.appendChild(document.createTextNode(" "));
+        text.appendChild(linked);
+        row.appendChild(text);
+
+        [-1, 1].forEach(function (by) {
+            var up = by < 0;
+            var b = loadoutButton(
+                (up ? "up-" : "down-") + j,
+                "loadout-icon",
+                up ? "\u2191" : "\u2193",
+                (up ? "Raise" : "Lower") + " priority of " + name + ", linked to " + skill,
+            );
+            b.disabled = !lo.supports[j + by];
+            b.addEventListener("click", function () {
+                L.moveSupport(lo, j, by);
+                var to = j + by;
+                loadoutChanged(
+                    lo,
+                    up ? ["up-" + to, "down-" + to] : ["down-" + to, "up-" + to],
+                    name + ", priority " + (to + 1) + " of " + lo.supports.length,
+                );
+            });
+            row.appendChild(b);
+        });
+        li.appendChild(row);
+        return li;
+    }
+
+    function renderLoadout() {
+        var lo = state.loadouts[loadoutAct] || { skills: [], supports: [] };
+        loadoutBody.textContent = "";
+        loadoutStatus.textContent = "";
+
+        var left = make("div", "loadout-col");
+        var skills = make("ul", "loadout-skills");
+        lo.skills.forEach(function (key, i) {
+            skills.appendChild(skillBlock(lo, i));
+        });
+        if (lo.skills.length) left.appendChild(skills);
+        left.appendChild(
+            loadoutPicker({
+                focusId: "add-skill",
+                text: "+ Add skill",
+                title:
+                    lo.skills.length >= L.MAX_SKILLS
+                        ? "A loadout holds up to " + L.MAX_SKILLS + " skills"
+                        : "",
+                label: "Skill and spirit gems",
+                options: function () {
+                    return L.linkTargets(data.gems);
+                },
+                choose: function (key) {
+                    L.addSkill(lo, key);
+                    loadoutChanged(lo, ["add-support-" + (lo.skills.length - 1), "add-skill"]);
+                },
+            }),
+        );
+        loadoutBody.appendChild(left);
+
+        if (!lo.supports.length) return;
+        var right = make("div", "loadout-col");
+        var title = make("h2", "loadout-title", "Support priority");
+        title.id = "loadout-priority";
+        var ranks = make("ol", "loadout-ranks");
+        ranks.setAttribute("aria-labelledby", title.id);
+        lo.supports.forEach(function (s, j) {
+            ranks.appendChild(priorityRow(lo, j));
+        });
+        right.appendChild(title);
+        right.appendChild(ranks);
+        loadoutBody.appendChild(right);
+    }
 
     /* ---------- choice notes: set rewards shown as clickable text; the pick lives in the URL ---------- */
 
@@ -321,7 +668,7 @@
     /* ---------- notices: one per kind of issue; each stays until its own button closes it ---------- */
 
     var toastBox = document.querySelector(".toasts");
-    var TOAST_ORDER = ["patch", "gem", "reward", "unreadable", "save"];
+    var TOAST_ORDER = ["patch", "gem", "link", "loadout", "reward", "unreadable", "save"];
 
     function toastEl(issue) {
         var box = make("div", "toast");
@@ -372,11 +719,55 @@
 
     /* ---------- zones ---------- */
 
-    function scrollToZone() {
+    function scrollToZone(behavior) {
         var t = currentZone && document.getElementById(currentZone);
-        if (t) t.scrollIntoView();
+        if (t) t.scrollIntoView({ behavior: behavior });
         else currentZone = null;
     }
+
+    // A page load jumps to its zone: a smooth scroll would keep aiming at where the zone was before the web fonts
+    // changed the height of the text above it. Once they have loaded it jumps again, unless the reader has
+    // done something by then.
+    function openAtZone() {
+        scrollToZone("instant");
+        var zone = currentZone;
+        // checked after the jump, whose layout is what starts the font downloads
+        if (!zone || !document.fonts || document.fonts.status !== "loading") return;
+        // on a reload or back/forward the browser restores the position itself
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (nav && nav.type !== "navigate") return;
+
+        var events = ["wheel", "touchstart", "pointerdown", "keydown"];
+        var opts = { capture: true, passive: true };
+        var acted = false;
+        function onAct() {
+            acted = true;
+            stop();
+        }
+        function stop() {
+            events.forEach(function (n) {
+                window.removeEventListener(n, onAct, opts);
+            });
+        }
+        events.forEach(function (n) {
+            window.addEventListener(n, onAct, opts);
+        });
+        document.fonts.ready.then(function () {
+            stop();
+            if (!acted && currentZone === zone) scrollToZone("instant");
+        }, stop);
+    }
+
+    // The current act's link goes to the top of the page: its address may not change, so the browser would stay put.
+    var actLink = document.querySelector(".side-act[aria-current]");
+    if (actLink)
+        actLink.addEventListener("click", function (ev) {
+            if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return; // new tab or window
+            ev.preventDefault();
+            currentZone = null;
+            writeHash();
+            window.scrollTo(0, 0);
+        });
 
     Array.prototype.forEach.call(
         document.querySelectorAll(".zone-index a[data-zone]"),
@@ -403,15 +794,21 @@
 
     /* ---------- start ---------- */
 
-    function load() {
+    function load(scroll) {
         var h = readHash();
         var link = L.decodeLink(h, data);
-        state = { gems: link.gems, choices: link.choices };
+        state = {
+            gems: link.gems,
+            links: link.links,
+            loadouts: link.loadouts,
+            choices: link.choices,
+        };
         currentZone = h.z;
         closePicker();
         applyPicks();
         applyChoices();
-        scrollToZone();
+        renderLoadout();
+        scroll();
         // Leave only what was accepted in the address bar.
         if (window.location.hash) writeHash();
         else syncPageLinks();
@@ -513,6 +910,8 @@
             document.getElementById("main").focus();
         });
 
-    window.addEventListener("hashchange", load);
-    load();
+    window.addEventListener("hashchange", function () {
+        load(scrollToZone.bind(null, "auto")); // "auto" follows scroll-behavior in style.css
+    });
+    load(openAtZone);
 })();

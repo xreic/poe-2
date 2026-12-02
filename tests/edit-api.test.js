@@ -273,6 +273,34 @@ res = run({
 });
 assert.strictEqual(res.status, 200, JSON.stringify(res));
 
+// a gem moves from the step text into a note in two saves; after that the note has to keep it
+const vz = "vastiri-outskirts";
+const gi = read().zones[0].steps.findIndex((s) => s.gem);
+const setNote = (text, j) => ({ type: "setText", target: "note", zone: vz, i: gi, j, text });
+const setGemStep = (text) => ({ type: "setText", target: "step", zone: vz, i: gi, text });
+assert.ok(!read().zones[0].steps[gi].notes);
+assert.strictEqual(run(setGemStep("Talk to {npc|Zarka}")).status, 422); // nowhere to go yet
+assert.strictEqual(
+    run([
+        { type: "addNote", zone: vz, i: gi },
+        setNote("{gem|Uncut Skill Gem (Lv 5)}", 0),
+        { type: "setNoteKind", zone: vz, i: gi, j: 0, kind: "reward" },
+    ]).status,
+    200,
+);
+assert.strictEqual(run(setGemStep("Talk to {npc|Zarka}")).status, 200);
+const inNote = fs.readFileSync(path.join(dir, "act2.json"), "utf8");
+[
+    [{ type: "deleteNote", zone: vz, i: gi, j: 0 }, /no \{gem\|/],
+    [setNote("No gem", 0), /no \{gem\|/],
+    [setNote("{gem|Uncut Skill Gem (Lv 6)}", 0), /note 1: text says Lv 6/],
+].forEach(([op, re]) => {
+    const r = run(op);
+    assert.strictEqual(r.status, 422, JSON.stringify(r));
+    assert.ok(re.test(r.error), r.error);
+    assert.strictEqual(fs.readFileSync(path.join(dir, "act2.json"), "utf8"), inNote);
+});
+
 // backups are pruned
 for (let i = 0; i < 15; i++)
     run({
