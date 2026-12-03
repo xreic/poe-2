@@ -1,0 +1,28 @@
+# Runs the test suite on every pull request into main. The "test" job is a
+# required status check on main, so a pull request cannot merge until it passes.
+name: Tests
+
+on:
+    pull_request:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+# A newer push to the same pull request cancels the older run.
+concurrency:
+    group: test-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci
+            - run: npm test
