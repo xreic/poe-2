@@ -13,7 +13,8 @@
             ],
             "steps": [
                 {
-                    "text": "Talk to {npc|The Hooded One} ➔ Go to {loc|Ziggurat Encampment}"
+                    "text": "Talk to {npc|The Hooded One} ➔ Go to {loc|Ziggurat Encampment}",
+                    "notes": ["{npc|Zarka} can sell level 30 flasks"]
                 },
                 {
                     "text": "Open the {item|rare Basket} at the {item|Orok Campfire} for a {item|Lesser Jeweller's Orb}",
@@ -50,7 +51,7 @@
             "steps": [
                 {
                     "text": "Talk to {npc|Alva}, {npc|Oswald}, and {npc|The Hooded One} ➔ Go to {loc|Jungle Ruins}",
-                    "notes": ["{npc|Servi} sells level 30 flasks"]
+                    "notes": ["{npc|Servi} can sell level 30 flasks"]
                 }
             ]
         },
@@ -60,24 +61,22 @@
             "waypoint": true,
             "cues": [
                 {
-                    "text": "Camps around the zone have NPCs who reveal the location of {loc|Infested Barrens}."
+                    "text": "Exits to connected zones are very roughly positioned corresponding to the world map."
+                },
+                {
+                    "text": "Exits to connected zones are very roughly positioned corresponding to the world map."
                 }
             ],
             "steps": [
                 {
-                    "text": "Summon and talk to {npc|Alva}"
+                    "text": "Tag {loc|Jungle Ruins} waypoint"
                 },
                 {
                     "text": "Kill {boss|Mighty Silverfist} ➔ {item|Book of Specialization} for {perm-buff|+2 Weapon Set Passives}",
                     "notes": ["Spawns in the latter part of the zone, away from the entrance"]
                 },
                 {
-                    "text": "Tag {loc|Infested Barrens} waypoint ➔ Return",
-                    "notes": ["Opposite side of the entrance"]
-                },
-                {
-                    "text": "Go to {loc|The Venom Crypts}",
-                    "notes": ["Tag the waypoint, if found before {loc|Infested Barrens}"]
+                    "text": "Go to {loc|The Venom Crypts}"
                 },
                 {
                     "text": "Tag {item|Jungle Grave} to summon {npc|Servi}",
@@ -103,7 +102,8 @@
             "waypoint": false,
             "steps": [
                 {
-                    "text": "Find the {item|Den of the Serpent Princss} ➔ Take the {item|Corpse-snake Venom}"
+                    "text": "Find the {item|Den of the Serpent Princss} ➔ Take the {item|Corpse-snake Venom} ➔ Exit to {loc|Jungle Ruins}",
+                    "notes": ["Seems to take you near the {loc|Infested Barrens} entrance"]
                 },
                 {
                     "text": "Return to town ➔ {npc|Servi} for an {item|Artificer's Orb} and",
@@ -121,7 +121,7 @@
                     ]
                 },
                 {
-                    "text": "Complete the sarcophagus event",
+                    "text": "{loc|Priesthood Crypt} ➔ {item|Rare Sarcophagus}",
                     "notes": [
                         {
                             "text": "{gem|Uncut Support Gem (Lv 3)}",
@@ -133,6 +133,41 @@
                         "kind": "support",
                         "level": 3
                     },
+                    "optional": true
+                }
+            ]
+        },
+        {
+            "id": "jungle-ruins-2",
+            "name": "Jungle Ruins II",
+            "waypoint": true,
+            "cues": [
+                {
+                    "text": "Exits to connected zones are very roughly positioned corresponding to the world map."
+                }
+            ],
+            "steps": [
+                {
+                    "text": "Kill {boss|Mighty Silverfist} ➔ {item|Book of Specialization} for {perm-buff|+2 Weapon Set Passives} if not done yet",
+                    "notes": ["Spawns in the latter part of the zone, away from the entrance"]
+                },
+                {
+                    "text": "Go to {loc|Infested Barrens}"
+                },
+                {
+                    "text": "Tag {item|Jungle Grave} to summon {npc|Servi}",
+                    "notes": [
+                        {
+                            "kind": "reward",
+                            "options": ["Rare Rawhide Belt", "Rare Linen Belt"],
+                            "id": "n1",
+                            "text": "Select:"
+                        }
+                    ],
+                    "optional": true
+                },
+                {
+                    "text": "Clear the {loc|Troubled Camp} for a vendor and a chest containing {item|rare gloves}",
                     "optional": true
                 }
             ]
@@ -284,7 +319,8 @@
                         {
                             "text": "{gem|Uncut Spirit Gem (Lv 10)}",
                             "kind": "reward"
-                        }
+                        },
+                        "Body block her while flying"
                     ],
                     "gem": {
                         "key": "0v",
@@ -416,7 +452,10 @@
             ],
             "steps": [
                 {
-                    "text": "Kill {boss|Viper Napuatzi} ➔ Go to {loc|Aggorat}"
+                    "text": "Kill {boss|Viper Napuatzi} ➔ Go to {loc|Aggorat}",
+                    "notes": [
+                        "Consider overlevelling to the early 40s by resetting to checkpoint the lead up to {boss|Viper Napuatzi}"
+                    ]
                 },
                 {
                     "text": "Kill {boss|Vaal Goliaths} for the {item|Sacrificial Heart}",
@@ -451,7 +490,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Kill {boss|Doryani, Royal Thaumaturge}."
+                    "text": "Kill {boss|Doryani, Royal Thaumaturge}"
                 },
                 {
                     "text": "Return to town ➔ Talk to {npc|Doryani}"
