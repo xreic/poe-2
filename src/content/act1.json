@@ -197,7 +197,7 @@
             "steps": [
                 {
                     "text": "Go to {loc|Cemetery of the Eternals}",
-                    "notes": ["Exit is roughly positioned accordingly to the world map"]
+                    "notes": ["Exit is roughly positioned according to the world map"]
                 },
                 {
                     "text": "Kill {boss|Ervig, the Rotten Druid}",
@@ -459,11 +459,15 @@
             "id": "the-manor-ramparts",
             "name": "The Manor Ramparts",
             "waypoint": true,
-            "cues": [{ "text": "Zone is U-shaped" }],
+            "cues": [
+                {
+                    "text": "Zone is U-shaped"
+                }
+            ],
             "steps": [
                 {
                     "text": "Go to {loc|Ogham Manor}",
-                    "notes": ["Exit is roughly positioned accordingly to the world map"]
+                    "notes": ["Exit is roughly positioned according to the world map"]
                 },
                 {
                     "text": "Find {item|the gallows} for an {gem|Uncut Support Gem (Lv 1)}",

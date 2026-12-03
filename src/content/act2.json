@@ -446,7 +446,7 @@
                     "text": "Kill the two vultures ({bold|Watchful Twins}) for a second {item|Djinn Barya}",
                     "optional": true,
                     "notes": [
-                        "Creep up on on side to trigger just one of the two instead of both at once"
+                        "Creep up on one side to trigger just one of the two instead of both at once"
                     ]
                 },
                 {
