@@ -8,7 +8,7 @@
             "waypoint": true,
             "cues": [
                 {
-                    "text": "Hug the inner edge of the zone."
+                    "text": "Move in the opposite direction after exiting the town"
                 }
             ],
             "steps": [
@@ -182,10 +182,14 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Hug either wall to reach {loc|The Bone Pits}"
+                    "text": "Tag {loc|The Bone Pits} waypoint"
                 },
                 {
-                    "text": "Find {item|Shrine of Bones} along one of the edges",
+                    "text": "Tag {loc|Lightless Passage} waypoint ➔ Go to {loc|The Bone Pits}",
+                    "notes": ["Follow the Abyss cracks"]
+                },
+                {
+                    "text": "Find {item|Effigy} along one of the edges",
                     "notes": [
                         {
                             "text": "{gem|Uncut Support Gem (Lv 2)}",
@@ -198,10 +202,11 @@
                         "level": 2
                     },
                     "optional": true
-                },
+                }
+            ],
+            "cues": [
                 {
-                    "text": "Follow the cracks to {loc|The Well of Souls} and talk to the {npc|Lurking Creature} to unlock Abyss crafting",
-                    "optional": true
+                    "text": "Hug the edge"
                 }
             ]
         },
@@ -215,10 +220,10 @@
                     "notes": ["Tall hyenas may have a greater drop chance"]
                 },
                 {
-                    "text": "Kill {boss|Iktab, the Deathlord} and {boss|Ekbab, Ancient Steed} for the {item|Mastodon Tusks}",
-                    "notes": [
-                        "Generally, on the opposite side of the entrance or even straight across"
-                    ]
+                    "text": "Go to opposite wall ➔ Go towards the side of the entrance checkpoint relative to the corridor"
+                },
+                {
+                    "text": "Kill {boss|Iktab, the Deathlord} and {boss|Ekbab, Ancient Steed} for the {item|Mastodon Tusks}"
                 },
                 {
                     "text": "Return to town ➔ Talk to {npc|Zarka}",
@@ -438,8 +443,11 @@
                     "text": "Go to {loc|Path of Mourning}"
                 },
                 {
-                    "text": "Kill the two vultures in the side area for a second {item|Djinn Barya}",
-                    "optional": true
+                    "text": "Kill the two vultures ({bold|Watchful Twins}) for a second {item|Djinn Barya}",
+                    "optional": true,
+                    "notes": [
+                        "Creep up on one side to trigger just one of the two instead of both at once"
+                    ]
                 },
                 {
                     "text": "Search the {item|Unremembered} skeleton near the checkpoint for an {item|Artificer's Orb}",
@@ -524,7 +532,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Kill {boss|Jamanra, the Abomination}"
+                    "text": "Kill {boss|Jamanra, the Abomination} ➔ Wait for {npc|The Hooded One} to TP"
                 },
                 {
                     "text": "Return to the caravan ➔ Talk to {npc|The Hooded One}"

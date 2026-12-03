@@ -153,11 +153,6 @@
                     "text": "Go to {loc|Solitary Confinement}"
                 },
                 {
-                    "text": "Complete the prison quest for an {gem-text|Uncut Skill Gem}",
-                    "optional": true,
-                    "verify": true
-                },
-                {
                     "text": "Pull the lever to open {loc|The Armoury}",
                     "optional": true
                 }
@@ -241,11 +236,6 @@
                     "optional": true
                 },
                 {
-                    "text": "Complete the island quest for an {gem-text|Uncut Skill Gem}",
-                    "optional": true,
-                    "verify": true
-                },
-                {
                     "text": "Take the {item|Petrified Pirate}'s {item|Torn Map Piece} on the coast",
                     "notes": [
                         "{item|Torn Map Pieces} may be required for {item|Runeforging} (To be determined)"
@@ -300,7 +290,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Talk to {npc|Matiki} ➔ Click the well ➔ Proceed through the trials"
+                    "text": "Talk to {npc|Matiki} ➔ Clear the 3 trials"
                 },
                 {
                     "text": "Go to the {loc|Silent Hall} ➔ Talk to {npc|Navali} for {perm-buff|+5% maximum Mana}"
@@ -342,6 +332,11 @@
                 },
                 {
                     "text": "Kill {boss|Yama the White} ➔ Go to {loc|Trial of the Ancestors}"
+                }
+            ],
+            "cues": [
+                {
+                    "text": "Rectangular zone with points of interest at each corner"
                 }
             ]
         },
@@ -396,6 +391,11 @@
                     "text": "Open the {item|Excavated Cache} at the checkpoint",
                     "optional": true
                 }
+            ],
+            "cues": [
+                {
+                    "text": "Hug a wall or run diagonally upon entering another section"
+                }
             ]
         },
         {
@@ -414,6 +414,11 @@
                     "text": "Kill the {boss|Mad Butcher} in the large hut",
                     "optional": true
                 }
+            ],
+            "cues": [
+                {
+                    "text": "Hug one side all the way to the end"
+                }
             ]
         },
         {
@@ -425,12 +430,16 @@
                     "text": "Kill {boss|Tavakai, Tukohama Chieftain}"
                 },
                 {
-                    "text": "Return to town ➔ Talk to {npc|The Hooded One} to go to {loc|Act 5}",
-                    "verify": true
+                    "text": "Return to town ➔ Go to {loc|Act 5}"
                 },
                 {
                     "text": "Open the chests in the {loc|Meeting House}",
                     "optional": true
+                }
+            ],
+            "cues": [
+                {
+                    "text": "Checkpoints lead to a deadend"
                 }
             ]
         }

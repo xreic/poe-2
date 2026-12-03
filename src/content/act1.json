@@ -107,7 +107,8 @@
                 {
                     "text": "Follow the {bold|river} for {loc|The Red Vale}",
                     "notes": [
-                        "Tag waypoint and return if found before {item|Tree of Souls} or {loc|Grim Tangle}"
+                        "Tag waypoint and return if found before {item|Tree of Souls} or {loc|Grim Tangle}",
+                        "Opposite side of the entrance"
                     ]
                 },
                 {
@@ -170,7 +171,7 @@
         },
         {
             "id": "the-grelwood-2",
-            "name": "The Grelwood Pt. 2",
+            "name": "The Grelwood II",
             "waypoint": true,
             "steps": [
                 {
@@ -195,7 +196,8 @@
             ],
             "steps": [
                 {
-                    "text": "Go to {loc|Cemetery of the Eternals}"
+                    "text": "Go to {loc|Cemetery of the Eternals}",
+                    "notes": ["Exit is roughly positioned according to the world map"]
                 },
                 {
                     "text": "Kill {boss|Ervig, the Rotten Druid}",
@@ -220,15 +222,12 @@
             "waypoint": true,
             "cues": [
                 {
-                    "text": "A tomb is usually positioned along the same wall as the boss arena."
+                    "text": "Run along the edge of the zone"
                 }
             ],
             "steps": [
                 {
-                    "text": "Talk to {npc|Lachlann the Lost}"
-                },
-                {
-                    "text": "Clear both {loc|Mausoleum of the Praetor} and {loc|Tomb of the Consort}",
+                    "text": "Clear {loc|Tomb of the Consort} then {loc|Mausoleum of the Praetor}",
                     "notes": [
                         "Can use tech to make both zones monster level 9 for potential level 11 weapon drops"
                     ]
@@ -245,7 +244,7 @@
             "waypoint": true,
             "cues": [
                 {
-                    "text": "The boss arena is generally within the northern part of the zone assuming the entrance is in the south. Rotate if necessary."
+                    "text": "Opposite side of the entrance"
                 }
             ],
             "steps": [
@@ -258,7 +257,8 @@
                         {
                             "text": "{gem|Uncut Support Gem (Lv 1)}",
                             "kind": "reward"
-                        }
+                        },
+                        "Either left or right from the entrance"
                     ],
                     "gem": {
                         "key": "08",
@@ -296,7 +296,7 @@
         },
         {
             "id": "cemetery-of-the-eternals-2",
-            "name": "Cemetery of the Eternals Pt. 2",
+            "name": "Cemetery of the Eternals II",
             "waypoint": true,
             "steps": [
                 {
@@ -459,9 +459,15 @@
             "id": "the-manor-ramparts",
             "name": "The Manor Ramparts",
             "waypoint": true,
+            "cues": [
+                {
+                    "text": "Zone is U-shaped"
+                }
+            ],
             "steps": [
                 {
-                    "text": "Go to {loc|Ogham Manor}"
+                    "text": "Go to {loc|Ogham Manor}",
+                    "notes": ["Exit is roughly positioned according to the world map"]
                 },
                 {
                     "text": "Find {item|the gallows} for an {gem|Uncut Support Gem (Lv 1)}",
