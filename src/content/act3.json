@@ -62,9 +62,6 @@
             "cues": [
                 {
                     "text": "Exits to connected zones are very roughly positioned corresponding to the world map."
-                },
-                {
-                    "text": "Exits to connected zones are very roughly positioned corresponding to the world map."
                 }
             ],
             "steps": [
@@ -76,7 +73,10 @@
                     "notes": ["Spawns in the latter part of the zone, away from the entrance"]
                 },
                 {
-                    "text": "Go to {loc|The Venom Crypts}"
+                    "text": "Go to {loc|The Venom Crypts}",
+                    "notes": [
+                        "Tag {loc|Infested Barrens} waypoint, if found before {loc|The Venom Crypts}"
+                    ]
                 },
                 {
                     "text": "Tag {item|Jungle Grave} to summon {npc|Servi}",
@@ -133,41 +133,6 @@
                         "kind": "support",
                         "level": 3
                     },
-                    "optional": true
-                }
-            ]
-        },
-        {
-            "id": "jungle-ruins-2",
-            "name": "Jungle Ruins II",
-            "waypoint": true,
-            "cues": [
-                {
-                    "text": "Exits to connected zones are very roughly positioned corresponding to the world map."
-                }
-            ],
-            "steps": [
-                {
-                    "text": "Kill {boss|Mighty Silverfist} ➔ {item|Book of Specialization} for {perm-buff|+2 Weapon Set Passives} if not done yet",
-                    "notes": ["Spawns in the latter part of the zone, away from the entrance"]
-                },
-                {
-                    "text": "Go to {loc|Infested Barrens}"
-                },
-                {
-                    "text": "Tag {item|Jungle Grave} to summon {npc|Servi}",
-                    "notes": [
-                        {
-                            "kind": "reward",
-                            "options": ["Rare Rawhide Belt", "Rare Linen Belt"],
-                            "id": "n1",
-                            "text": "Select:"
-                        }
-                    ],
-                    "optional": true
-                },
-                {
-                    "text": "Clear the {loc|Troubled Camp} for a vendor and a chest containing {item|rare gloves}",
                     "optional": true
                 }
             ]
