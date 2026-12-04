@@ -511,13 +511,13 @@
             "waypoint": true,
             "cues": [
                 {
-                    "text": "Complete whenever you're strong enough"
-                },
-                {
                     "text": "Suggested room priority for easy Trial: Ritual, Chalice, Hourglass, Gauntlet."
                 }
             ],
             "steps": [
+                {
+                    "text": "Talk to {npc|Zarka} to unlock the zone, if it's not on the map"
+                },
                 {
                     "text": "Complete for first {item|Ascendency}"
                 },
