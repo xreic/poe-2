@@ -175,10 +175,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Spike {item|Runic Seals} ➔ Talk to {npc|Una}"
-                },
-                {
-                    "text": "Go to town ➔ Talk to {npc|Una} ➔ Go to {loc|Grim Tangle}",
+                    "text": "Spike {item|Runic Seals} ➔ Go to town ➔ Talk to {npc|Una} ➔ Go to {loc|Grim Tangle}",
                     "notes": [
                         "Start from {loc|The Grelwood} if you don't have the {loc|Grim Tangle} waypoint"
                     ]
