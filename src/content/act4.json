@@ -41,6 +41,11 @@
                     "notes": [
                         "{item|Torn Map Pieces} may be required for {item|Runeforging} (To be determined)"
                     ]
+                },
+                {
+                    "text": "League mechanic may drop an {gem-text|Uncut Support Gem (Lv 4)}",
+                    "optional": true,
+                    "verify": true
                 }
             ]
         },
@@ -91,14 +96,14 @@
                     "optional": true
                 },
                 {
+                    "text": "Open the {item|Fossilised Formation} in the {loc|Doomed Mine} for a {item|Lesser Jeweller's Orb}",
+                    "optional": true
+                },
+                {
                     "text": "Kill {boss|The Blind Beast} in the {loc|Primal Arena} for a {item|Greater Blank Rune}",
                     "notes": [
                         "Trade the {item|Greater Blank Rune} to {npc|Dannig} for a Greater Rune of your choice."
                     ],
-                    "optional": true
-                },
-                {
-                    "text": "Open the {item|Fossilised Formation} in the {loc|Doomed Mine} for a {item|Lesser Jeweller's Orb}",
                     "optional": true
                 },
                 {
@@ -107,6 +112,11 @@
                         "{item|Torn Map Pieces} may be required for {item|Runeforging} (To be determined)"
                     ],
                     "optional": true
+                },
+                {
+                    "text": "League mechanic may drop an {gem-text|Gemcutter's Prism}",
+                    "optional": true,
+                    "verify": true
                 }
             ]
         },
@@ -268,7 +278,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Return to town ➔ Give {item|Torn Map Pieces} to {npc|Makoru} ➔ Go to {loc|Plunder's Point}",
+                    "text": "Return to town ➔ Give 4 {item|Torn Map Pieces} to {npc|Makoru} ➔ Go to {loc|Plunder's Point}",
                     "optional": true
                 },
                 {
@@ -405,6 +415,11 @@
             "steps": [
                 {
                     "text": "Enter {loc|Heart of the Tribe}"
+                },
+                {
+                    "text": "League mechanic may drop an {item|Greater Jeweller's Orb}",
+                    "optional": true,
+                    "verify": true
                 },
                 {
                     "text": "Go to the {loc|Abyss} ➔ Find the {loc|Abyssal Depths}",
