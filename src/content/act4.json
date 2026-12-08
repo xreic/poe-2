@@ -278,7 +278,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Return to town ➔ Give {item|Torn Map Pieces} to {npc|Makoru} ➔ Go to {loc|Plunder's Point}",
+                    "text": "Return to town ➔ Give 4 {item|Torn Map Pieces} to {npc|Makoru} ➔ Go to {loc|Plunder's Point}",
                     "optional": true
                 },
                 {
