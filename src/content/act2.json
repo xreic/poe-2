@@ -8,7 +8,7 @@
             "waypoint": true,
             "cues": [
                 {
-                    "text": "Move in the opposite direction after exiting the town"
+                    "text": "Hug the wall that matches leaning of the town area exit"
                 }
             ],
             "steps": [
@@ -16,8 +16,7 @@
                     "text": "Talk to {npc|The Hooded One} (can identify items now)"
                 },
                 {
-                    "text": "Kill {boss|Rathbreaker}",
-                    "notes": ["Instantly TP when dead to avoid mob wave after"]
+                    "text": "Kill {boss|Rathbreaker}"
                 },
                 {
                     "text": "Return to town ➔ Talk to {npc|Zarka}",
@@ -36,6 +35,11 @@
                 {
                     "text": "Go to {loc|The Ardura Caravan} via {item|Desert Map}",
                     "notes": ["Travel from town to zones will be through the {item|Desert Map}"]
+                },
+                {
+                    "text": "League mechanic may drop an {gem-text|Uncut Spirit Gem (Lv 5)}",
+                    "optional": true,
+                    "verify": true
                 }
             ]
         },
@@ -108,6 +112,11 @@
                 },
                 {
                     "text": "Go to {loc|Traitor's Passage}"
+                },
+                {
+                    "text": "League mechanic may drop a {item|Gemcutter's Prism}",
+                    "optional": true,
+                    "verify": true
                 }
             ]
         },
@@ -149,7 +158,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Kill {boss|Jamanra, the Risen King}"
+                    "text": "Kill {boss|Jamanra, the Risen King} ➔ Go down {npc|Stairs} ➔ Reach sandstorm"
                 },
                 {
                     "text": "Return to town ➔ Talk to {npc|Zarka}",
@@ -202,6 +211,11 @@
                         "level": 2
                     },
                     "optional": true
+                },
+                {
+                    "text": "League mechanic may drop an {item|Lesser Jeweller's Orb}",
+                    "optional": true,
+                    "verify": true
                 }
             ],
             "cues": [
@@ -421,10 +435,13 @@
                     }
                 },
                 {
-                    "text": "Go to {loc|Traitor's Passage} ➔ Use {item|Horn of the Vastiri} at the front of the caravan ➔ Talk to {npc|Sekhema Asala}"
+                    "text": "Go to {loc|Trail of Corruption} via {item|Desert Map}"
                 },
                 {
-                    "text": "Go to {loc|Deshar}"
+                    "text": "Use {item|Horn of the Vastiri} at the front of the caravan ➔ Talk to {npc|Sekhema Asala}"
+                },
+                {
+                    "text": "Go to {loc|Deshar} via {item|Desert Map}"
                 }
             ]
         },
@@ -434,23 +451,21 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Find {item|Fallen Dekhara}"
+                    "text": "Find {item|Fallen Dekhara} ➔ Take {item|Final Letter}"
                 },
                 {
-                    "text": "Return to town ➔ Talk to {npc|Shambrin} for {perm-buff|+2 Weapon Set Passives}"
+                    "text": "Go to {loc|Path of Mourning}",
+                    "notes": ["Generally, the furthest tower from the entrance"]
                 },
                 {
-                    "text": "Go to {loc|Path of Mourning}"
-                },
-                {
-                    "text": "Kill the two vultures ({bold|Watchful Twins}) for a second {item|Djinn Barya}",
+                    "text": "Kill the two vultures ({bold|Watchful Twins}) for a {item|Djinn Barya}",
                     "optional": true,
                     "notes": [
                         "Creep up on one side to trigger just one of the two instead of both at once"
                     ]
                 },
                 {
-                    "text": "Search the {item|Unremembered} skeleton near the checkpoint for an {item|Artificer's Orb}",
+                    "text": "Tag the {item|Unremembered} skeleton for an {item|Artificer's Orb}",
                     "optional": true
                 }
             ]
@@ -460,6 +475,9 @@
             "name": "Path of Mourning",
             "waypoint": true,
             "steps": [
+                {
+                    "text": "Return to town ➔ Talk to {npc|Shambrin} for {perm-buff|+2 Weapon Set Passives}"
+                },
                 {
                     "text": "Go to {loc|The Spires of Deshar}"
                 },
@@ -519,10 +537,10 @@
                     "text": "Talk to {npc|Zarka} to unlock the zone, if it's not on the map"
                 },
                 {
-                    "text": "Complete for first {item|Ascendency}"
+                    "text": "Complete for first {item|Ascendency} and an {gem-text|Uncut Spirit Gem} from {boss|Rattlecage, the Earthbreaker}"
                 },
                 {
-                    "text": "Take relic related chests to make later Trials easier"
+                    "text": "Take {bold|relic} related chests to make later Trials easier"
                 }
             ]
         },
@@ -532,7 +550,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Kill {boss|Jamanra, the Abomination} ➔ Wait for {npc|The Hooded One} to TP"
+                    "text": "Kill {boss|Jamanra, the Abomination}"
                 },
                 {
                     "text": "Return to the caravan ➔ Talk to {npc|The Hooded One}"

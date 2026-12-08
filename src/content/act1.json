@@ -105,7 +105,7 @@
                     ]
                 },
                 {
-                    "text": "Follow the {bold|river} for {loc|The Red Vale}",
+                    "text": "Follow the {bold|river upstream} for {loc|The Red Vale}",
                     "notes": [
                         "Tag waypoint and return if found before {item|Tree of Souls} or {loc|Grim Tangle}",
                         "Opposite side of the entrance"
@@ -175,7 +175,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Spike {item|Runic Seals} ➔ Go to town ➔ Talk to {npc|Una} ➔ Go to {loc|Grim Tangle}",
+                    "text": "Spike {item|Runic Seals} ➔ Go to {loc|Grim Tangle}",
                     "notes": [
                         "Start from {loc|The Grelwood} if you don't have the {loc|Grim Tangle} waypoint"
                     ]
@@ -193,8 +193,7 @@
             ],
             "steps": [
                 {
-                    "text": "Go to {loc|Cemetery of the Eternals}",
-                    "notes": ["Exit is roughly positioned according to the world map"]
+                    "text": "Go to {loc|Cemetery of the Eternals}"
                 },
                 {
                     "text": "Kill {boss|Ervig, the Rotten Druid}",
@@ -210,6 +209,11 @@
                         "level": 1
                     },
                     "optional": true
+                },
+                {
+                    "text": "League mechanic may drop an {gem-text|Uncut Skill Gem (Lv 3)}",
+                    "optional": true,
+                    "verify": true
                 }
             ]
         },
@@ -254,8 +258,7 @@
                         {
                             "text": "{gem|Uncut Support Gem (Lv 1)}",
                             "kind": "reward"
-                        },
-                        "Either left or right from the entrance"
+                        }
                     ],
                     "gem": {
                         "key": "08",
@@ -360,7 +363,10 @@
                 {
                     "text": "Clear 3 {item|Ritual Altars} ➔ Kill {boss|The King in the Mists}",
                     "notes": [
-                        "Use {item|Gembloom Skull} for {perm-buff|+30 Spirit}",
+                        {
+                            "text": "Use {item|Gembloom Skull} for {perm-buff|+30 Spirit}",
+                            "kind": "reward"
+                        },
                         {
                             "text": "{gem|Uncut Spirit Gem (Lv 4)}",
                             "kind": "reward"
@@ -378,6 +384,11 @@
                 {
                     "text": "Receive a {item|Ruby, Sapphire, or Topaz Charm} from {npc|Finn} in town",
                     "optional": true
+                },
+                {
+                    "text": "League mechanic may drop an {gem-text|Uncut Support Gem (Lv 1)}",
+                    "optional": true,
+                    "verify": true
                 }
             ]
         },
@@ -398,13 +409,7 @@
                     "text": "Go to {loc|Ogham Village}"
                 },
                 {
-                    "text": "Do {item|Crop Circle} event",
-                    "notes": [
-                        {
-                            "text": "{gem|Uncut Skill Gem (Lv 4)}",
-                            "kind": "reward"
-                        }
-                    ],
+                    "text": "{item|Crop Circle} for {gem|Uncut Skill Gem (Lv 4)}",
                     "gem": {
                         "key": "0d",
                         "kind": "skill",
@@ -431,10 +436,7 @@
                     ]
                 },
                 {
-                    "text": "Kill {boss|The Executioner} ➔ Talk to {npc|Leitis}"
-                },
-                {
-                    "text": "Return to town ➔ Talk to {npc|Leitis}",
+                    "text": "Kill {boss|The Executioner} ➔ Talk to {npc|Leitis} ➔ Return to town ➔ Talk to {npc|Leitis}",
                     "notes": [
                         {
                             "text": "{gem|Uncut Skill Gem (Lv 5)}",
@@ -463,8 +465,7 @@
             ],
             "steps": [
                 {
-                    "text": "Go to {loc|Ogham Manor}",
-                    "notes": ["Exit is roughly positioned according to the world map"]
+                    "text": "Go to {loc|Ogham Manor}"
                 },
                 {
                     "text": "Find {item|the gallows} for an {gem|Uncut Support Gem (Lv 1)}",
@@ -488,7 +489,7 @@
             ],
             "steps": [
                 {
-                    "text": "Kill {boss|Candlemass, the Living Rite} on the first floor",
+                    "text": "Find {loc|Psalm Of Madness} for {boss|Candlemass, the Living Rite} on the first floor",
                     "notes": [
                         {
                             "text": "Use {item|Candlemass' Essence} for {perm-buff|+20 Maximum Life}",

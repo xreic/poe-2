@@ -261,6 +261,11 @@
                     "text": "Kill {boss|Narag of the Vile Word} for a {item|rare weapon} and {item|Blacksmith's Whetstone}",
                     "optional": true,
                     "notes": ["Follow the path behind a checkpoint at a grassy area"]
+                },
+                {
+                    "text": "League mechanic may drop an {gem-text|Uncut Spirit Gem (Lv 10)}",
+                    "optional": true,
+                    "verify": true
                 }
             ]
         },
@@ -284,8 +289,7 @@
                         {
                             "text": "{gem|Uncut Spirit Gem (Lv 10)}",
                             "kind": "reward"
-                        },
-                        "Body block her while flying"
+                        }
                     ],
                     "gem": {
                         "key": "0v",
@@ -326,14 +330,10 @@
             ],
             "steps": [
                 {
-                    "text": "Tag {loc|Apex of Filth} waypoint",
-                    "notes": ["Exit is past the mob ambush corridor. 50:50 left or right for exit."]
+                    "text": "Tag {loc|Apex of Filth} waypoint"
                 },
                 {
-                    "text": "Go to {loc|The Molten Vault}",
-                    "notes": [
-                        "Either southern corner of the first section or the eastern corner of the second section"
-                    ]
+                    "text": "Go to {loc|The Molten Vault}"
                 }
             ]
         },
@@ -403,6 +403,11 @@
             "steps": [
                 {
                     "text": "Kill {boss|Ketzuli, High Priest of the Sun} ➔ {item|Summon Alva} ➔ Talk to {npc|Alva} ➔ Select {bold|Investigate Platform}"
+                },
+                {
+                    "text": "League mechanic may drop an {gem-text|Uncut Spirit Gem (Lv 11)}",
+                    "optional": true,
+                    "verify": true
                 }
             ]
         },
@@ -446,6 +451,11 @@
                 },
                 {
                     "text": "Go to {loc|The Black Chambers}"
+                },
+                {
+                    "text": "League mechanic may drop an {gem-text|Uncut Skill Gem (Lv 11)}",
+                    "optional": true,
+                    "verify": true
                 }
             ]
         },
