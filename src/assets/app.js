@@ -758,30 +758,73 @@
         }, stop);
     }
 
-    // The current act's link goes to the top of the page: its address may not change, so the browser would stay put.
-    var actLink = document.querySelector(".side-act[aria-current]");
-    if (actLink)
-        actLink.addEventListener("click", function (ev) {
-            if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return; // new tab or window
-            ev.preventDefault();
-            currentZone = null;
-            writeHash();
-            window.scrollTo(0, 0);
-        });
+    /* header menus: act and zone, <details> so they work without script; one open at a time */
+    var crumbs = Array.prototype.slice.call(document.querySelectorAll(".crumb"));
+    var zoneLabel = document.querySelector(".crumb-zone");
+    var zoneLinks = Array.prototype.slice.call(document.querySelectorAll("a[data-zone]"));
 
+    function closeCrumbs(except) {
+        crumbs.forEach(function (d) {
+            if (d !== except) d.open = false;
+        });
+    }
+    crumbs.forEach(function (d) {
+        d.addEventListener("toggle", function () {
+            if (d.open) closeCrumbs(d);
+        });
+        d.addEventListener("keydown", function (ev) {
+            if (ev.key !== "Escape" || !d.open) return;
+            d.open = false;
+            d.querySelector("summary").focus();
+        });
+    });
+    document.addEventListener("click", function (ev) {
+        if (!ev.target.closest(".crumb")) closeCrumbs(null);
+    });
+
+    // The zone menu names the zone last jumped to. It does not follow scrolling (ADR 0007).
+    function syncZoneLabel() {
+        if (!zoneLabel) return;
+        var name = "Zones";
+        zoneLinks.forEach(function (a) {
+            var on = a.dataset.zone === currentZone;
+            if (on) name = a.textContent;
+            if (a.closest(".crumb-menu")) {
+                if (on) a.setAttribute("aria-current", "location");
+                else a.removeAttribute("aria-current");
+            }
+        });
+        zoneLabel.textContent = name;
+    }
+
+    // The current act's links go to the top of the page: the address may not change, so the browser would stay put.
     Array.prototype.forEach.call(
-        document.querySelectorAll(".zone-index a[data-zone]"),
-        function (a) {
-            a.addEventListener("click", function (ev) {
+        document.querySelectorAll(".side-act[aria-current], .crumb-act[aria-current]"),
+        function (actLink) {
+            actLink.addEventListener("click", function (ev) {
+                if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return; // new tab or window
                 ev.preventDefault();
-                var target = document.getElementById(a.dataset.zone);
-                if (!target) return;
-                currentZone = a.dataset.zone;
+                closeCrumbs(null);
+                currentZone = null;
                 writeHash();
-                target.scrollIntoView();
+                syncZoneLabel();
+                window.scrollTo(0, 0);
             });
         },
     );
+
+    zoneLinks.forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            var target = document.getElementById(a.dataset.zone);
+            if (!target) return;
+            closeCrumbs(null);
+            currentZone = a.dataset.zone;
+            writeHash();
+            syncZoneLabel();
+            target.scrollIntoView();
+        });
+    });
 
     /* sidebar: always open on wide screens, collapsed by default on narrow ones */
     var side = document.querySelector(".side-all");
@@ -809,6 +852,7 @@
         applyChoices();
         renderLoadout();
         scroll();
+        syncZoneLabel(); // after the scroll, which drops a zone that is not on this page
         // Leave only what was accepted in the address bar.
         if (window.location.hash) writeHash();
         else syncPageLinks();

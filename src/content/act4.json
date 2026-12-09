@@ -163,7 +163,7 @@
                     "text": "Go to {loc|Solitary Confinement}"
                 },
                 {
-                    "text": "Pull the lever to open {loc|The Armoury}",
+                    "text": "Find {loc|The Armoury}",
                     "optional": true
                 }
             ]
@@ -380,9 +380,7 @@
                 {
                     "text": "Ring the {item|Evening Bell} for {item|Exalted Orbs} and the {item|Morning Bell} for {item|Regal Orbs}",
                     "optional": true,
-                    "notes": [
-                        "{item|Morning Bell} is in line with the {item|Evening Bell}, but in the other direction"
-                    ]
+                    "notes": ["{item|Morning Bell} is in the opposite direction"]
                 }
             ]
         },

@@ -22,7 +22,25 @@ permalink: "{{ guidePath }}act-{{ current.act }}/"
   <div class="toasts" role="status" aria-atomic="false"></div>
   <header class="top">
     <div class="wrap top-inner">
-      <p class="brand">PoE 2 Campaign Guide</p>
+      <div class="top-nav">
+        <p class="brand">PoE 2 Campaign Guide</p>
+        <nav class="crumbs" aria-label="Act and zone">
+          <details class="crumb">
+            <summary class="crumb-btn">{{ current.title }}</summary>
+            <ul class="crumb-menu">
+              {% for a in acts %}<li><a class="crumb-act" href="{{ (guidePath + 'act-' + a.act + '/') | url }}" data-page="{{ (guidePath + 'act-' + a.act + '/') | url }}"{% if a.act == current.act %} aria-current="page"{% endif %}>{{ a.title }}</a></li>{% endfor %}
+            </ul>
+          </details>
+          {% if current.zones.length %}
+          <details class="crumb">
+            <summary class="crumb-btn"><span class="crumb-zone">Zones</span></summary>
+            <ul class="crumb-menu">
+              {% for z in current.zones %}<li><a href="#z={{ z.id }}" data-zone="{{ z.id }}">{{ z.name }}</a></li>{% endfor %}
+            </ul>
+          </details>
+          {% endif %}
+        </nav>
+      </div>
       <button type="button" class="theme-toggle" aria-label="Dark mode" title="Dark mode" aria-pressed="true"></button>
     </div>
   </header>
@@ -58,14 +76,19 @@ permalink: "{{ guidePath }}act-{{ current.act }}/"
     {% set noteLabels = { permanent: 'Permanent', switchable: 'Switchable', locked: 'Cannot be reverted' } %}
       <section class="act" id="act-{{ current.act }}" aria-labelledby="act-title-{{ current.act }}">
         <h2 id="act-title-{{ current.act }}">{{ current.title }}</h2>
+        <ul class="legend" aria-label="Symbols">
+          <li><span class="lg lg-wp"></span>Waypoint</li>
+          <li><span class="lg lg-nowp"></span>No waypoint</li>
+          <li><span class="lg lg-town"></span>Town</li>
+        </ul>
         {% for zone in current.zones %}
         <section class="zone" aria-labelledby="{{ zone.id }}"{% if editMode %} data-zone-id="{{ zone.id }}"{% endif %}>
           <header class="zone-band">
             <div class="zone-head">
               <h3 id="{{ zone.id }}">{{ zone.name }}</h3>
-              {% if zone.waypoint === true %}<span class="wp">Waypoint</span>
-              {% elif zone.waypoint === false %}<span class="wp wp-none">No waypoint</span>
-              {% elif zone.town %}<span class="wp wp-none">Town</span>{% endif %}
+              {% if zone.waypoint === true %}<span class="wp" title="Waypoint"><span class="sr-only">Waypoint</span></span>
+              {% elif zone.waypoint === false %}<span class="wp wp-none" title="No waypoint"><span class="sr-only">No waypoint</span></span>
+              {% elif zone.town %}<span class="wp wp-town" title="Town"><span class="sr-only">Town</span></span>{% endif %}
             </div>
             {% for cue in zone.cues %}
             <p class="zsub"{% if editMode %} data-cue="{{ loop.index0 }}"{% endif %}>{{ cue.text | rich | safe }}</p>
@@ -77,7 +100,7 @@ permalink: "{{ guidePath }}act-{{ current.act }}/"
             {% for step in zone.steps %}
             <li class="step{% if step.optional %} is-optional{% endif %}"{% if editMode %} data-step="{{ loop.index0 }}"{% endif %}>
               <span class="step-body">
-                {% if step.optional %}<span class="opt"><i>Opt. </i></span>{% endif %}{{ step.text | rich(step.textGem) | safe }}{% if step.verify %} <span class="unconfirmed">(unconfirmed)</span>{% endif %}
+                {% if step.optional %}<span class="opt">Optional</span>{% endif %}{{ step.text | rich(step.textGem) | safe }}{% if step.verify %} <span class="unconfirmed">(unconfirmed)</span>{% endif %}
                 {% for n in step.notes %}
                 <span class="note{% if n.kind %} note-{{ n.kind }}{% endif %}"{% if editMode %} data-note="{{ loop.index0 }}"{% endif %}>{% if noteLabels[n.kind] %}<strong class="note-label">{{ noteLabels[n.kind] }}</strong> {% endif %}{% if n.text %}{{ n.text | rich(n.gem) | safe }}{% endif %}{% if n.options %} <select class="choice" data-choice="{{ n.id }}" aria-label="Choose one"><option value="">Choose&hellip;</option>{% for o in n.options %}<option value="{{ loop.index0 }}">{{ o | plain }}</option>{% endfor %}</select>{% endif %}</span>
                 {% endfor %}

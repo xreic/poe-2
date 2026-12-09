@@ -45,6 +45,24 @@
     --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
     --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
     --ts: 1;
+    /* marker shapes, used as masks so they take any colour: waypoint hexagon, town house, bullet diamond;
+       -o is the outlined version */
+    --m-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M6 .5l5.5 3.2v6.6L6 13.5.5 10.3V3.7z'/%3E%3C/svg%3E");
+    --m-hex-o: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M6 1.4l4.7 2.75v5.7L6 12.6 1.3 9.85v-5.7z' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E");
+    --m-house: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1l6.5 5.6-1 1.1-.9-.8V13H8.7V9.3H5.3V13H2.4V6.9l-.9.8-1-1.1z'/%3E%3C/svg%3E");
+    --m-dia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z'/%3E%3C/svg%3E");
+    --m-dia-o: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.1L8.9 5 5 8.9 1.1 5z' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+/* A shape marker: an empty box painted in its colour through one of the --m-* masks. */
+.wp::before,
+.step::before,
+.loadout-skill > .loadout-row:first-child::before,
+.loadout-supports > .loadout-row:not(:last-child)::before {
+    content: "";
+    flex: none;
+    -webkit-mask: var(--m-dia) center / contain no-repeat;
+    mask: var(--m-dia) center / contain no-repeat;
 }
 
 /* Text size: the only place font sizes are defined. --ts is the user's multiplier, set by the slider
@@ -67,18 +85,24 @@
     --fs-xl: calc(1.25rem * var(--ts));
     --fs-2xl: calc(1.8rem * var(--ts));
     --fs-3xl: calc(2.25rem * var(--ts));
+    --ts-down: 0.9; /* the slider step below the current one, for the zone symbols */
 }
+/* the symbols get one extra step below 80% (70%) that the slider does not offer for text */
 :root[data-textsize="xs"] .content {
     --ts: 0.8;
+    --ts-down: 0.7;
 }
 :root[data-textsize="sm"] .content {
     --ts: 0.9;
+    --ts-down: 0.8;
 }
 :root[data-textsize="lg"] .content {
     --ts: 1.15;
+    --ts-down: 1;
 }
 :root[data-textsize="xl"] .content {
     --ts: 1.3;
+    --ts-down: 1.15;
 }
 
 /* Two modes, set on <html data-theme> by the toggle in the header (Ember Light and Ember).
@@ -103,6 +127,7 @@
     --kw-loc: #1f5a9e;
     --kw-gem: #2f6b4a;
     --kw-item: #52690d;
+    --shadow: 0 1px 2px rgba(70, 40, 15, 0.12), 0 4px 14px rgba(70, 40, 15, 0.1);
     color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -121,6 +146,7 @@
     --kw-loc: #7fb8f0;
     --kw-gem: #72d0b4;
     --kw-item: #b9d96b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 6px 18px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
 }
 
@@ -139,7 +165,7 @@
     color: var(--ink);
     background: none;
     border: 1px solid var(--rule);
-    border-radius: 999px;
+    border-radius: 50%; /* the one round control: a sun or moon */
     cursor: pointer;
 }
 .theme-toggle::before {
@@ -210,7 +236,8 @@ select:focus-visible {
     position: sticky;
     top: 0;
     z-index: 2;
-    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--rule);
 }
 .top-inner {
@@ -228,6 +255,95 @@ select:focus-visible {
     font-weight: 700;
     font-size: var(--fs-xl);
     letter-spacing: 0.02em;
+}
+/* site name, then the act and zone menus: text buttons set off by faint slashes */
+.top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    min-width: 0;
+}
+.crumbs {
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+}
+.crumb {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    letter-spacing: 0.02em;
+}
+.crumb::before {
+    content: "/";
+    content: "/" / "";
+    margin: 0 0.45em 0 0.5em;
+    color: color-mix(in srgb, var(--muted) 50%, var(--bg));
+}
+/* plain muted text at rest, same as the old act label; an underline on hover or while open marks it as a menu */
+.crumb-btn {
+    display: flex;
+    min-width: 0;
+    font-weight: 500;
+    color: var(--muted);
+    list-style: none;
+    cursor: pointer;
+    text-underline-offset: 0.2em;
+}
+.crumb-btn::-webkit-details-marker {
+    display: none;
+}
+.crumb-btn:hover,
+.crumb[open] > .crumb-btn {
+    text-decoration: underline;
+}
+.crumb-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+/* long zone names are cut short in the header; the menu shows them in full */
+.crumb-zone {
+    max-width: 14em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.crumb-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    min-width: 12rem;
+    max-width: min(20rem, calc(100vw - 2rem));
+    max-height: min(24rem, calc(100vh - 5rem));
+    overflow-y: auto;
+    margin: 0.4rem 0 0;
+    padding: 0.3rem 0;
+    list-style: none;
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow);
+}
+.crumb-menu a {
+    display: block;
+    padding: 0.25rem 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none;
+}
+.crumb-menu a:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.crumb-menu a[aria-current] {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    box-shadow: inset 3px 0 0 var(--accent);
 }
 
 /* ── Layout: sidebar beside the guide, stacked on narrow screens ── */
@@ -269,6 +385,7 @@ select:focus-visible {
 .side-act {
     display: block;
     margin: 0 0 0.3rem;
+    padding: 0.1rem 0.6rem;
     color: inherit;
     text-decoration: none;
     font-family: var(--font-display);
@@ -276,26 +393,30 @@ select:focus-visible {
     font-size: var(--fs-lg-plus);
 }
 .side-act:hover {
-    text-decoration: underline;
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg));
 }
+/* the open act: tinted block with an accent bar */
 .side-act[aria-current="page"] {
-    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+    box-shadow: inset 3px 0 0 var(--accent);
 }
 .zone-index {
     list-style: none;
-    margin: 0;
+    margin: 0 0 0 0.6rem;
     padding: 0;
 }
 .zone-index a {
     display: block;
-    padding: 0.2rem 0 0.2rem 0.6rem;
-    border-left: 2px solid var(--rule);
-    color: var(--ink);
-    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-left: 1px solid var(--rule);
+    color: var(--muted);
+    font-weight: 600;
     text-decoration: none;
 }
 .zone-index a:hover {
-    border-left-color: var(--ink);
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+    border-left-color: var(--accent);
 }
 @media (min-width: 56rem) {
     .side-all > summary {
@@ -330,7 +451,7 @@ main {
     padding: 0.5rem 0.9rem;
     background: var(--surface);
     border: 1px solid var(--rule);
-    border-radius: 4px;
+    box-shadow: var(--shadow);
 }
 .loadout > summary {
     cursor: pointer;
@@ -362,8 +483,31 @@ main {
     padding: 0;
     list-style: none;
 }
+/* gems as diamonds: a filled one for the skill, hollow ones for its supports, joined by a link line */
 .loadout .loadout-supports {
+    position: relative;
     padding-left: 1.1rem;
+}
+.loadout-supports::before {
+    content: "";
+    position: absolute;
+    left: 0.33em;
+    top: 0;
+    bottom: 1.4em;
+    width: 2px;
+    background: color-mix(in srgb, var(--kw-gem) 45%, transparent);
+}
+.loadout-skill > .loadout-row:first-child::before,
+.loadout-supports > .loadout-row:not(:last-child)::before {
+    width: 0.7em;
+    height: 0.7em;
+    background: var(--kw-gem);
+}
+.loadout-supports > .loadout-row:not(:last-child)::before {
+    width: 0.6em;
+    height: 0.6em;
+    -webkit-mask-image: var(--m-dia-o);
+    mask-image: var(--m-dia-o);
 }
 .loadout .loadout-ranks {
     padding-left: 1.6rem;
@@ -415,7 +559,6 @@ main {
     color: var(--ink);
     background: none;
     border: 1px solid var(--rule);
-    border-radius: 3px;
     cursor: pointer;
 }
 .loadout-icon:hover {
@@ -425,7 +568,8 @@ main {
     opacity: 0.4;
     cursor: default;
 }
-/* for screen readers only: says where a moved support ended up */
+/* for screen readers only: where a moved support ended up, and the zone kind behind its symbol */
+.sr-only,
 .loadout-status {
     position: absolute;
     width: 1px;
@@ -438,56 +582,113 @@ main {
 
 /* ── Act (.act) ─────────────────────────────────────── */
 .act h2 {
-    margin-bottom: 0.6rem;
     font-size: var(--fs-3xl);
     scroll-margin-top: 4rem;
 }
 
-/* ── Zone (.zone): tinted band with a heavy top rule and a corner triangle ── */
+/* ── Zone (.zone): a square, shadowed section; tinted band with a heavy top rule ── */
 .zone {
-    margin-top: 2rem;
+    margin-top: 1.4rem;
+    padding-bottom: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--ink); /* the band's heavy rule, on the section so it spans the full width */
+    box-shadow: var(--shadow);
 }
 .zone:first-of-type {
     margin-top: 0;
 }
 .zone-band {
     position: relative;
-    padding: 0.6rem 0.9rem 0.7rem;
+    padding: 0.25rem 0.8rem 0.45rem;
     background: color-mix(in srgb, var(--accent) 14%, var(--bg));
-    border-top: 3px solid var(--ink);
-}
-.zone-band::before {
-    content: "";
-    position: absolute;
-    top: -3px;
-    left: 0;
-    /* border triangle: the left and top edges stay pixel-aligned, unlike clip-path */
-    width: 0;
-    height: 0;
-    border-top: 1.2rem solid var(--ink);
-    border-right: 1.2rem solid transparent;
-    pointer-events: none;
 }
 .zone-head {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.3rem 1rem;
+    align-items: baseline; /* the symbol has no text, so its bottom sits on the name's baseline */
+    gap: 0.3rem 0.6rem;
 }
 .zone h3 {
     font-size: var(--fs-2xl);
     font-weight: 700;
 }
+/* zone kind, after the name: filled hexagon for a waypoint, hollow for none, a house for a town.
+   The word is kept for screen readers and as a tooltip; the legend explains the shapes. */
 .wp {
+    position: relative;
+    display: flex;
     flex: none;
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    /* as tall as the zone name's capitals (0.7 of its 1.8rem) at one text-size step below the slider's;
+       the width keeps the hexagon's 12:14 shape */
+    --wp-size: calc(1.26rem * var(--ts-down));
+    width: calc(var(--wp-size) * 0.86);
+    height: var(--wp-size);
+}
+.wp::before {
+    width: 100%;
+    height: 100%;
+    background: var(--ink);
+    -webkit-mask-image: var(--m-hex);
+    mask-image: var(--m-hex);
+}
+.wp-none::before {
+    background: var(--muted);
+    -webkit-mask-image: var(--m-hex-o);
+    mask-image: var(--m-hex-o);
+}
+.wp-town {
+    width: var(--wp-size);
+}
+.wp-town::before {
+    -webkit-mask-image: var(--m-house);
+    mask-image: var(--m-house);
+}
+
+/* ── Legend (.legend): what the zone and step symbols mean ── */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.1rem;
+    padding: 0;
+    margin: 0.2rem 0;
+    list-style: none;
+    font-size: var(--fs-sm);
     color: var(--muted);
 }
-.wp-none {
-    font-weight: 500;
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+.lg {
+    flex: none;
+    width: 0.8em;
+    height: 0.9em;
+    background: var(--ink);
+    -webkit-mask: var(--m-hex) center / contain no-repeat;
+    mask: var(--m-hex) center / contain no-repeat;
+}
+.lg-nowp {
+    background: var(--muted);
+    -webkit-mask-image: var(--m-hex-o);
+    mask-image: var(--m-hex-o);
+}
+.lg-town {
+    width: 0.9em;
+    -webkit-mask-image: var(--m-house);
+    mask-image: var(--m-house);
+}
+.lg-step,
+.lg-opt {
+    width: 0.6em;
+    height: 0.6em;
+    background: var(--accent);
+    -webkit-mask-image: var(--m-dia);
+    mask-image: var(--m-dia);
+}
+.lg-opt {
+    -webkit-mask-image: var(--m-dia-o);
+    mask-image: var(--m-dia-o);
 }
 .zsub {
     margin: 0.2rem 0 0;
@@ -496,11 +697,11 @@ main {
     color: var(--ink);
 }
 
-/* ── Steps (.steps > .step): bulleted objectives with notes underneath ── */
+/* ── Steps (.steps > .step): diamond bullets, hollow for optional steps, notes underneath ── */
 .steps {
     list-style: none;
     margin: 0.7rem 0 0;
-    padding: 0 0.9rem;
+    padding: 0 1rem;
 }
 .step {
     position: relative;
@@ -508,17 +709,24 @@ main {
     padding-left: 1.4rem;
 }
 .step::before {
-    content: "\2022";
     position: absolute;
-    left: 0.3rem;
-    font-weight: 700;
-    color: var(--muted);
+    top: 0.55em;
+    left: 0.25rem;
+    width: 0.55em;
+    height: 0.55em;
+    background: var(--accent);
 }
-.step.is-optional .step-body {
-    color: var(--ink);
+.step.is-optional::before {
+    -webkit-mask-image: var(--m-dia-o);
+    mask-image: var(--m-dia-o);
 }
 .opt {
-    font-weight: 600;
+    margin-right: 0.2em;
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 .unconfirmed {
     font-size: var(--fs-sm);
@@ -586,7 +794,6 @@ main {
     padding: 0.4rem 0.8rem;
     color: var(--bg);
     background: var(--accent);
-    border-radius: 3px;
 }
 .skip-link:focus {
     top: 0.5rem;
@@ -694,7 +901,6 @@ main {
     color: var(--accent);
     background: none;
     border: 1px solid var(--rule);
-    border-radius: 3px;
     cursor: pointer;
 }
 .link-btn:hover {
@@ -724,8 +930,7 @@ main {
     padding: 0.4rem;
     background: var(--surface);
     border: 1px solid var(--rule);
-    border-radius: 4px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--shadow);
     white-space: normal;
     font-weight: 400;
 }
@@ -736,7 +941,6 @@ main {
     color: var(--ink);
     background: var(--bg);
     border: 1px solid var(--rule);
-    border-radius: 3px;
 }
 .gem-list {
     list-style: none;
@@ -786,7 +990,12 @@ main {
     font-weight: 600;
 }
 .act-pager a {
+    padding: 0.3rem 0;
     text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+.act-pager a:hover {
+    border-bottom-color: var(--accent);
 }
 .pager-next {
     margin-left: auto;
@@ -815,7 +1024,7 @@ main {
     padding: 0.4rem 0.7rem;
     background: var(--surface);
     border: 1px solid var(--rule);
-    border-radius: 4px;
+    box-shadow: var(--shadow);
     line-height: 1;
 }
 .ts-small {
@@ -855,14 +1064,13 @@ main {
     margin-top: calc(1px - 0.5rem);
     background: var(--accent);
     border: 0;
-    border-radius: 50%;
 }
 .ts-track input::-moz-range-thumb {
     width: 1rem;
     height: 1rem;
     background: var(--accent);
     border: 0;
-    border-radius: 50%;
+    border-radius: 0;
 }
 /* inset by half a thumb so each tick sits under a thumb position */
 .ts-ticks {
@@ -913,8 +1121,7 @@ main {
     color: var(--ink);
     border: 1px solid var(--rule);
     border-left: 4px solid var(--t-warn);
-    border-radius: 4px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--shadow);
     font-size: var(--fs-sm-plus);
     line-height: 1.4;
 }
@@ -939,7 +1146,6 @@ main {
     color: inherit;
     background: none;
     border: 1px solid var(--muted);
-    border-radius: 4px;
     cursor: pointer;
 }
 .toast-close:hover {

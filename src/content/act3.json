@@ -59,11 +59,6 @@
             "id": "jungle-ruins",
             "name": "Jungle Ruins",
             "waypoint": true,
-            "cues": [
-                {
-                    "text": "Exits to connected zones are very roughly positioned corresponding to the world map."
-                }
-            ],
             "steps": [
                 {
                     "text": "Tag {loc|Jungle Ruins} waypoint"
@@ -102,7 +97,7 @@
             "waypoint": false,
             "steps": [
                 {
-                    "text": "Find the {item|Den of the Serpent Princss} ➔ Take the {item|Corpse-snake Venom} ➔ Exit to {loc|Jungle Ruins}",
+                    "text": "Find {item|Den of the Serpent Princss} ➔ Take {item|Corpse-snake Venom} ➔ Go to {loc|Jungle Ruins}",
                     "notes": ["Seems to take you near the {loc|Infested Barrens} entrance"]
                 },
                 {
@@ -163,10 +158,13 @@
                     "text": "Tag {loc|Jiquani's Machinarium} waypoint ➔ Return"
                 },
                 {
-                    "text": "Tag {loc|The Temple of Chaos} waypoint"
+                    "text": "Tag {loc|The Temple of Chaos} waypoint",
+                    "notes": [
+                        "Tag {item|Lost Temple Logbook} in {loc|Ravaged Camp} for {loc|The Temple of Chaos} location"
+                    ]
                 },
                 {
-                    "text": "{loc|Ravaged Camp} has a chest containing {item|rare body armour} ➔ Tag {item|Lost Temple Logbook} to reveal location of {loc|The Temple of Chaos}",
+                    "text": "{loc|Ravaged Camp} has a chest containing {item|rare body armour}",
                     "optional": true
                 },
                 {
@@ -244,14 +242,9 @@
             "id": "the-matlan-waterways",
             "name": "The Matlan Waterways",
             "waypoint": false,
-            "cues": [
-                {
-                    "text": "Step on the pressure pads to drain each water-filled section. The last canal is already drained."
-                }
-            ],
             "steps": [
                 {
-                    "text": "Tag {item|Canal Mechanism} at the  end ➔ Go to {loc|The Azak Bog}"
+                    "text": "Tag {item|Canal Mechanism} ➔ Go to {loc|The Azak Bog}"
                 },
                 {
                     "text": "Tag {item|Ravaged Corpse} near {loc|The Azak Bog} exit to summon {npc|Servi} for a {item|rare belt}",
@@ -275,7 +268,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Tag {item|Flameskin Ritual} effigies for fire resistance and item rarity buff.",
+                    "text": "Tag 5 {item|Flameskin Ritual} effigies for fire resistance and item rarity buff",
                     "optional": true,
                     "notes": ["Useful for {boss|Ignagduk, the Bog Witch}"]
                 },
@@ -354,8 +347,7 @@
                         "key": "0w",
                         "kind": "skill",
                         "level": 10
-                    },
-                    "optional": true
+                    }
                 },
                 {
                     "text": "Return the {item|Hammer of Kamasa} to {npc|Oswald} to unlock the {item|Reforging Bench}",
@@ -364,9 +356,7 @@
                         "key": "0x",
                         "kind": "skill",
                         "level": 11
-                    },
-                    "optional": true,
-                    "verify": true
+                    }
                 },
                 {
                     "text": "Go to {loc|Apex of Filth}"
@@ -422,10 +412,7 @@
             ],
             "steps": [
                 {
-                    "text": "Kill {boss|Viper Napuatzi} ➔ Go to {loc|Aggorat}",
-                    "notes": [
-                        "Consider overlevelling to the early 40s by resetting to checkpoint the lead up to {boss|Viper Napuatzi}"
-                    ]
+                    "text": "Kill {boss|Viper Napuatzi} ➔ Go to {loc|Aggorat}"
                 },
                 {
                     "text": "Kill {boss|Vaal Goliaths} for the {item|Sacrificial Heart}",
@@ -446,7 +433,7 @@
                 {
                     "text": "Find {item|Sacrificial Dias} ➔ Stab {item|Sacrificial Heart} for {perm-buff|+2 Weapon Set Passives}",
                     "notes": [
-                        "Either along the north or south wall. Kill {boss|Vaal Goliaths} for the {item|Sacrificial Heart}"
+                        "Should be along the north wall. Kill {boss|Vaal Goliaths} for the {item|Sacrificial Heart}"
                     ]
                 },
                 {
