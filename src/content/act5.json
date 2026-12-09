@@ -6,7 +6,11 @@
             "id": "act-5-placeholder",
             "name": "Act 5",
             "waypoint": false,
-            "pending": true
+            "steps": [
+                {
+                    "text": "Finish Act 5"
+                }
+            ]
         }
     ]
 }

@@ -96,19 +96,19 @@
             ],
             "steps": [
                 {
-                    "text": "Follow the {bold|glowing roots} for {item|Tree of Souls}"
+                    "text": "Tag {loc|The Grelwood} waypoint by {item|Tree of Souls}"
                 },
                 {
-                    "text": "Follow the {bold|orange-glowing mushrooms} for {loc|Grim Tangle}",
+                    "text": "Tag {loc|Grim Tangle} waypoint",
                     "notes": [
                         "Tag waypoint and return if found before {item|Tree of Souls} or {loc|The Red Vale}"
                     ]
                 },
                 {
-                    "text": "Follow the {bold|river upstream} for {loc|The Red Vale}",
+                    "text": "Go to {loc|The Red Vale}",
                     "notes": [
                         "Tag waypoint and return if found before {item|Tree of Souls} or {loc|Grim Tangle}",
-                        "Opposite side of the entrance"
+                        "Opposite side of the entrance, follow the river upstream"
                     ]
                 },
                 {
@@ -430,7 +430,7 @@
             ],
             "steps": [
                 {
-                    "text": "Follow the cobble road to reach {item|Renly's Smithing Tools} and the {item|Blacksmith's Chest} containing an {item|Artificer's Orb} and a {item|Blank Rune}",
+                    "text": "Follow the road for {item|Renly's Smithing Tools} and {item|Blacksmith's Chest} for an {item|Artificer's Orb} and a {item|Blank Rune}",
                     "notes": [
                         "{item|Renly's Smithing Tools} is once per league to unlock {item|Salvaging Bench}"
                     ]

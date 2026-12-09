@@ -150,6 +150,11 @@
                     },
                     "optional": true
                 }
+            ],
+            "cues": [
+                {
+                    "text": "Exit is at the opposite side of the zone and stay along the \"main\" path"
+                }
             ]
         },
         {
@@ -356,7 +361,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Kill {boss|Azarian, the Forsaken Son}."
+                    "text": "Kill {boss|Azarian, the Forsaken Son}"
                 },
                 {
                     "text": "{npc|Water Goddess} ➔ {item|Everburning Cinders} ➔ {npc|Water Goddess} ➔ {item|The Essence of Water}"
@@ -504,7 +509,7 @@
             "waypoint": true,
             "cues": [
                 {
-                    "text": "The boss arena is directly across the zone from the entrance."
+                    "text": "The boss arena is directly across the zone from the entrance"
                 }
             ],
             "steps": [
