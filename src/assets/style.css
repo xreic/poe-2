@@ -1008,8 +1008,32 @@ main {
     font-size: var(--fs-sm);
     color: var(--muted);
 }
-.foot p {
-    margin: 0.2rem 0;
+/* label column beside the text; stacks on narrow windows */
+.foot-list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+}
+.foot-list > div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 0 0.75rem;
+}
+.foot-list dt {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.7;
+}
+.foot-list dd {
+    margin: 0;
+}
+@media (max-width: 30rem) {
+    .foot-list > div {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ── Text size (.text-size): fixed slider, bottom right; under the gem popover ── */
