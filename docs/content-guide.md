@@ -16,15 +16,15 @@ All three fields are required. Unknown act, zone, cue, step, note and gem fields
 
 ## Zones
 
-| Field | Required | Notes |
-|---|---|---|
-| `id` | yes | Lowercase letters, digits, hyphens. Unique across all acts. Used in links, so don't change it casually. A second visit that needs its own block gets its own id, e.g. `the-grelwood-2`. |
-| `name` | yes | In-game name, shown in the band and the sidebar. |
-| `waypoint` | this or `town` | `true` shows "Waypoint", `false` shows "No waypoint". |
-| `town` | this or `waypoint` | `true` shows "Town". |
-| `cues` | no | Layout hints: `{ "text": "..." }`. |
-| `steps` | unless `pending` | The route, in order. |
-| `pending` | no | `true` marks a zone whose steps are not written yet. |
+| Field      | Required           | Notes                                                                                                                                                                                   |
+| ---------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`       | yes                | Lowercase letters, digits, hyphens. Unique across all acts. Used in links, so don't change it casually. A second visit that needs its own block gets its own id, e.g. `the-grelwood-2`. |
+| `name`     | yes                | In-game name, shown in the band and the sidebar.                                                                                                                                        |
+| `waypoint` | this or `town`     | `true` shows "Waypoint", `false` shows "No waypoint".                                                                                                                                   |
+| `town`     | this or `waypoint` | `true` shows "Town".                                                                                                                                                                    |
+| `cues`     | no                 | Layout hints: `{ "text": "..." }`.                                                                                                                                                      |
+| `steps`    | unless `pending`   | The route, in order.                                                                                                                                                                    |
+| `pending`  | no                 | `true` marks a zone whose steps are not written yet.                                                                                                                                    |
 
 A repeat visit to a town or hub is a step in the zone you came from, not a new zone. Optional side content that is a whole zone is one zone block.
 
@@ -32,32 +32,32 @@ A repeat visit to a town or hub is a step in the zone you came from, not a new z
 
 ```json
 {
-  "text": "Kill {boss|Beira of the Rotten Pack} for {perm-buff|+10% Cold Resistance}",
-  "notes": ["Helper text"],
-  "optional": true,
-  "verify": true
+    "text": "Kill {boss|Beira of the Rotten Pack} for {perm-buff|+10% Cold Resistance}",
+    "notes": ["Helper text"],
+    "optional": true,
+    "verify": true
 }
 ```
 
-| Field | Required | Notes |
-|---|---|---|
-| `text` | yes | See [Markup](#markup). |
-| `optional` | no | `true` shows "Opt." in front. Otherwise omit it. |
-| `verify` | no | `true` shows "(unconfirmed)". Otherwise omit it. |
-| `notes` | no | A non-empty list. See [Notes](#notes). |
-| `gem` | no | See [Gem slots](#gem-slots). |
+| Field      | Required | Notes                                                                    |
+| ---------- | -------- | ------------------------------------------------------------------------ |
+| `text`     | yes      | See [Markup](#markup).                                                   |
+| `optional` | no       | `true` shows "Optional" and a hollow bullet in front. Otherwise omit it. |
+| `verify`   | no       | `true` shows "(unconfirmed)". Otherwise omit it.                         |
+| `notes`    | no       | A non-empty list. See [Notes](#notes).                                   |
+| `gem`      | no       | See [Gem slots](#gem-slots).                                             |
 
 ## Notes
 
 A note is a plain string, or an object with `text` and a `kind`:
 
-| Kind | Use for | Label shown |
-|---|---|---|
-| none (a string) | Helper text | none |
-| `reward` | Rewards | none |
-| `permanent` | Permanent effects | Permanent |
-| `switchable` | Effects that can be changed later | Switchable |
-| `locked` | Effects that cannot be changed | Cannot be reverted |
+| Kind            | Use for                           | Label shown        |
+| --------------- | --------------------------------- | ------------------ |
+| none (a string) | Helper text                       | none               |
+| `reward`        | Rewards                           | none               |
+| `permanent`     | Permanent effects                 | Permanent          |
+| `switchable`    | Effects that can be changed later | Switchable         |
+| `locked`        | Effects that cannot be changed    | Cannot be reverted |
 
 A note can also show the gem picker of its step; see [Gem slots](#gem-slots). Choice options cannot.
 
@@ -69,9 +69,9 @@ A pick-one reward is a note with `options`:
 
 ```json
 {
-  "kind": "switchable",
-  "options": ["30% increased Charm Charges gained", "30% increased Charm Effect Duration"],
-  "id": "n0"
+    "kind": "switchable",
+    "options": ["30% increased Charm Charges gained", "30% increased Charm Effect Duration"],
+    "id": "n0"
 }
 ```
 
@@ -86,15 +86,15 @@ See [ADR 0015](adr/0015-choice-notes.md).
 
 `{kind|text}`. It can nest, and the text is escaped.
 
-| Kind | Use for |
-|---|---|
-| `npc`, `boss`, `loc`, `item` | People, bosses, places, named objects |
-| `gem` | Gem rewards, e.g. `{gem\|Uncut Skill Gem (Lv 1)}` |
-| `gem-text` | Looks like `gem` but has no picker and no slot, e.g. `{gem-text\|Uncut Skill Gem}` |
-| `perm-buff` | Permanent buff, e.g. `{perm-buff\|+30 Spirit}` |
-| `switch-buff` | Permanent but swappable |
-| `locked-buff` | Permanent and cannot be reverted |
-| `italics`, `bold`, `underline` | Text styles |
+| Kind                           | Use for                                                                            |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| `npc`, `boss`, `loc`, `item`   | People, bosses, places, named objects                                              |
+| `gem`                          | Gem rewards, e.g. `{gem\|Uncut Skill Gem (Lv 1)}`                                  |
+| `gem-text`                     | Looks like `gem` but has no picker and no slot, e.g. `{gem-text\|Uncut Skill Gem}` |
+| `perm-buff`                    | Permanent buff, e.g. `{perm-buff\|+30 Spirit}`                                     |
+| `switch-buff`                  | Permanent but swappable                                                            |
+| `locked-buff`                  | Permanent and cannot be reverted                                                   |
+| `italics`, `bold`, `underline` | Text styles                                                                        |
 
 Anything else is rejected. Don't put `{`, `}` or `|` inside the text of a span.
 
@@ -125,19 +125,19 @@ The validator does not check these; see [ADR 0013](adr/0013-step-writing-style.m
 **Form**
 
 - Steps are short and action-first, with no trailing full stop.
-- Chain actions that belong together with ` ➔ `: `Return to town ➔ Talk to {npc|Alva}`. Don't chain across zones.
+- Chain actions that belong together with `➔`: `Return to town ➔ Talk to {npc|Alva}`. Don't chain across zones.
 - Notes are fragments without a full stop, unless they run to two sentences. Cues are full sentences with one.
 
 **Verbs**
 
-| Verb | Use for |
-|---|---|
-| `Go to {loc\|X}` | An exit you can see |
-| `Find {loc\|X}` | An exit you have to look for |
-| `Tag {loc\|X} waypoint ➔ Return` | A waypoint to tag before going back |
-| `Tag` | Other things you touch, such as checkpoints, shrines and altars |
-| `Return to town ➔ ...` | A visit to town |
-| `Kill`, `Talk to`, `Summon`, `Open`, `Take` | As they read |
+| Verb                                        | Use for                                                         |
+| ------------------------------------------- | --------------------------------------------------------------- |
+| `Go to {loc\|X}`                            | An exit you can see                                             |
+| `Find {loc\|X}`                             | An exit you have to look for                                    |
+| `Tag {loc\|X} waypoint ➔ Return`            | A waypoint to tag before going back                             |
+| `Tag`                                       | Other things you touch, such as checkpoints, shrines and altars |
+| `Return to town ➔ ...`                      | A visit to town                                                 |
+| `Kill`, `Talk to`, `Summon`, `Open`, `Take` | As they read                                                    |
 
 **Names**
 
@@ -173,11 +173,11 @@ The guide covers one patch, and links work only on the patch they were made for 
 
 Run `npm run edit` (add `-- --port=3000` to choose a port) and open the site. Click a step, note or cue to edit it, and use the buttons to wrap the selection in markup. They are grouped as keywords, buffs and style. `Edit choices` opens a choice note. Ctrl+Enter saves and Escape closes. You are asked before unsaved changes are lost and before a delete.
 
-| Item | You can |
-|---|---|
-| Step | Edit, move, add, delete, toggle optional and unconfirmed |
+| Item | You can                                                                                                                     |
+| ---- | --------------------------------------------------------------------------------------------------------------------------- |
+| Step | Edit, move, add, delete, toggle optional and unconfirmed                                                                    |
 | Note | Edit, move, add, delete, change the kind, edit the choices (one per line; clear them to turn it back into an ordinary note) |
-| Cue | Edit, move, add, delete |
+| Cue  | Edit, move, add, delete                                                                                                     |
 
 - Edit gem slots, zones and their fields, and `gems.json` in the JSON file. A step that holds a gem slot cannot be deleted on the page, nor can the note that shows its picker. To move a gem into a note, add it to the note and save, then remove it from the step.
 - Deleting a zone's last step marks the zone `pending`; adding a step clears that.
