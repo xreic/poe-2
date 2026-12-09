@@ -26,6 +26,7 @@ When details of a decision change, update its record in place and set `Updated`.
 | [0018](0018-support-gem-links.md)                 | Support gem links                                          | Accepted                           |
 | [0019](0019-loadout.md)                           | Skill loadout per act                                      | Accepted                           |
 | [0020](0020-visual-refresh.md)                    | Visual refresh: square zone sections and shape markers     | Accepted                           |
+| [0021](0021-security-hardening.md)                | Security hardening: page CSP and pinned actions            | Accepted                           |
 
 ## Template
 

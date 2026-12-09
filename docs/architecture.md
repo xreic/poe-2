@@ -17,7 +17,7 @@ src/content/gems.json ──┼─► lib/content.js ─► eleventy.config.cjs 
 
 1. **Content** is plain JSON, one file per act plus the gem catalog ([content guide](content-guide.md), [gem catalog](gem-catalog.md)).
 2. **`lib/content.js`** reads the files fresh on every call. `loadActs()` gathers each step's `gem` into `act.gemSlots` and turns string notes into `{ text }`. It also hands the slot to the text that shows its picker, as `step.textGem` or `note.gem`, using `gemHost()` in `lib/rich.js`; the validator uses the same function. `loadClientData()` returns what the browser needs: `{ patch, slots: [{ key, kind, level, zone, act }], choices: [{ id, count, zone, act }], gems: [{ key, kind, name, Tier or source }] }`. `loadPatch()` reads `src/content/patch.json` and stops the build if the value is not three numbers.
-3. **`eleventy.config.cjs`** supplies `acts`, `clientData` and `editMode` as global data, watches `src/content/` and `src/assets/`, copies `src/assets/` through, and registers the `rich`, `plain` and `json` filters. With `POE_EDIT=1` it also sets up edit mode.
+3. **`eleventy.config.cjs`** supplies `acts`, `clientData` and `editMode` as global data, watches `src/content/` and `src/assets/`, copies `src/assets/` through, and registers the `rich`, `plain` and `json` filters and the `csp` transform, which adds a Content Security Policy `<meta>` to every page with hashes of its inline scripts (`lib/csp.js`, [ADR 0021](adr/0021-security-hardening.md)). With `POE_EDIT=1` it also sets up edit mode.
 4. **`src/act.njk`** renders one page per act at `/campaign-guide/act-N/`. `src/index.njk` redirects `/` and `/campaign-guide/` to Act 1 and keeps the hash. The sub-path is `guidePath` in `eleventy.config.cjs`.
 5. **In the browser**, `logic.js` and `app.js` add the pickers and state. All content is in the HTML without them.
 
@@ -111,6 +111,7 @@ A save checks `rev` against a hash of the file on disk, applies every op to the 
 | `validate.test.js` | The validator itself |
 | `edit-api.test.js` | Edit operations, refused edits, revisions, backups, preview |
 | `server.test.js` | Edit middleware, remaining edit operations, content loaders |
+| `csp.test.js` | Script hashing, and the policy on every page of a real build |
 
 `fixture.js` is the content the edit tests run on.
 
@@ -120,3 +121,4 @@ A save checks `rev` against a hash of the file on disk, applies every op to the 
 - **Port 8080 may be taken** (Steam's debug page has used it). Pass a port: `npm start -- --port=3000`. `npm run edit` also accepts `--port=3000` without the `--`.
 - **Windows PowerShell 5.1 corrupts UTF-8** when `Get-Content` and `Set-Content` touch files with characters such as `▾` or `➔`. Use an editor, or `[System.IO.File]::WriteAllText` with `UTF8Encoding($false)`.
 - **Sub-path hosts** need `PATH_PREFIX` set when building.
+- **The Content Security Policy** blocks inline `style=` attributes and any script, style, image or font from another site. Inline `<script>`s are allowed automatically by hash. To allow something else, change the policy in `lib/csp.js` ([ADR 0021](adr/0021-security-hardening.md)).

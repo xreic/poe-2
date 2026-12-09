@@ -1,5 +1,6 @@
 const { loadActs, loadClientData } = require("./lib/content.js");
 const { rich, plain } = require("./lib/rich.js");
+const { addCsp } = require("./lib/csp.js");
 
 // Edit mode is local only: `npm run edit` sets POE_EDIT=1 (see scripts/dev-edit.js and lib/edit-api.js).
 const editMode = process.env.POE_EDIT === "1";
@@ -28,6 +29,11 @@ module.exports = function (eleventyConfig) {
     // JSON for an inline <script type="application/json">; "<" is escaped so it can't close the tag.
     eleventyConfig.addFilter("json", function (v) {
         return JSON.stringify(v).replace(/</g, "\\u003c");
+    });
+
+    // Every page gets a Content Security Policy, in every mode, so a violation shows up while developing (ADR 0021).
+    eleventyConfig.addTransform("csp", function (content) {
+        return (this.page.outputPath || "").endsWith(".html") ? addCsp(content) : content;
     });
 
     if (editMode) {

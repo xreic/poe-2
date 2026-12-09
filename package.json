@@ -6,7 +6,7 @@
         "start": "eleventy --serve",
         "edit": "node scripts/dev-edit.js",
         "prepare": "husky",
-        "test": "node tests/logic.test.js && node tests/validate-content.js && node tests/rich.test.js && node tests/contrast.test.js && node tests/textsize.test.js &&node tests/validate.test.js && node tests/edit-api.test.js && node tests/server.test.js"
+        "test": "node tests/logic.test.js && node tests/validate-content.js && node tests/rich.test.js && node tests/contrast.test.js && node tests/textsize.test.js && node tests/validate.test.js && node tests/edit-api.test.js && node tests/server.test.js && node tests/csp.test.js"
     },
     "lint-staged": {
         "*.{js,cjs,css,json}": "prettier --write"

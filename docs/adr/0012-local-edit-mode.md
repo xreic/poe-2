@@ -2,7 +2,7 @@
 
 Status: Accepted
 Date: 2026-11-27
-Updated: 2026-11-29
+Updated: 2026-12-09
 
 ## Context
 Content was edited by hand in a text editor. The site is static ([0001](0001-static-site-url-hash-state.md)), so a published page can never write content.
@@ -22,4 +22,4 @@ How it works is in [Architecture](../architecture.md#edit-mode); how to use it i
 - An edit that adds a validation problem cannot be saved from the page.
 - The writer reproduces Prettier's format for the act files itself, so a save changes only the lines it edits. A test checks this against the real files.
 - Discarding changes, deleting and moving choice options ask first; there is no undo beyond the backups.
-- The dev server is for local use only and should not be exposed.
+- The dev server is for local use only and should not be exposed. Never put it behind a reverse proxy or tunnel: the "this computer" check trusts the connection address, so proxied requests would all look local.
