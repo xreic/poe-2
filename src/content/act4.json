@@ -218,7 +218,7 @@
                     "text": "Return the {item|Shark Fin} to {npc|Kaimana} at {loc|Ngakanu} or in town for a choice of either",
                     "notes": [
                         {
-                            "kind": "locked",
+                            "kind": "switchable",
                             "options": [
                                 "Grants 30% increased Armour, Evasion and Energy Shield",
                                 "Grants 15% of Armour also applies to Elemental Damage, Gain Deflection Rating equal to 12% of Evasion Rating, 12% faster start of Energy Shield recharge"
@@ -324,17 +324,17 @@
                     "optional": true,
                     "notes": [
                         {
-                            "kind": "locked",
+                            "kind": "switchable",
                             "options": ["+5 Dexterity", "+5% Lightning Resistance"],
                             "id": "n6"
                         },
                         {
-                            "kind": "locked",
+                            "kind": "switchable",
                             "options": ["+5 Intelligence", "+5% Cold Resistance"],
                             "id": "n7"
                         },
                         {
-                            "kind": "locked",
+                            "kind": "switchable",
                             "options": ["+5 Strength", "+5% Fire Resistance"],
                             "id": "n8"
                         }

@@ -73,7 +73,7 @@ permalink: "{{ guidePath }}act-{{ current.act }}/"
       <p class="loadout-status" role="status"></p>
     </details>
     <div id="guide">
-    {% set noteLabels = { permanent: 'Permanent', switchable: 'Switchable', locked: 'Cannot be reverted' } %}
+    {% set noteLabels = { permanent: 'Permanent', switchable: 'Switchable' } %}
       <section class="act" id="act-{{ current.act }}" aria-labelledby="act-title-{{ current.act }}">
         <h2 id="act-title-{{ current.act }}">{{ current.title }}</h2>
         <ul class="legend" aria-label="Symbols">

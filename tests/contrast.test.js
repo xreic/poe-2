@@ -43,7 +43,6 @@ const textTokens = [
     "accent",
     "t-permanent",
     "t-switch",
-    "t-locked",
     "t-warn",
     "kw-npc",
     "kw-boss",

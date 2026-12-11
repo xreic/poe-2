@@ -29,7 +29,6 @@
             [
                 ["perm-buff", "Permanent"],
                 ["switch-buff", "Switchable"],
-                ["locked-buff", "Locked"],
             ],
         ],
         [
@@ -47,7 +46,6 @@
         ["reward", "Reward"],
         ["permanent", "Permanent"],
         ["switchable", "Switchable"],
-        ["locked", "Locked"],
     ];
 
     function el(tag, cls, text) {
