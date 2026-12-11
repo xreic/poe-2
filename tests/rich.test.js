@@ -3,9 +3,10 @@ const { rich, escapeHtml, gemHost } = require("../lib/rich.js");
 
 assert.strictEqual(escapeHtml('<a href="x">&</a>'), "&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;");
 assert.strictEqual(rich("{npc|Alva}"), '<span class="kw kw-npc">Alva</span>');
-["boss", "loc", "item", "perm-buff", "switch-buff", "locked-buff"].forEach((k) =>
+["boss", "loc", "item", "perm-buff", "switch-buff"].forEach((k) =>
     assert.strictEqual(rich("{" + k + "|x}"), '<span class="kw kw-' + k + '">x</span>'),
 );
+assert.strictEqual(rich("{locked-buff|x}"), "x");
 assert.strictEqual(
     rich("{italics|a} {bold|b} {underline|c}"),
     "<em>a</em> <strong>b</strong> <u>c</u>",

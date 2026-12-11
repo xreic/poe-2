@@ -51,13 +51,12 @@ A repeat visit to a town or hub is a step in the zone you came from, not a new z
 
 A note is a plain string, or an object with `text` and a `kind`:
 
-| Kind            | Use for                           | Label shown        |
-| --------------- | --------------------------------- | ------------------ |
-| none (a string) | Helper text                       | none               |
-| `reward`        | Rewards                           | none               |
-| `permanent`     | Permanent effects                 | Permanent          |
-| `switchable`    | Effects that can be changed later | Switchable         |
-| `locked`        | Effects that cannot be changed    | Cannot be reverted |
+| Kind            | Use for                           | Label shown |
+| --------------- | --------------------------------- | ----------- |
+| none (a string) | Helper text                       | none        |
+| `reward`        | Rewards                           | none        |
+| `permanent`     | Permanent effects                 | Permanent   |
+| `switchable`    | Effects that can be changed later | Switchable  |
 
 A note can also show the gem picker of its step; see [Gem slots](#gem-slots). Choice options cannot.
 
@@ -93,7 +92,6 @@ See [ADR 0015](adr/0015-choice-notes.md).
 | `gem-text`                     | Looks like `gem` but has no picker and no slot, e.g. `{gem-text\|Uncut Skill Gem}` |
 | `perm-buff`                    | Permanent buff, e.g. `{perm-buff\|+30 Spirit}`                                     |
 | `switch-buff`                  | Permanent but swappable                                                            |
-| `locked-buff`                  | Permanent and cannot be reverted                                                   |
 | `italics`, `bold`, `underline` | Text styles                                                                        |
 
 Anything else is rejected. Don't put `{`, `}` or `|` inside the text of a span.
@@ -148,7 +146,7 @@ The validator does not check these; see [ADR 0013](adr/0013-step-writing-style.m
 
 - Gems: `{gem|Uncut Skill Gem (Lv N)}` with a slot, in the step text or a `reward` note.
 - Permanent: inline, `{perm-buff|...}`. Weapon set points are `{perm-buff|+2 Weapon Set Passives}`.
-- Choices: a choice note of kind `reward`, `switchable` or `locked`.
+- Choices: a choice note of kind `reward` or `switchable`.
 
 **Content**
 

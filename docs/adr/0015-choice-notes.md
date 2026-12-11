@@ -4,7 +4,7 @@ Status: Accepted
 Date: 2026-11-29
 
 ## Context
-Some rewards are a pick-one choice, and some of those cannot be reverted. As plain text, a reader could not record which option they took or plan to take.
+Some rewards are a pick-one choice. As plain text, a reader could not record which option they took or plan to take.
 
 ## Decision
 - A note can have `options` (at least two) and an `id`. It must have a kind, and its lead-in text is optional.

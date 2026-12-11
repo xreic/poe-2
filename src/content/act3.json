@@ -104,14 +104,13 @@
                     "text": "Return to town ➔ {npc|Servi} for an {item|Artificer's Orb} and",
                     "notes": [
                         {
-                            "kind": "locked",
+                            "kind": "switchable",
                             "options": [
                                 "25% increased Stun Threshold",
                                 "30% increased Elemental Ailment Threshold",
                                 "25% increased Mana Regeneration Rate"
                             ],
-                            "id": "n2",
-                            "text": "Select"
+                            "id": "n2"
                         }
                     ]
                 },

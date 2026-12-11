@@ -115,6 +115,9 @@ expect((a) => {
     a.zones[0].steps[1].text = "{wizard|x}";
 }, /unknown keyword/);
 expect((a) => {
+    a.zones[0].steps[1].text = "{locked-buff|x}";
+}, /unknown keyword/);
+expect((a) => {
     a.zones[0].steps[1].text = "";
 }, /empty/);
 expect((a) => {
@@ -155,10 +158,14 @@ expect((a) => {
     a.zones[0].steps[0].notes[1].kind = "x";
 }, /kind x/);
 expect((a) => {
+    a.zones[0].steps[0].notes[1].kind = "locked";
+}, /kind locked/);
+expect((a) => {
     a.zones[0].steps[0].notes[1].junk = 1;
 }, /unexpected field junk/);
 // choice notes
-const choice = (extra) => Object.assign({ kind: "locked", options: ["A", "B"], id: "n0" }, extra);
+const choice = (extra) =>
+    Object.assign({ kind: "switchable", options: ["A", "B"], id: "n0" }, extra);
 const withChoice = (extra) => (a) => {
     a.zones[0].steps[1].notes = [choice(extra)];
 };

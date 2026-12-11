@@ -72,11 +72,11 @@ const cn = read().zones[2].steps[2].notes[0];
 assert.deepStrictEqual(cn.options, ["One", "Two"]);
 assert.strictEqual(cn.kind, "reward");
 assert.ok(/^[0-9a-z]{2}$/.test(cn.id));
-run({ type: "setNoteKind", zone: "the-halani-gates", i: 2, j: 0, kind: "locked" });
+run({ type: "setNoteKind", zone: "the-halani-gates", i: 2, j: 0, kind: "switchable" });
 run({ type: "setText", target: "note", zone: "the-halani-gates", i: 2, j: 0, text: "Lead in" });
 assert.deepStrictEqual(read().zones[2].steps[2].notes[0], {
     text: "Lead in",
-    kind: "locked",
+    kind: "switchable",
     options: ["One", "Two"],
     id: cn.id,
 });
@@ -85,7 +85,7 @@ assert.strictEqual(
     400,
 );
 run({ type: "setNoteOptions", zone: "the-halani-gates", i: 2, j: 0, options: [] });
-assert.deepStrictEqual(read().zones[2].steps[2].notes[0], { text: "Lead in", kind: "locked" });
+assert.deepStrictEqual(read().zones[2].steps[2].notes[0], { text: "Lead in", kind: "switchable" });
 
 // choice ids are unique among the notes in use, and deleting one leaves nothing behind
 const z2 = "the-halani-gates";

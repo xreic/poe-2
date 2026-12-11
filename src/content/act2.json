@@ -391,7 +391,7 @@
             "waypoint": true,
             "steps": [
                 {
-                    "text": "Find three {item|Ancient Seals}"
+                    "text": "Find three {item|Ancient Seals} and take side paths for {item|Relic Altar}"
                 },
                 {
                     "text": "Place relics on the {item|Relic Altar} for {perm-buff|+1 Charm Slot}",
@@ -403,8 +403,7 @@
                                 "30% increased Charm Effect Duration"
                             ],
                             "id": "n0"
-                        },
-                        "The altar is on a side path off one of the routes to the seals. You can change the choice later at the altar."
+                        }
                     ]
                 },
                 {
